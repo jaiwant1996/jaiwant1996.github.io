@@ -281,9 +281,12 @@ img { max-width: 100%; display: block; }
   display: flex; align-items: center; gap: 24px;
 }
 .logo {
-  font-family: var(--ff-head); font-weight: 700; font-size: 1.4rem;
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--ff-head); font-weight: 700; font-size: 1.25rem;
   color: var(--text-0); letter-spacing: -0.02em;
 }
+.logo-mark { width: 34px; height: 34px; display: block; flex-shrink: 0; }
+.logo-word { line-height: 1; }
 .logo-dot { color: var(--cyan); }
 .nav-links { display: flex; align-items: center; gap: 32px; margin-left: auto; }
 .nav-links a {
@@ -547,7 +550,16 @@ main > section { padding: 110px 0; position: relative; }
 .social-row { display: flex; justify-content: center; gap: 22px; margin-bottom: 40px; }
 .social-row a { color: var(--text-2); transition: color 0.2s ease, transform 0.2s ease; }
 .social-row a:hover { color: var(--text-0); transform: translateY(-3px); }
-.footer-note { color: var(--text-2); font-size: 0.82rem; font-family: var(--ff-mono); }
+.brand-signoff {
+  display: flex; flex-direction: column; align-items: center; gap: 26px;
+  margin-top: 48px; padding-top: 36px; border-top: 1px solid var(--glass-border);
+}
+.brand-logo {
+  width: min(260px, 66vw); height: auto; display: block;
+  opacity: 0.95; transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.brand-logo:hover { opacity: 1; transform: translateY(-3px); }
+.footer-note { color: var(--text-2); font-size: 0.82rem; font-family: var(--ff-mono); text-align: center; }
 
 /* ---------- Send-a-message form ---------- */
 .parent-center {

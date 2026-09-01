@@ -349,7 +349,9 @@ img { max-width: 100%; display: block; }
 /* Big circular portrait, filling the empty left side of the hero */
 .hero-photo {
   position: absolute; top: 50%; left: -40px; transform: translateY(-50%);
-  width: 620px; height: 620px; max-width: 46vw; z-index: 1; pointer-events: none;
+  width: clamp(220px, calc(50vw - 410px), 620px);
+  height: clamp(220px, calc(50vw - 410px), 620px);
+  z-index: 1; pointer-events: none;
 }
 .hero-photo::before {
   content: ''; position: absolute; inset: -25%; z-index: -1; pointer-events: none;
@@ -364,14 +366,16 @@ img { max-width: 100%; display: block; }
 
 .hero-3d {
   position: absolute; top: 50%; right: -40px; transform: translateY(-50%);
-  width: 620px; height: 620px; max-width: 46vw; z-index: 1; pointer-events: none;
+  width: clamp(220px, calc(50vw - 410px), 620px);
+  height: clamp(220px, calc(50vw - 410px), 620px);
+  z-index: 1; pointer-events: none;
   -webkit-mask-image: radial-gradient(circle, black 42%, transparent 72%);
   mask-image: radial-gradient(circle, black 42%, transparent 72%);
   opacity: 0; transition: opacity 1.2s ease;
 }
 .hero-3d.is-ready { opacity: 1; }
 
-.hero-content { position: relative; z-index: 2; max-width: 880px; }
+.hero-content { position: relative; z-index: 2; max-width: 880px; margin: 0 auto; }
 .eyebrow {
   font-family: var(--ff-mono); font-size: 0.78rem; letter-spacing: 0.15em;
   color: var(--cyan); margin-bottom: 20px; font-weight: 500;
@@ -721,15 +725,15 @@ main > section { padding: 110px 0; position: relative; }
   .nav-inner { justify-content: space-between; }
 }
 
-@media (max-width: 980px) {
+@media (max-width: 1280px) {
+  /* Below this width the two flanking circles would crowd the centred text,
+     so hide the (expensive) 3D visual and re-flow the portrait above the
+     copy as a compact, centred circle. */
   .hero-3d { display: none; }
-  /* Keep the photo visible below the 3D-visual breakpoint too — it's a
-     static image, not the expensive WebGL one — just re-flow it above
-     the text as a smaller, centered circle instead of bleeding off the edge. */
   .hero { flex-direction: column; padding-top: 124px; }
   .hero-photo {
     position: relative; top: auto; left: auto; transform: none; z-index: 1;
-    width: 150px; height: 150px; max-width: 150px; margin: 0 auto 22px;
+    width: 190px; height: 190px; margin: 0 auto 24px;
   }
   .stats-grid { grid-template-columns: repeat(2, 1fr); }
   .skills-grid { grid-template-columns: repeat(2, 1fr); }

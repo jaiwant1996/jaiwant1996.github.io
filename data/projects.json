@@ -1,0 +1,725 @@
+{
+  "_readme": "Single source of truth for the 'Things I've Built' section and /projects/<slug>/ pages. Edit this file, drop screenshots in assets/projects/<slug>/ (or run scripts/capture_screenshots.py), then run: python scripts/build_projects.py. Fields: slug, name, hook, status (building|live|private), category[] (apps|tools|games|community), tile (feature = 2 cols + duo frames | medium = 2 cols | small = 1 col | strip = 1 col, text only), frame (phone|browser), hue (0-360, tints the glow behind the device frame), featured, order, casestudy (false = tile only, no /projects/ page), kind ('anchor' = tile scrolls to an on-page demo), links{live,code,store,note}, stack[], facts[{k,v}], family{label,with}, screenshots[{src (path WITHOUT extension; the build resolves -WxH.webp variants), alt, frame, caption}], capture[{name,url,viewports[desktop|mobile],steps[]}], problem, built[], architecture (list of lanes {title,nodes[{label,note}]}), decisions[], next[], og_title, cta. Anything still marked TODO(jai) is collected in docs/SHOWCASE_PLAN.md.",
+  "projects": [
+    {
+      "slug": "steering-club",
+      "name": "Steering Club",
+      "hook": "Voice-and-text lobbies where India's auto, cab, bike-taxi and truck drivers can talk to each other while on duty.",
+      "status": "building",
+      "category": [
+        "apps",
+        "community"
+      ],
+      "tile": "feature",
+      "frame": "browser",
+      "hue": 168,
+      "featured": true,
+      "order": 1,
+      "casestudy": true,
+      "currently_building": true,
+      "family": {
+        "label": "Sister project of On Duty Club",
+        "with": "on-duty-club"
+      },
+      "links": {
+        "live": "https://app.steeringclub.com",
+        "code": "",
+        "store": "",
+        "note": "steeringclub.com itself is a coming-soon page today; the working web app is at app.steeringclub.com."
+      },
+      "stack": [
+        "Firebase",
+        "LiveKit",
+        "WebRTC",
+        "Android",
+        "DigitalOcean"
+      ],
+      "facts": [
+        {
+          "k": "Room size",
+          "v": "12–15"
+        },
+        {
+          "k": "Mic",
+          "v": "open, mute / unmute"
+        },
+        {
+          "k": "Sign-in",
+          "v": "phone OTP"
+        },
+        {
+          "k": "Voice",
+          "v": "self-hosted"
+        }
+      ],
+      "screenshots": [
+        {
+          "src": "assets/projects/steering-club/rooms-desktop",
+          "alt": "Steering Club web app in a laptop browser: the All rooms list for Delhi NCR, with rooms such as Road alerts, Mechanics and repairs, CNG and charging, and Earnings talk.",
+          "frame": "browser",
+          "caption": "All rooms (demo data)"
+        },
+        {
+          "src": "assets/projects/steering-club/lobby-mobile",
+          "alt": "Steering Club on a phone: the Home screen shows a question of the day, a Delhi NCR voice room with a Listen button, and filters for Near, City, Upcoming and All rooms.",
+          "frame": "phone",
+          "caption": "Home on a phone (demo data)"
+        },
+        {
+          "src": "assets/projects/steering-club/rooms-mobile",
+          "alt": "Steering Club on a phone: the All rooms list, with Road alerts, Mechanics and repairs, CNG and charging, and other rooms for drivers.",
+          "frame": "phone",
+          "caption": "All rooms on a phone (demo data)"
+        },
+        {
+          "src": "assets/projects/steering-club/app-mobile",
+          "alt": "Steering Club on a phone: the first screen asks the driver to choose Hindi or English.",
+          "frame": "phone",
+          "caption": "Hindi or English first"
+        }
+      ],
+      "capture": [
+        {
+          "name": "app",
+          "url": "https://app.steeringclub.com",
+          "viewports": [
+            "mobile"
+          ]
+        },
+        {
+          "name": "lobby",
+          "url": "http://127.0.0.1:8765",
+          "viewports": [
+            "mobile"
+          ],
+          "steps": [
+            {
+              "click": "#langGo"
+            },
+            {
+              "fill": [
+                "#phone",
+                "9876543210"
+              ]
+            },
+            {
+              "click": "#sendBtn"
+            },
+            {
+              "wait": 600
+            },
+            {
+              "fill": [
+                "#otp",
+                "123456"
+              ]
+            },
+            {
+              "wait": 2500
+            },
+            {
+              "fill": [
+                "#alias",
+                "Demo Driver"
+              ]
+            },
+            {
+              "click": ".vtile >> text=Auto"
+            },
+            {
+              "click": "#nextBtn"
+            },
+            {
+              "wait": 800
+            },
+            {
+              "click": "#agreeBtn"
+            },
+            {
+              "wait": 2500
+            },
+            {
+              "click": "#exOk"
+            },
+            {
+              "css": ".demo{display:none !important}"
+            },
+            {
+              "wait": 600
+            }
+          ],
+          "note": "Needs the Steering Club web app running in DEMO mode (config firebase:null, fake OTP 123456) on :8765. Never capture the live backend with a real number."
+        },
+        {
+          "name": "rooms",
+          "url": "http://127.0.0.1:8765",
+          "viewports": [
+            "desktop",
+            "mobile"
+          ],
+          "steps": [
+            {
+              "click": "#langGo"
+            },
+            {
+              "fill": [
+                "#phone",
+                "9876543210"
+              ]
+            },
+            {
+              "click": "#sendBtn"
+            },
+            {
+              "wait": 600
+            },
+            {
+              "fill": [
+                "#otp",
+                "123456"
+              ]
+            },
+            {
+              "wait": 2500
+            },
+            {
+              "fill": [
+                "#alias",
+                "Demo Driver"
+              ]
+            },
+            {
+              "click": ".vtile >> text=Auto"
+            },
+            {
+              "click": "#nextBtn"
+            },
+            {
+              "wait": 800
+            },
+            {
+              "click": "#agreeBtn"
+            },
+            {
+              "wait": 2500
+            },
+            {
+              "click": "#exOk"
+            },
+            {
+              "css": ".demo{display:none !important}"
+            },
+            {
+              "wait": 600
+            },
+            {
+              "click": ".hf >> text=All"
+            },
+            {
+              "wait": 1000
+            }
+          ]
+        }
+      ],
+      "problem": "Auto, cab, bike-taxi and truck drivers spend long shifts on the road, mostly on their own. I wanted them to have somewhere to talk to other drivers nearby: hands-free, quick to join, and free to use.",
+      "built": [
+        "Phone-OTP sign-in and a list of location-based lobbies, each with a live driver count",
+        "Voice rooms of 12–15 people with an open mic and simple mute / unmute, not push-to-talk",
+        "Community moderation: when enough people mute someone, the whole room stops hearing them",
+        "A native Android app plus a web build, so iOS users are covered too",
+        "Voice served from my own LiveKit server in Bangalore, so audio stays close to the drivers"
+      ],
+      "architecture": [
+        {
+          "title": "Identity and lobbies",
+          "nodes": [
+            {
+              "label": "Driver's phone",
+              "note": "Android app or web"
+            },
+            {
+              "label": "Firebase Auth",
+              "note": "phone OTP"
+            },
+            {
+              "label": "Firebase data",
+              "note": "lobbies, driver counts"
+            }
+          ]
+        },
+        {
+          "title": "Voice",
+          "nodes": [
+            {
+              "label": "Driver's phone",
+              "note": "mic via WebRTC"
+            },
+            {
+              "label": "LiveKit server",
+              "note": "self-hosted, Bangalore"
+            },
+            {
+              "label": "Everyone in the lobby",
+              "note": "12–15 people"
+            }
+          ]
+        }
+      ],
+      "decisions": [
+        "Self-host LiveKit instead of paying a per-minute voice API. A voice app's cost grows with every minute people talk, so I took on running one server to keep that cost under my control.",
+        "Spend caps and kill switches from day one, so a free app run by one person can't turn into a surprise cloud bill.",
+        "Design for the economics at 10 daily drivers and at 10,000, not just the happy path where it goes viral and the bill follows.",
+        "India-first words and flows: plain terms a driver already uses, phone-number sign-in, and an open mic you can switch off with one tap. No product jargon."
+      ],
+      "next": [
+        "Public launch on steeringclub.com (it is a coming-soon page today)",
+        "Tune room sizes and the mute-to-silence threshold with real drivers"
+      ]
+    },
+    {
+      "slug": "on-duty-club",
+      "name": "On Duty Club",
+      "hook": "A trusted community for seafarers: find shipmates, get answers, stay safe from scams and get help at sea.",
+      "status": "building",
+      "category": [
+        "apps",
+        "community"
+      ],
+      "tile": "small",
+      "frame": "browser",
+      "hue": 168,
+      "featured": false,
+      "order": 2,
+      "casestudy": true,
+      "family": {
+        "label": "Sister project of Steering Club",
+        "with": "steering-club"
+      },
+      "links": {
+        "live": "https://ondutyclub.com",
+        "code": "",
+        "store": "",
+        "note": ""
+      },
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "Tailwind",
+        "Firestore",
+        "Firebase App Hosting"
+      ],
+      "facts": [],
+      "screenshots": [
+        {
+          "src": "assets/projects/on-duty-club/home-desktop",
+          "alt": "On Duty Club's home page on a laptop: the seafarers' community landing page.",
+          "frame": "browser",
+          "caption": "Home page"
+        },
+        {
+          "src": "assets/projects/on-duty-club/home-mobile",
+          "alt": "On Duty Club's home page on a phone.",
+          "frame": "phone",
+          "caption": "Mobile"
+        }
+      ],
+      "capture": [
+        {
+          "name": "home",
+          "url": "https://ondutyclub.com",
+          "viewports": [
+            "desktop",
+            "mobile"
+          ]
+        }
+      ],
+      "problem": "Advice for seafarers is only useful if you can trust who it comes from and when it was true. I wanted one place where rank, ship type and port actually matter, and where scams are kept out.",
+      "built": [
+        "Member profiles with sea service and vessels, and public ship and port records",
+        "Channels by rank, ship type, topic and port; questions with answers",
+        "Port tips that record when they were true, and a private 'Heading to a port' mode",
+        "Reporting, blocking and a small moderation area, because trust and safety is the product"
+      ],
+      "architecture": [
+        {
+          "title": "Request path",
+          "nodes": [
+            {
+              "label": "Member's browser",
+              "note": "static pages, low data"
+            },
+            {
+              "label": "Next.js server",
+              "note": "Firebase App Hosting"
+            },
+            {
+              "label": "Cloud Firestore",
+              "note": "server-side access only"
+            }
+          ]
+        }
+      ],
+      "decisions": [
+        "Built for low-bandwidth connections: no autoplay media, no external fonts, no third-party scripts, and a page-weight budget checked in the build.",
+        "The database is read and written only by the server, never directly by the browser, so access rules live in one place.",
+        "Trust before growth: reporting, blocking and moderation shipped with the community features, not after.",
+        "One language and no URL prefixes for now. Fewer moving parts while the community itself is still being proven."
+      ],
+      "next": [
+        "Keep growing the channels and port records with real members' input"
+      ]
+    },
+    {
+      "slug": "snatch",
+      "name": "SNATCH!",
+      "hook": "A 1v1 peer-to-peer arcade game that runs entirely in the browser, with no server and no install.",
+      "status": "live",
+      "category": [
+        "apps",
+        "games"
+      ],
+      "tile": "medium",
+      "frame": "browser",
+      "hue": 330,
+      "featured": false,
+      "order": 3,
+      "casestudy": true,
+      "cta": "Play now",
+      "links": {
+        "live": "https://snatch.jaiwant.com",
+        "code": "https://github.com/jaiwant1996/snatch",
+        "store": "",
+        "note": ""
+      },
+      "stack": [
+        "TypeScript",
+        "Phaser 3",
+        "WebRTC",
+        "Vite"
+      ],
+      "facts": [
+        {
+          "k": "Players",
+          "v": "2"
+        },
+        {
+          "k": "Match",
+          "v": "first to 3, or 90 s"
+        }
+      ],
+      "screenshots": [
+        {
+          "src": "assets/projects/snatch/home-desktop",
+          "alt": "SNATCH! on a laptop: the game's home screen.",
+          "frame": "browser",
+          "caption": "Home"
+        },
+        {
+          "src": "assets/projects/snatch/home-mobile",
+          "alt": "SNATCH! on a phone: the game's home screen.",
+          "frame": "phone",
+          "caption": "Mobile"
+        }
+      ],
+      "capture": [
+        {
+          "name": "home",
+          "url": "https://snatch.jaiwant.com",
+          "viewports": [
+            "desktop",
+            "mobile"
+          ]
+        }
+      ],
+      "problem": "I wanted a game two friends could start in under ten seconds: no sign-up, no install, and no game server for me to run or pay for.",
+      "built": [
+        "Real-time 1v1 duel: grab the token, carry it into your own home gate, and knock it loose from the carrier",
+        "Rooms by six-character code or invite link, plus a live list of open lobbies",
+        "Desktop keyboard controls and a virtual joystick and dash button on touch screens",
+        "Peer-to-peer voice chat over the same connection as the game"
+      ],
+      "architecture": [
+        {
+          "title": "One match",
+          "nodes": [
+            {
+              "label": "Host browser",
+              "note": "runs the official simulation"
+            },
+            {
+              "label": "WebRTC data channel",
+              "note": "peer-to-peer"
+            },
+            {
+              "label": "Guest browser",
+              "note": "sends only inputs"
+            }
+          ]
+        },
+        {
+          "title": "Getting connected",
+          "nodes": [
+            {
+              "label": "Static site",
+              "note": "GitHub Pages"
+            },
+            {
+              "label": "Public relays",
+              "note": "find each other"
+            },
+            {
+              "label": "Direct connection",
+              "note": "game and voice"
+            }
+          ]
+        }
+      ],
+      "decisions": [
+        "Host-authoritative peer-to-peer instead of a dedicated game server. Nothing to run or pay for, at the cost of a small latency edge for the host.",
+        "No accounts and no database. Stats stay on the device, which is the right trade for a game played between friends.",
+        "Input validation but no anti-cheat. A modified host could cheat, which is fine for friends and not for ranked play, so the game doesn't pretend to be that.",
+        "Some network pairs can't connect without a relay server. The game says so clearly rather than silently falling back to a server."
+      ],
+      "next": [
+        "A relay option for networks where peer-to-peer fails"
+      ]
+    },
+    {
+      "slug": "kundli-studio",
+      "name": "Kundli Studio",
+      "hook": "A Vedic astrology (Jyotish) chart studio built on a single classical method, BPHS, rather than a mash-up of contradictory scoring systems.",
+      "status": "private",
+      "category": [
+        "tools"
+      ],
+      "tile": "small",
+      "frame": "browser",
+      "hue": 40,
+      "featured": false,
+      "order": 4,
+      "casestudy": true,
+      "links": {
+        "live": "",
+        "code": "",
+        "store": "",
+        "note": "Screenshots only",
+        "display_url": "localhost:8764"
+      },
+      "stack": [
+        "Python",
+        "Swiss Ephemeris",
+        "JavaScript",
+        "BPHS"
+      ],
+      "facts": [
+        {
+          "k": "Divisional charts",
+          "v": "16"
+        },
+        {
+          "k": "Runs",
+          "v": "locally"
+        }
+      ],
+      "screenshots": [
+        {
+          "src": "assets/projects/kundli-studio/overview-desktop",
+          "alt": "Kundli Studio on a laptop: the Overview of a sample chart with the ascendant, moon and sun signs, the running Vimshottari dasha as a ring, house-by-house strengths and a transit summary.",
+          "frame": "browser",
+          "caption": "Overview of a sample chart"
+        },
+        {
+          "src": "assets/projects/kundli-studio/birth-chart-desktop",
+          "alt": "Kundli Studio on a laptop: the Birth chart tab with the sample chart drawn in North Indian style beside the planetary positions table.",
+          "frame": "browser",
+          "caption": "Birth chart (sample data)"
+        }
+      ],
+      "capture": [
+        {
+          "name": "overview",
+          "url": "http://127.0.0.1:8764",
+          "viewports": [
+            "desktop"
+          ],
+          "steps": [
+            {
+              "wait": 1500
+            }
+          ],
+          "note": "Run Kundli Studio from a copy with an EMPTY data/profiles and add a fictional profile (Demo Native, 2000-01-01 12:00, New Delhi). Never capture real people's charts."
+        },
+        {
+          "name": "birth-chart",
+          "url": "http://127.0.0.1:8764",
+          "viewports": [
+            "desktop"
+          ],
+          "steps": [
+            {
+              "wait": 1200
+            },
+            {
+              "click": "button:has-text('Birth chart')"
+            },
+            {
+              "wait": 1800
+            }
+          ]
+        }
+      ],
+      "problem": "Most chart software mixes several traditions' scoring systems, which then disagree with each other. I wanted one tool that follows one method, Brihat Parashara Hora Shastra, and shows its working so any result can be checked by hand.",
+      "built": [
+        "Chart Lab with North Indian, South Indian and wheel charts across all sixteen divisional charts",
+        "Panchang at birth, yogas and doshas, each card saying exactly why it is present, partial or absent",
+        "Vimshottari and Yogini dashas opened level by level, plus Ashtakavarga and Arudhas explained as you use them",
+        "Runs entirely on my own computer: birth data never leaves the machine"
+      ],
+      "architecture": [
+        {
+          "title": "Everything stays local",
+          "nodes": [
+            {
+              "label": "Browser UI",
+              "note": "charts and explanations"
+            },
+            {
+              "label": "Local Python server",
+              "note": "listens on this computer only"
+            },
+            {
+              "label": "Swiss Ephemeris",
+              "note": "planetary positions"
+            }
+          ]
+        }
+      ],
+      "decisions": [
+        "One classical source of truth (BPHS) instead of blending methods. Fewer features, but every number can be traced.",
+        "Show the reasoning on every card, not just a verdict, so results can be checked by hand.",
+        "Local-only by design: nothing about anyone's birth data leaves the machine, so there is no account or server to secure.",
+        "Hand-worked examples are kept as checks, so a calculation change that breaks a known answer gets caught."
+      ],
+      "next": [
+        "An Android tablet version (specified, in progress), fully offline"
+      ]
+    },
+    {
+      "slug": "freelancer-marketplace",
+      "name": "Freelancer Marketplace",
+      "hook": "A marketplace connecting clients with freelancers, with auth, profiles and listings.",
+      "status": "building",
+      "category": [
+        "apps"
+      ],
+      "tile": "small",
+      "frame": "browser",
+      "hue": 250,
+      "featured": false,
+      "order": 5,
+      "casestudy": false,
+      "links": {
+        "live": "",
+        "code": "",
+        "store": "",
+        "note": "In progress"
+      },
+      "stack": [
+        "Next.js",
+        "Prisma",
+        "Clerk"
+      ],
+      "facts": [],
+      "screenshots": [
+        {
+          "src": "assets/projects/freelancer-marketplace/home-desktop",
+          "alt": "Freelancer Marketplace: screenshot coming soon.",
+          "frame": "browser",
+          "caption": "Coming soon"
+        }
+      ],
+      "capture": [],
+      "problem": "",
+      "built": [],
+      "architecture": [],
+      "decisions": [],
+      "next": []
+    },
+    {
+      "slug": "collective-meditation",
+      "name": "Collective Meditation",
+      "hook": "An Android app, published on Google Play.",
+      "status": "live",
+      "category": [
+        "apps"
+      ],
+      "tile": "small",
+      "frame": "phone",
+      "hue": 285,
+      "featured": false,
+      "order": 6,
+      "casestudy": false,
+      "links": {
+        "live": "",
+        "code": "",
+        "store": "",
+        "note": ""
+      },
+      "stack": [
+        "Android"
+      ],
+      "facts": [],
+      "screenshots": [
+        {
+          "src": "assets/projects/collective-meditation/home-mobile",
+          "alt": "Collective Meditation: screenshot coming soon.",
+          "frame": "phone",
+          "caption": "Coming soon"
+        }
+      ],
+      "capture": [],
+      "problem": "",
+      "built": [],
+      "architecture": [],
+      "decisions": [],
+      "next": []
+    },
+    {
+      "slug": "kpi-pipeline-demo",
+      "name": "KPI Pipeline demo",
+      "hook": "Messy client data in, clean KPI table out. The one-click \"Tidy it up\" demo from the section above.",
+      "status": "live",
+      "category": [
+        "tools"
+      ],
+      "tile": "strip",
+      "kind": "anchor",
+      "anchor": "#kpi-demo",
+      "frame": "browser",
+      "hue": 190,
+      "featured": false,
+      "order": 7,
+      "casestudy": false,
+      "cta": "Try it live",
+      "links": {
+        "live": "",
+        "code": "",
+        "store": "",
+        "note": ""
+      },
+      "stack": [
+        "Python",
+        "Pandas",
+        "JavaScript"
+      ],
+      "facts": [],
+      "screenshots": [],
+      "capture": [],
+      "problem": "",
+      "built": [],
+      "architecture": [],
+      "decisions": [],
+      "next": []
+    }
+  ]
+}

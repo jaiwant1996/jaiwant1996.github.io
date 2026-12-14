@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 844" width="390" height="844">
+<defs>
+<radialGradient id="g" cx="30%" cy="20%" r="95%">
+<stop offset="0" stop-color="hsl(285 70% 34%)"/><stop offset="0.55" stop-color="hsl(285 55% 14%)"/><stop offset="1" stop-color="#0a0f16"/>
+</radialGradient>
+</defs>
+<rect width="390" height="844" fill="url(#g)"/>
+<text x="50%" y="46%" text-anchor="middle" dominant-baseline="middle" font-family="'Space Grotesk','Segoe UI',Arial,sans-serif" font-weight="700" font-size="195" fill="hsl(285 80% 78%)" fill-opacity="0.9">C</text>
+<text x="50%" y="692" text-anchor="middle" font-family="'JetBrains Mono',Consolas,monospace" font-size="20" letter-spacing="2" fill="#a6b0ba">SCREENSHOT COMING SOON</text>
+</svg>

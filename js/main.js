@@ -95,9 +95,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (window.gsap && window.ScrollTrigger) {
     gsap.registerPlugin(ScrollTrigger);
 
-    // Hero: load-triggered entrance, not scroll-triggered (it's already in view)
-    gsap.timeline({ defaults: { ease: 'power3.out', clearProps: 'transform' } })
-      .to('.hero .reveal', { opacity: 1, y: 0, duration: 0.9, stagger: 0.12 });
+    // Hero entrance is pure CSS now (see css/projects.css: heroIn), so the LCP text never waits on GSAP.
 
     // Section intros (everything else tagged .reveal, outside the hero)
     document.querySelectorAll('.reveal').forEach((el) => {
@@ -425,6 +423,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const commands = [
       { icon: '👋', label: 'Go to About', hint: 'section', action: () => scrollToId('about') },
       { icon: '⚙️', label: 'Go to Skills', hint: 'section', action: () => scrollToId('skills') },
+      { icon: '◆', label: "Go to Things I've Built", hint: 'section', action: () => scrollToId('built') },
       { icon: '💼', label: 'Go to Experience', hint: 'section', action: () => scrollToId('work') },
       { icon: '🎸', label: 'Go to Beyond the Spreadsheets', hint: 'section', action: () => scrollToId('Beyond') },
       { icon: '✉️', label: 'Go to Contact', hint: 'section', action: () => scrollToId('contact') },
@@ -436,6 +435,31 @@ document.addEventListener('DOMContentLoaded', () => {
       { icon: '🎵', label: 'Open SoundCloud', hint: '↗ new tab', action: () => window.open('https://soundcloud.com/jaiwant96', '_blank') },
       { icon: '⬆️', label: 'Back to Top', hint: 'nav', action: () => scrollToId('top') }
     ];
+
+    // "Projects" group + "Play SNATCH!", fed by the JSON that scripts/build_projects.py
+    // embeds in index.html (single source of truth: data/projects.json).
+    try {
+      const dataEl = document.getElementById('projectsData');
+      const projects = dataEl ? JSON.parse(dataEl.textContent) : [];
+      const glyph = { live: '●', building: '◐', private: '◆' };
+      const snatch = projects.find((p) => p.slug === 'snatch');
+      const group = projects.filter((p) => p.page).map((p) => {
+        const anchor = p.url.charAt(0) === '#';
+        return {
+          icon: glyph[p.status] || '◆', label: p.name, hint: anchor ? 'on this page' : 'case study', group: 'Projects',
+          action: () => { if (anchor) scrollToId(p.url.slice(1)); else window.location.href = p.url; }
+        };
+      });
+      if (snatch && snatch.live) {
+        group.push({
+          icon: '▶', label: 'Play SNATCH!', hint: '↗ new tab', group: 'Projects',
+          action: () => window.open(snatch.live, '_blank', 'noopener')
+        });
+      }
+      // one contiguous "Projects" group, right after the section shortcuts
+      const at = commands.findIndex((c) => c.label === 'Copy Email Address');
+      commands.splice(at < 0 ? commands.length : at, 0, ...group);
+    } catch (err) { /* palette still works without project entries */ }
 
     function scrollToId(id) {
       const el = document.getElementById(id);
@@ -451,10 +475,19 @@ document.addEventListener('DOMContentLoaded', () => {
         list.innerHTML = '<li class="cmdk-empty">No matches. Try something else.</li>';
         return;
       }
+      let lastGroup = null;
       filtered.forEach((cmd, i) => {
+        if (cmd.group && cmd.group !== lastGroup) {
+          const head = document.createElement('li');
+          head.className = 'cmdk-group';
+          head.setAttribute('role', 'presentation');
+          head.textContent = cmd.group;
+          list.appendChild(head);
+        }
+        lastGroup = cmd.group || null;
         const li = document.createElement('li');
         li.className = 'cmdk-item' + (i === activeIndex ? ' active' : '');
-        li.innerHTML = `<span class="cmdk-item-icon">${cmd.icon}</span><span>${cmd.label}</span><span class="cmdk-item-hint">${cmd.hint}</span>`;
+        li.innerHTML = `<span class="cmdk-item-icon">${cmd.icon}</span><span>${cmd.label.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</span><span class="cmdk-item-hint">${cmd.hint}</span>`;
         li.addEventListener('click', () => runCommand(cmd));
         list.appendChild(li);
       });
@@ -489,8 +522,8 @@ document.addEventListener('DOMContentLoaded', () => {
     input.addEventListener('input', () => filterCommands(input.value));
     input.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') { closePalette(); return; }
-      if (e.key === 'ArrowDown') { e.preventDefault(); activeIndex = Math.min(activeIndex + 1, filtered.length - 1); render(); }
-      if (e.key === 'ArrowUp') { e.preventDefault(); activeIndex = Math.max(activeIndex - 1, 0); render(); }
+      if (e.key === 'ArrowDown') { e.preventDefault(); activeIndex = Math.min(activeIndex + 1, filtered.length - 1); render(); const a = list.querySelector('.cmdk-item.active'); if (a) a.scrollIntoView({ block: 'nearest' }); }
+      if (e.key === 'ArrowUp') { e.preventDefault(); activeIndex = Math.max(activeIndex - 1, 0); render(); const a = list.querySelector('.cmdk-item.active'); if (a) a.scrollIntoView({ block: 'nearest' }); }
       if (e.key === 'Enter' && filtered[activeIndex]) { e.preventDefault(); runCommand(filtered[activeIndex]); }
     });
 
@@ -526,6 +559,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function closeToolkit() { overlay.classList.remove('open'); }
 
     fab.addEventListener('click', openToolkit);
+    overlay.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', closeToolkit));
     if (closeBtn) closeBtn.addEventListener('click', closeToolkit);
     overlay.addEventListener('click', (e) => { if (e.target === overlay) closeToolkit(); });
     window.addEventListener('keydown', (e) => {
@@ -551,6 +585,8 @@ document.addEventListener('DOMContentLoaded', () => {
         a: "Led core lending transformation on Temenos LOS/LMS for an NBFC-MFI — authored the BRD, designed the to-be journey, baselined 20 KPIs, and ran on-ground go-live support across two branches." },
       { keywords: ['python', 'technical', 'tech stack', 'coding', 'programming', 'sql', 'skill'],
         a: "Python (Pandas) for automation, plus SQL, Excel, PowerPoint, and hands-on Android development. Also fluent in applied generative-AI use cases and ML fundamentals." },
+      { keywords: ['project', 'built', 'side project', 'app', 'android', 'ship', 'portfolio', 'game', 'steering'],
+        a: "Beyond the day job I build and ship personal projects end to end: Steering Club (voice lobbies for India's drivers, with self-hosted voice infra and an Android app), On Duty Club, and SNATCH! (a peer-to-peer browser game). See the 'Things I've Built' section for case studies." },
       { keywords: ['rfp', 'vendor'],
         a: "Ran end-to-end RFPs for a treasury management system and an enterprise document management system — requirements, vendor demos, weighted scoring, final recommendations." },
       { keywords: ['gtm', 'market', 'launch'],
@@ -933,8 +969,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function initHero3D() {
     const canvas = document.getElementById('hero3d');
-    if (!canvas || !window.THREE) return;
-    if (window.getComputedStyle(canvas).display === 'none') return;
+    if (!canvas) return;
+    if (window.getComputedStyle(canvas).display === 'none') return;   // hidden below 1280px: don't even download Three.js
+    if (window.THREE) { startHero3D(canvas); return; }
+    const s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+    s.onload = () => startHero3D(canvas);
+    document.head.appendChild(s);
+  }
+
+  function startHero3D(canvas) {
+    if (!window.THREE) return;
 
     try {
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

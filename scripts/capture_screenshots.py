@@ -131,8 +131,8 @@ def make_home_og() -> None:
     og = gradient(1200, 630, 168)
     d = ImageDraw.Draw(og)
     d.text((72, 150), "Jaiwant Bhushan", font=find_font(True, 64), fill=(242, 245, 247))
-    d.text((72, 255), "Technology strategy consultant", font=find_font(False, 34), fill=(85, 230, 209))
-    d.text((72, 305), "who ships real software.", font=find_font(False, 34), fill=(166, 176, 186))
+    d.text((72, 255), "Strategy by day,", font=find_font(False, 34), fill=(85, 230, 209))
+    d.text((72, 305), "real products on the side.", font=find_font(False, 34), fill=(166, 176, 186))
     d.text((72, 540), "jaiwant.com", font=find_font(False, 28), fill=(166, 176, 186))
     shot = next(iter(sorted((OUT / "steering-club").glob("rooms-desktop-960x*.webp"))), None)
     if shot:

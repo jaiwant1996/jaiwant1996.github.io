@@ -37,19 +37,15 @@
       "facts": [
         {
           "k": "Room size",
-          "v": "12–15"
+          "v": "12–15 people"
         },
         {
           "k": "Mic",
-          "v": "open, mute / unmute"
+          "v": "open, mute any time"
         },
         {
           "k": "Sign-in",
-          "v": "phone OTP"
-        },
-        {
-          "k": "Voice",
-          "v": "self-hosted"
+          "v": "phone number"
         }
       ],
       "screenshots": [
@@ -223,7 +219,7 @@
       ],
       "problem": "Auto, cab, bike-taxi and truck drivers spend long shifts on the road, mostly on their own. I wanted them to have somewhere to talk to other drivers nearby: hands-free, quick to join, and free to use.",
       "built": [
-        "Phone-OTP sign-in and a list of location-based lobbies, each with a live driver count",
+        "Sign-in with a phone number (one-time code) and a list of location-based lobbies, each with a live driver count",
         "Voice rooms of 12–15 people with an open mic and simple mute / unmute, not push-to-talk",
         "Community moderation: when enough people mute someone, the whole room stops hearing them",
         "A native Android app plus a web build, so iOS users are covered too",
@@ -372,7 +368,7 @@
     {
       "slug": "snatch",
       "name": "SNATCH!",
-      "hook": "A 1v1 peer-to-peer arcade game that runs entirely in the browser, with no server and no install.",
+      "hook": "A two-player arcade game you play in your browser: no install, no sign-up, and no game server behind it.",
       "status": "live",
       "category": [
         "apps",
@@ -404,7 +400,7 @@
         },
         {
           "k": "Match",
-          "v": "first to 3, or 90 s"
+          "v": "first to 3, or 90 seconds"
         }
       ],
       "screenshots": [
@@ -487,7 +483,7 @@
     {
       "slug": "kundli-studio",
       "name": "Kundli Studio",
-      "hook": "A Vedic astrology (Jyotish) chart studio built on a single classical method, BPHS, rather than a mash-up of contradictory scoring systems.",
+      "hook": "A Vedic astrology chart studio built on one classical method, instead of a mash-up of conflicting scoring systems.",
       "status": "private",
       "category": [
         "tools"
@@ -508,17 +504,16 @@
       "stack": [
         "Python",
         "Swiss Ephemeris",
-        "JavaScript",
-        "BPHS"
+        "JavaScript"
       ],
       "facts": [
         {
-          "k": "Divisional charts",
+          "k": "Chart types",
           "v": "16"
         },
         {
           "k": "Runs",
-          "v": "locally"
+          "v": "on my computer"
         }
       ],
       "screenshots": [
@@ -607,7 +602,7 @@
     {
       "slug": "freelancer-marketplace",
       "name": "Freelancer Marketplace",
-      "hook": "A marketplace connecting clients with freelancers, with auth, profiles and listings.",
+      "hook": "A marketplace connecting clients with freelancers, with sign-in, profiles and listings.",
       "status": "building",
       "category": [
         "apps"

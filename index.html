@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#05070b">
-<title>Jaiwant Bhushan — Technology Strategy Consultant</title>
-<meta name="description" content="Jaiwant Bhushan — Technology Strategy Consultant specializing in BFSI digital transformation, core-system delivery, and process optimization.">
+<title>Jaiwant Bhushan — Strategy by day, real products on the side</title>
+<meta name="description" content="Technologist who helps banks and lenders modernise their software by day, and designs, builds and launches real products on the side. Projects, résumé and contact.">
 
-<meta property="og:title" content="Jaiwant Bhushan — Technology Strategy Consultant">
-<meta property="og:description" content="I streamline lending journeys, clean up the messy parts, and ship things that work.">
+<meta property="og:title" content="Jaiwant Bhushan — Strategy by day, real products on the side">
+<meta property="og:description" content="I help banks and lenders modernise the software they run on, and I build and ship my own apps on the side.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jaiwant.com/">
 <meta property="og:image" content="https://jaiwant.com/assets/og-home.jpg">
@@ -22,511 +22,223 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/projects.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<div class="grain"></div>
-<div class="cursor-glow" id="cursorGlow"></div>
-<div class="scroll-progress" id="scrollProgress"></div>
-<div class="toast" id="toast"></div>
-
-<!-- COMMAND PALETTE -->
-<div class="cmdk-overlay" id="cmdkOverlay">
-  <div class="cmdk-panel" role="dialog" aria-modal="true" aria-label="Command palette">
-    <div class="cmdk-input-row">
-      <span class="cmdk-icon">⌘</span>
-      <input type="text" id="cmdkInput" class="cmdk-input" placeholder="Jump somewhere, or do something…" autocomplete="off">
-      <kbd class="cmdk-esc">esc</kbd>
-    </div>
-    <ul class="cmdk-list" id="cmdkList"></ul>
-  </div>
-</div>
-
-<!-- RECRUITER TOOLKIT -->
-<button class="recruiter-fab magnetic" id="recruiterFab" type="button" aria-label="Open recruiter toolkit">
-  <span class="recruiter-fab-icon">🎯</span><span class="recruiter-fab-label">For Recruiters</span>
-</button>
-
-<div class="recruiter-overlay" id="recruiterOverlay">
-  <div class="recruiter-panel" role="dialog" aria-modal="true" aria-label="Recruiter toolkit">
-    <div class="recruiter-header">
-      <div class="recruiter-tabs">
-        <button class="recruiter-tab active" id="recruiterTabFacts" data-tab="facts" type="button">Quick Facts</button>
-        <button class="recruiter-tab" id="recruiterTabAsk" data-tab="ask" type="button">Ask a Question</button>
-      </div>
-      <button class="recruiter-close" id="recruiterClose" type="button" aria-label="Close recruiter toolkit">✕</button>
-    </div>
-
-    <div class="recruiter-body">
-      <div class="recruiter-pane active" id="recruiterPaneFacts" data-pane="facts">
-        <p class="recruiter-summary">3+ years · BFSI Technology Consultant · KPMG India</p>
-        <div class="recruiter-fact-grid">
-          <div class="recruiter-fact"><span class="recruiter-fact-label">Location</span><span class="recruiter-fact-val">Gurgaon, India</span></div>
-          <div class="recruiter-fact"><span class="recruiter-fact-label">Experience</span><span class="recruiter-fact-val">3+ yrs, BFSI transformation</span></div>
-          <div class="recruiter-fact"><span class="recruiter-fact-label">Education</span><span class="recruiter-fact-val">MBA + BS Computer Science</span></div>
-          <div class="recruiter-fact"><span class="recruiter-fact-label">Certified</span><span class="recruiter-fact-val">AWS · Azure</span></div>
-          <div class="recruiter-fact recruiter-fact-wide"><span class="recruiter-fact-label">Side projects</span><a class="recruiter-fact-val recruiter-fact-link" href="#built">Ships side projects end to end: product, voice infra, Android →</a></div>
-        </div>
-        <div class="tag-cloud">
-          <span>Core Lending (LOS/LMS)</span>
-          <span>RFP &amp; Vendor Selection</span>
-          <span>KPI Baselining</span>
-          <span>Python (Pandas)</span>
-          <span>GTM Strategy</span>
-        </div>
-        <div class="recruiter-actions">
-          <a href="assets/resume.pdf" download class="btn btn-primary magnetic">Download Résumé <span class="arrow">→</span></a>
-          <a href="mailto:jaiwant96@gmail.com" class="btn btn-ghost magnetic">Email Me</a>
-        </div>
-      </div>
-
-      <div class="recruiter-pane" id="recruiterPaneAsk" data-pane="ask">
-        <div class="recruiter-chat" id="recruiterChat"></div>
-        <div class="recruiter-chips" id="recruiterChips">
-          <button type="button" data-q="What's your BFSI experience?">BFSI experience?</button>
-          <button type="button" data-q="What are your technical skills?">Technical skills?</button>
-          <button type="button" data-q="What's your education?">Education?</button>
-          <button type="button" data-q="How do I contact you?">Contact info?</button>
-        </div>
-        <form class="recruiter-ask-form" id="recruiterAskForm">
-          <input type="text" id="recruiterAskInput" placeholder="Ask anything…" autocomplete="off">
-          <button type="submit" aria-label="Send">→</button>
-        </form>
-      </div>
-    </div>
-  </div>
-</div>
-
-<nav class="navbar" id="navbar">
+<header class="navbar" id="navbar">
   <div class="nav-inner">
-    <a href="#top" class="logo">
-      <img src="assets/logo-emblem.png" alt="" class="logo-mark" width="34" height="34" aria-hidden="true">
+    <a href="#top" class="logo" aria-label="Jaiwant Bhushan, back to top">
+      <img src="assets/logo-emblem.png" alt="" class="logo-mark" width="34" height="34">
       <span class="logo-word">Jaiwant<span class="logo-dot">.</span></span>
     </a>
-    <button class="cmdk-trigger" id="cmdkTrigger" type="button" aria-label="Open command palette">
-      <span>Quick jump</span><kbd>⌘K</kbd>
-    </button>
-    <ul class="nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#built">Built</a></li>
-      <li><a href="#work">Experience</a></li>
-      <li><a href="#Beyond">Beyond The Spreadsheets</a></li>
-      <li><a href="#contact" class="nav-cta magnetic">Hire Me</a></li>
-      <li><a href="#sendMessage" class="nav-cta nav-cta-outline magnetic">Contact Me</a></li>
-    </ul>
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+    <nav class="nav-menu" id="navMenu" aria-label="Sections">
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#built">Things I've built</a></li>
+        <li><a href="#work">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a href="assets/resume.pdf" download class="nav-resume">Résumé</a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">
       <span></span><span></span><span></span>
     </button>
   </div>
-</nav>
+</header>
 
-<main id="top">
+<main id="main">
 
-  <!-- HERO -->
-  <section class="hero">
-    <canvas id="starfield"></canvas>
-    <div class="hero-glow hero-glow-1"></div>
-    <div class="hero-glow hero-glow-2"></div>
-    <div class="hero-photo reveal">
-      <div class="hero-photo-ring">
+  <!-- 1 · HERO -->
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div class="hero-photo">
         <img src="assets/profile.jpg" alt="Portrait of Jaiwant Bhushan" fetchpriority="high" decoding="async" width="720" height="720">
       </div>
-    </div>
-    <canvas id="hero3d" class="hero-3d" aria-hidden="true"></canvas>
-
-    <div class="container hero-content">
-      <div class="hero-badges">
-      <span class="avail-badge reveal"><span class="avail-dot"></span>Open to new opportunities</span>
-      <!-- BUILD-BADGE:START (generated by scripts/build_projects.py) -->
-<a class="avail-badge build-badge reveal" href="/projects/steering-club/"><span class="avail-dot build-dot"></span>Currently building: Steering Club</a>
+      <div class="hero-copy">
+        <!-- BUILD-BADGE:START (generated by scripts/build_projects.py) -->
+<a class="status" href="/projects/steering-club/"><span class="status-dot" aria-hidden="true"></span>Currently building: Steering Club</a>
 <!-- BUILD-BADGE:END -->
-      </div>
-      <p class="eyebrow reveal" id="eyebrowScramble">TECHNOLOGY STRATEGY · AI · AUTOMATION</p>
-      <p class="hero-greeting reveal" id="liveGreeting"></p>
-      <h1 class="hero-title reveal">
-        Jaiwant Bhushan.
-      </h1>
-      <div class="hero-rotator reveal">
-        <span class="rotator-prefix">I</span>
-        <span class="rotator-text" id="rotatorText"></span>
-        <span class="cursor-blink">|</span>
-      </div>
-      <p class="hero-sub reveal">
-        I spend my days helping financial institutions modernize technology and my evenings exploring AI, history, and
-        how complex systems actually work. Somewhere in between, I hunt down the boring parts and quietly get rid of them.
-      </p>
-      <div class="hero-cta reveal">
-        <a href="#contact" class="btn btn-primary magnetic">Let's Build Business <span class="arrow">→</span></a>
-        <a href="#work" class="btn btn-ghost magnetic">See the Work</a>
-        <a href="#built" class="btn btn-quiet">See what I've built <span class="arrow" aria-hidden="true">↓</span></a>
-      </div>
-    </div>
-
-    <div class="scroll-hint">
-      <span>Scroll</span>
-      <div class="scroll-line"></div>
-    </div>
-  </section>
-
-  <!-- MARQUEE TICKER -->
-  <div class="marquee-band">
-    <div class="marquee-track">
-      <span class="kw kw-a">PYTHON</span><span class="dot">·</span><span class="kw kw-b">AUTOMATION</span><span class="dot">·</span><span class="kw kw-a">CLOUD</span><span class="dot">·</span><span class="kw kw-b">GEN AI</span><span class="dot">·</span><span class="kw kw-a">RFP STRATEGY</span><span class="dot">·</span><span class="kw kw-b">PROGRAM MANAGEMENT</span><span class="dot">·</span><span class="kw kw-a">DIGITAL TRANSFORMATION</span><span class="dot">·</span><span class="kw kw-b">GO-LIVE SUPPORT</span><span class="dot">·</span><span class="kw kw-a">GTM STRATEGY</span><span class="dot">·</span>
-      <span class="kw kw-a">PYTHON</span><span class="dot">·</span><span class="kw kw-b">AUTOMATION</span><span class="dot">·</span><span class="kw kw-a">CLOUD</span><span class="dot">·</span><span class="kw kw-b">GEN AI</span><span class="dot">·</span><span class="kw kw-a">RFP STRATEGY</span><span class="dot">·</span><span class="kw kw-b">PROGRAM MANAGEMENT</span><span class="dot">·</span><span class="kw kw-a">DIGITAL TRANSFORMATION</span><span class="dot">·</span><span class="kw kw-b">GO-LIVE SUPPORT</span><span class="dot">·</span><span class="kw kw-a">GTM STRATEGY</span><span class="dot">·</span>
-    </div>
-  </div>
-
-  <!-- STATS BENTO -->
-  <section class="stats-section container">
-    <div class="bento-grid stats-grid">
-      <div class="bento-tile tilt reveal-up">
-        <p class="stat-num" data-count="3">0</p>
-        <p class="stat-suffix">+ yrs</p>
-        <p class="stat-label">Turning BFSI chaos into KPIs @ KPMG</p>
-      </div>
-      <div class="bento-tile tilt reveal-up">
-        <p class="stat-num-text">AWS + Azure</p>
-        <p class="stat-label">Certified. The cloud trusts me, mostly.</p>
-      </div>
-      <div class="bento-tile tilt reveal-up">
-        <p class="stat-num-text">1 app, 0 co-founders</p>
-        <p class="stat-label">Solo-built &amp; shipped. No permission asked.</p>
-      </div>
-      <div class="bento-tile tilt reveal-up">
-        <p class="stat-num" data-count="15">0</p>
-        <p class="stat-suffix">+ yrs</p>
-        <p class="stat-label">Self-taught guitar. No teacher, no syllabus, still shreds.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ABOUT -->
-  <section class="about-section container" id="about">
-    <div class="section-head reveal">
-      <p class="section-tag">01 / About</p>
-      <h2>A consultant who codes.<br>Or a coder who consults.<span class="gradient-text"> Still deciding.</span></h2>
-    </div>
-    <div class="about-grid">
-      <p class="about-text reveal-up">
-        MBA + Computer Science degree — one half builds the system, the other half explains,
-        in a 40-slide deck, why it broke. I like systems: business, software,
-        and whatever's breaking today.
-      </p>
-      <div class="about-card reveal-up tilt">
-        <p class="about-card-title">Quick facts</p>
-        <ul class="about-list">
-          <li><span>📍</span> Gurgaon, India</li>
-          <li><span>🎓</span> MBA — Symbiosis International University</li>
-          <li><span>🎓</span> BS Computer Science — Michigan State University</li>
-          <li><span>☁️</span> AWS + Azure Certified</li>
-          <li><span>🎸</span> 15+ yrs guitar, 0 formal lessons</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- SKILLS / WHAT I DO -->
-  <section class="skills-section container" id="skills">
-    <div class="section-head reveal">
-      <p class="section-tag">02 / What I Do</p>
-      <h2>Strategy on paper. <span class="gradient-text">Systems in production.</span></h2>
-    </div>
-
-    <div class="bento-grid skills-grid">
-
-      <div class="bento-tile tile-wide tilt reveal-up">
-        <p class="tile-icon">⚙️</p>
-        <h3>How I Optimize Work</h3>
-        <p class="tile-desc">I don't do repetitive work twice — I script it.</p>
-        <ul class="tile-list">
-          <li>Streamlined KPI pipelines Excel still hasn't forgiven me for</li>
-          <li>Wrote Python scripts to speed up proposal-making</li>
-          <li>Scripted the project-management artifacts nobody wants to update by hand</li>
-          <li>Turned <s>boring</s> <i>stunning</i> PowerPoint reports into a one-click job</li>
-          <li>Built an Android app solo — nights, weekends, zero co-founders</li>
-        </ul>
-
-        <div class="automation-demo" id="kpi-demo">
-          <div class="automation-demo-head">
-            <p class="automation-demo-label">// a KPI pipeline, before I get to it</p>
-            <button type="button" class="automation-demo-btn magnetic" id="automationBtn">Tidy it up <span class="arrow">→</span></button>
-          </div>
-          <div class="automation-grid" id="automationGrid">
-            <div class="automation-row automation-header">
-              <span>Client</span><span>Status</span><span>Owner</span><span>Updated</span>
-            </div>
-            <div class="automation-row" data-row="0">
-              <span data-field="client" data-messy="hdfc Bank" data-clean="HDFC Bank">hdfc Bank</span><span data-field="status" data-messy="in-progress" data-clean="In Progress">in-progress</span><span data-field="owner" data-messy="r.sharma" data-clean="R. Sharma">r.sharma</span><span data-field="updated" data-messy="03/14/24" data-clean="14 Mar 2024">03/14/24</span>
-            </div>
-            <div class="automation-row" data-row="1">
-              <span data-field="client" data-messy="ICICI  ltd" data-clean="ICICI Ltd.">ICICI  ltd</span><span data-field="status" data-messy="DONE" data-clean="Done">DONE</span><span data-field="owner" data-messy="A Verma" data-clean="A. Verma">A Verma</span><span data-field="updated" data-messy="2024-03-09" data-clean="09 Mar 2024">2024-03-09</span>
-            </div>
-            <div class="automation-row" data-row="2">
-              <span data-field="client" data-messy="axis Bank Ltd." data-clean="Axis Bank Ltd.">axis Bank Ltd.</span><span data-field="status" data-messy="pending" data-clean="Pending">pending</span><span data-field="owner" data-messy="s.iyer" data-clean="S. Iyer">s.iyer</span><span data-field="updated" data-messy="14-3-24" data-clean="14 Mar 2024">14-3-24</span>
-            </div>
-            <div class="automation-row" data-row="3">
-              <span data-field="client" data-messy="Kotak MAHINDRA" data-clean="Kotak Mahindra">Kotak MAHINDRA</span><span data-field="status" data-messy="in progress" data-clean="In Progress">in progress</span><span data-field="owner" data-messy="R SHARMA" data-clean="R. Sharma">R SHARMA</span><span data-field="updated" data-messy="3/15/2024" data-clean="15 Mar 2024">3/15/2024</span>
-            </div>
-          </div>
-          <p class="automation-demo-stat" id="automationStat"></p>
-        </div>
-      </div>
-
-      <div class="bento-tile tilt reveal-up">
-        <p class="tile-icon">💼</p>
-        <h3>Strategy &amp; Business</h3>
-        <div class="tag-cloud">
-          <span>Business Requirements (BRD)</span>
-          <span>As-Is / To-Be Design</span>
-          <span>RFP &amp; Vendor Selection</span>
-          <span>KPI Baselining &amp; Forecasting</span>
-          <span>GTM Strategy</span>
-          <span>Competitive Benchmarking</span>
-          <span>Program Governance (PSC)</span>
-          <span>Regulatory Landscape Analysis</span>
-          <span>Change Management</span>
-        </div>
-      </div>
-
-      <div class="bento-tile tilt reveal-up">
-        <p class="tile-icon">💻</p>
-        <h3>Technical</h3>
-        <div class="tag-cloud">
-          <span>Python (Pandas)</span>
-          <span>SQL</span>
-          <span>Excel</span>
-          <span>PowerPoint</span>
-          <span>Android Development</span>
-          <span>Generative AI &amp; ML</span>
-        </div>
-      </div>
-
-      <div class="bento-tile tilt reveal-up">
-        <p class="tile-icon">📜</p>
-        <h3>Certifications</h3>
-        <p class="tile-desc">The cloud, officially, trusts me.</p>
-        <ul class="tile-list-plain">
-          <li>AWS Certified Cloud Practitioner (2022)</li>
-          <li>Microsoft AZ-900 Azure Fundamentals (2025)</li>
-        </ul>
-      </div>
-
-    </div>
-
-    <!-- SKILLS RADAR -->
-    <div class="radar-panel glow-border reveal-up spotlight">
-      <div class="radar-canvas-wrap">
-        <canvas id="skillsRadar" width="520" height="520" aria-hidden="true"></canvas>
-      </div>
-      <div class="radar-copy">
-        <p class="section-tag">Signal, not noise</p>
-        <h3>A balanced operator.</h3>
-        <p class="radar-desc">
-          Most consultants pick a lane — strategy or delivery, business or code.
-          I sit deliberately in the overlap. Here's the honest spread.
+        <h1 class="hero-title">
+          <span class="hero-name">Jaiwant Bhushan</span>
+          A technologist who does strategy by day and ships real products on the side.
+        </h1>
+        <p class="hero-sub">
+          By day, I help banks and lenders fix and modernise the software they run on.
+          On my own time, I design, build and launch apps from scratch.
         </p>
-        <ul class="radar-legend" id="radarLegend"></ul>
+        <div class="hero-cta">
+          <a href="#built" class="btn btn-primary">See what I've built <span aria-hidden="true">↓</span></a>
+          <a href="assets/resume.pdf" download class="btn btn-ghost">Download résumé</a>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- THINGS I'VE BUILT (generated from data/projects.json by scripts/build_projects.py — edit the JSON, not this block) -->
+  <!-- 2 · ABOUT -->
+  <section class="about-section container" id="about">
+    <div class="section-head pj-fade">
+      <p class="section-tag">About</p>
+      <h2>Part strategist, part builder.</h2>
+    </div>
+    <div class="about-body pj-fade">
+      <p>
+        I work at KPMG in India, helping banks and lenders fix and modernise the software they run on.
+        Outside work, I build my own products, from a voice app for India's drivers to a game you play in the browser,
+        because I like taking an idea from nothing to something people can use.
+        I studied both business and computer science, so I can talk to the people who make the decisions and the people who build the thing.
+      </p>
+      <dl class="facts-row">
+        <div><dt>Based in</dt><dd>Gurgaon, India</dd></div>
+        <div><dt>Day job</dt><dd>KPMG, 3+ years</dd></div>
+        <div><dt>Studied</dt><dd>MBA · BS Computer Science</dd></div>
+        <div><dt>Certified</dt><dd>AWS · Azure</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 3 · THINGS I'VE BUILT (the centrepiece). Generated from data/projects.json by scripts/build_projects.py — edit the JSON, not the block between the markers. -->
+  <div class="built-band">
   <!-- PROJECTS:START -->
 <section class="projects-section container" id="built" aria-labelledby="builtHeading">
-    <div class="section-head reveal">
-      <p class="section-tag">03 / Things I've Built</p>
-      <h2 id="builtHeading">Proof, not just slides. <span class="gradient-text">Things I've actually shipped.</span></h2>
-      <p class="pj-lede">Personal projects, built end to end on my own time: product, voice infrastructure, Android. Open any tile for the case study: the problem, the build, and the trade-offs.</p>
+    <div class="section-head pj-fade">
+      <p class="section-tag">Side projects</p>
+      <h2 id="builtHeading">Things I've built.</h2>
+      <p class="pj-lede">Apps and tools I design, build and launch on my own time. Open any tile for a short write-up: the problem, what I built, and the trade-offs I chose.</p>
     </div>
-    <div class="pj-filters" role="group" aria-label="Filter projects"><button type="button" class="pj-chip is-active" data-filter="all" aria-pressed="true">All<span class="pj-count">5</span></button><button type="button" class="pj-chip" data-filter="live" aria-pressed="false">Live<span class="pj-count">1</span></button><button type="button" class="pj-chip" data-filter="building" aria-pressed="false">Building<span class="pj-count">3</span></button><button type="button" class="pj-chip" data-filter="tools" aria-pressed="false">Tools<span class="pj-count">1</span></button></div>
-    <p class="sr-only" id="pjAnnounce" role="status" aria-live="polite"></p>
     <div class="pj-grid" id="pjGrid">
-<article class="pj-tile pj-tile--feature pj-tile--linked" data-tags="apps building community" data-slug="steering-club" style="--project-hue:168;--i:0"><div class="pj-inner"><div class="pj-media pj-media--duo" style="--project-hue:168"><div class="pj-device pj-device--browser pj-device--main"><div class="pj-chrome" aria-hidden="true"><span class="pj-lights"><i></i><i></i><i></i></span><span class="pj-url">app.steeringclub.com</span></div><div class="pj-screen" style="aspect-ratio:960/600"><img src="/assets/projects/steering-club/rooms-desktop-960x600.webp" srcset="/assets/projects/steering-club/rooms-desktop-480x300.webp 480w, /assets/projects/steering-club/rooms-desktop-960x600.webp 960w, /assets/projects/steering-club/rooms-desktop-1440x900.webp 1440w" sizes="(max-width: 720px) 90vw, (max-width: 1100px) 60vw, 520px" width="960" height="600" alt="Steering Club web app in a laptop browser: the All rooms list for Delhi NCR, with rooms such as Road alerts, Mechanics and repairs, CNG and charging, and Earnings talk." decoding="async" loading="lazy" class="is-active"></div></div><div class="pj-device pj-device--phone pj-device--overlap"><div class="pj-bezel"><span class="pj-notch" aria-hidden="true"></span><div class="pj-screen" style="aspect-ratio:780/1688"><img src="/assets/projects/steering-club/lobby-mobile-780x1688.webp" srcset="/assets/projects/steering-club/lobby-mobile-390x844.webp 390w, /assets/projects/steering-club/lobby-mobile-780x1688.webp 780w" sizes="(max-width: 720px) 38vw, 190px" width="780" height="1688" alt="Steering Club on a phone: the Home screen shows a question of the day, a Delhi NCR voice room with a Listen button, and filters for Near, City, Upcoming and All rooms." decoding="async" loading="lazy" class="is-active"></div></div></div></div><div class="pj-body"><div class="pj-meta"><span class="pj-pill pj-pill--building"><span class="pj-glyph" aria-hidden="true">◐</span>Building</span><a class="pj-family" href="/projects/on-duty-club/">Sister project of On Duty Club <span aria-hidden="true">→</span></a></div><h3 class="pj-title"><a class="pj-stretch" href="/projects/steering-club/">Steering Club</a></h3><p class="pj-hook">Voice-and-text lobbies where India&#x27;s auto, cab, bike-taxi and truck drivers can talk to each other while on duty.</p><dl class="pj-facts"><div><dt>Room size</dt><dd>12–15</dd></div><div><dt>Mic</dt><dd>open, mute / unmute</dd></div><div><dt>Sign-in</dt><dd>phone OTP</dd></div><div><dt>Voice</dt><dd>self-hosted</dd></div></dl><ul class="pj-chips" aria-label="Stack"><li>Firebase</li><li>LiveKit</li><li>WebRTC</li><li>Android</li><li>DigitalOcean</li></ul><div class="pj-actions"><a class="pj-btn pj-btn--primary" href="https://app.steeringclub.com" target="_blank" rel="noopener">Visit <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a><a class="pj-btn pj-btn--text" href="/projects/steering-club/" aria-label="Steering Club case study">Case study <span aria-hidden="true">→</span></a></div></div></div></article>
+<article class="pj-tile pj-tile--feature pj-tile--linked" data-tags="apps building community" data-slug="steering-club" style="--project-hue:168;--i:0"><div class="pj-inner"><div class="pj-media pj-media--duo" style="--project-hue:168"><div class="pj-device pj-device--browser pj-device--main"><div class="pj-chrome" aria-hidden="true"><span class="pj-lights"><i></i><i></i><i></i></span><span class="pj-url">app.steeringclub.com</span></div><div class="pj-screen" style="aspect-ratio:960/600"><img src="/assets/projects/steering-club/rooms-desktop-960x600.webp" srcset="/assets/projects/steering-club/rooms-desktop-480x300.webp 480w, /assets/projects/steering-club/rooms-desktop-960x600.webp 960w, /assets/projects/steering-club/rooms-desktop-1440x900.webp 1440w" sizes="(max-width: 720px) 90vw, (max-width: 1100px) 60vw, 520px" width="960" height="600" alt="Steering Club web app in a laptop browser: the All rooms list for Delhi NCR, with rooms such as Road alerts, Mechanics and repairs, CNG and charging, and Earnings talk." decoding="async" loading="lazy" class="is-active"></div></div><div class="pj-device pj-device--phone pj-device--overlap"><div class="pj-bezel"><span class="pj-notch" aria-hidden="true"></span><div class="pj-screen" style="aspect-ratio:780/1688"><img src="/assets/projects/steering-club/lobby-mobile-780x1688.webp" srcset="/assets/projects/steering-club/lobby-mobile-390x844.webp 390w, /assets/projects/steering-club/lobby-mobile-780x1688.webp 780w" sizes="(max-width: 720px) 38vw, 190px" width="780" height="1688" alt="Steering Club on a phone: the Home screen shows a question of the day, a Delhi NCR voice room with a Listen button, and filters for Near, City, Upcoming and All rooms." decoding="async" loading="lazy" class="is-active"></div></div></div></div><div class="pj-body"><div class="pj-meta"><span class="pj-pill pj-pill--building"><span class="pj-glyph" aria-hidden="true">◐</span>Building</span><a class="pj-family" href="/projects/on-duty-club/">Sister project of On Duty Club <span aria-hidden="true">→</span></a></div><h3 class="pj-title"><a class="pj-stretch" href="/projects/steering-club/">Steering Club</a></h3><p class="pj-hook">Voice-and-text lobbies where India&#x27;s auto, cab, bike-taxi and truck drivers can talk to each other while on duty.</p><dl class="pj-facts"><div><dt>Room size</dt><dd>12–15 people</dd></div><div><dt>Mic</dt><dd>open, mute any time</dd></div><div><dt>Sign-in</dt><dd>phone number</dd></div></dl><ul class="pj-chips" aria-label="Stack"><li>Firebase</li><li>LiveKit</li><li>WebRTC</li><li>Android</li><li>DigitalOcean</li></ul><div class="pj-actions"><a class="pj-btn pj-btn--primary" href="https://app.steeringclub.com" target="_blank" rel="noopener">Visit <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a><a class="pj-btn pj-btn--text" href="/projects/steering-club/" aria-label="Steering Club case study">Case study <span aria-hidden="true">→</span></a></div></div></div></article>
 <article class="pj-tile pj-tile--small pj-tile--linked" data-tags="apps building community" data-slug="on-duty-club" style="--project-hue:168;--i:1"><div class="pj-inner"><div class="pj-media pj-media--browser" style="--project-hue:168"><div class="pj-device pj-device--browser "><div class="pj-chrome" aria-hidden="true"><span class="pj-lights"><i></i><i></i><i></i></span><span class="pj-url">ondutyclub.com</span></div><div class="pj-screen" style="aspect-ratio:960/600"><img src="/assets/projects/on-duty-club/home-desktop-960x600.webp" srcset="/assets/projects/on-duty-club/home-desktop-480x300.webp 480w, /assets/projects/on-duty-club/home-desktop-960x600.webp 960w, /assets/projects/on-duty-club/home-desktop-1440x900.webp 1440w" sizes="(max-width: 720px) 90vw, (max-width: 1100px) 45vw, 400px" width="960" height="600" alt="On Duty Club&#x27;s home page on a laptop: the seafarers&#x27; community landing page." decoding="async" loading="lazy" class="is-active"></div></div></div><div class="pj-body"><div class="pj-meta"><span class="pj-pill pj-pill--building"><span class="pj-glyph" aria-hidden="true">◐</span>Building</span><a class="pj-family" href="/projects/steering-club/">Sister project of Steering Club <span aria-hidden="true">→</span></a></div><h3 class="pj-title"><a class="pj-stretch" href="/projects/on-duty-club/">On Duty Club</a></h3><p class="pj-hook">A trusted community for seafarers: find shipmates, get answers, stay safe from scams and get help at sea.</p><ul class="pj-chips" aria-label="Stack"><li>Next.js</li><li>TypeScript</li><li>Tailwind</li><li>Firestore</li><li>Firebase App Hosting</li></ul><div class="pj-actions"><a class="pj-btn" href="https://ondutyclub.com" target="_blank" rel="noopener">Visit <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a><a class="pj-btn pj-btn--text" href="/projects/on-duty-club/" aria-label="On Duty Club case study">Case study <span aria-hidden="true">→</span></a></div></div></div></article>
-<article class="pj-tile pj-tile--medium pj-tile--cta pj-tile--linked" data-tags="apps games live" data-slug="snatch" style="--project-hue:330;--i:2"><div class="pj-inner"><div class="pj-media pj-media--browser" style="--project-hue:330"><div class="pj-device pj-device--browser "><div class="pj-chrome" aria-hidden="true"><span class="pj-lights"><i></i><i></i><i></i></span><span class="pj-url">snatch.jaiwant.com</span></div><div class="pj-screen" style="aspect-ratio:960/600"><img src="/assets/projects/snatch/home-desktop-960x600.webp" srcset="/assets/projects/snatch/home-desktop-480x300.webp 480w, /assets/projects/snatch/home-desktop-960x600.webp 960w, /assets/projects/snatch/home-desktop-1440x900.webp 1440w" sizes="(max-width: 720px) 90vw, (max-width: 1100px) 45vw, 400px" width="960" height="600" alt="SNATCH! on a laptop: the game&#x27;s home screen." decoding="async" loading="lazy" class="is-active"></div></div></div><div class="pj-body"><div class="pj-meta"><span class="pj-pill pj-pill--live"><i class="pj-dot" aria-hidden="true"></i>Live</span></div><h3 class="pj-title"><a class="pj-stretch" href="/projects/snatch/">SNATCH!</a></h3><p class="pj-hook">A 1v1 peer-to-peer arcade game that runs entirely in the browser, with no server and no install.</p><dl class="pj-facts"><div><dt>Players</dt><dd>2</dd></div><div><dt>Match</dt><dd>first to 3, or 90 s</dd></div></dl><ul class="pj-chips" aria-label="Stack"><li>TypeScript</li><li>Phaser 3</li><li>WebRTC</li><li>Vite</li></ul><div class="pj-actions"><a class="pj-btn pj-btn--primary" href="https://snatch.jaiwant.com" target="_blank" rel="noopener">Play now <span aria-hidden="true">→</span><span class="sr-only"> (opens in a new tab)</span></a><a class="pj-btn" href="https://github.com/jaiwant1996/snatch" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a><a class="pj-btn pj-btn--text" href="/projects/snatch/" aria-label="SNATCH! case study">Case study <span aria-hidden="true">→</span></a></div></div></div></article>
-<article class="pj-tile pj-tile--small pj-tile--linked" data-tags="private tools" data-slug="kundli-studio" style="--project-hue:40;--i:3"><div class="pj-inner"><div class="pj-media pj-media--browser" style="--project-hue:40"><div class="pj-device pj-device--browser "><div class="pj-chrome" aria-hidden="true"><span class="pj-lights"><i></i><i></i><i></i></span><span class="pj-url">localhost:8764</span></div><div class="pj-screen" style="aspect-ratio:960/600" data-cycle="1"><img src="/assets/projects/kundli-studio/overview-desktop-960x600.webp" srcset="/assets/projects/kundli-studio/overview-desktop-480x300.webp 480w, /assets/projects/kundli-studio/overview-desktop-960x600.webp 960w, /assets/projects/kundli-studio/overview-desktop-1440x900.webp 1440w" sizes="(max-width: 720px) 90vw, (max-width: 1100px) 45vw, 400px" width="960" height="600" alt="Kundli Studio on a laptop: the Overview of a sample chart with the ascendant, moon and sun signs, the running Vimshottari dasha as a ring, house-by-house strengths and a transit summary." decoding="async" loading="lazy" class="is-active"><img src="/assets/projects/kundli-studio/birth-chart-desktop-960x600.webp" srcset="/assets/projects/kundli-studio/birth-chart-desktop-480x300.webp 480w, /assets/projects/kundli-studio/birth-chart-desktop-960x600.webp 960w, /assets/projects/kundli-studio/birth-chart-desktop-1440x900.webp 1440w" sizes="(max-width: 720px) 90vw, (max-width: 1100px) 45vw, 400px" width="960" height="600" alt="Kundli Studio on a laptop: the Birth chart tab with the sample chart drawn in North Indian style beside the planetary positions table." decoding="async" loading="lazy"></div></div></div><div class="pj-body"><div class="pj-meta"><span class="pj-pill pj-pill--private"><span class="pj-glyph" aria-hidden="true">◆</span>Private tool</span></div><h3 class="pj-title"><a class="pj-stretch" href="/projects/kundli-studio/">Kundli Studio</a></h3><p class="pj-hook">A Vedic astrology (Jyotish) chart studio built on a single classical method, BPHS, rather than a mash-up of contradictory scoring systems.</p><dl class="pj-facts"><div><dt>Divisional charts</dt><dd>16</dd></div><div><dt>Runs</dt><dd>locally</dd></div></dl><ul class="pj-chips" aria-label="Stack"><li>Python</li><li>Swiss Ephemeris</li><li>JavaScript</li><li>BPHS</li></ul><div class="pj-actions"><a class="pj-btn pj-btn--text" href="/projects/kundli-studio/" aria-label="Kundli Studio case study">Case study <span aria-hidden="true">→</span></a><span class="pj-note">Screenshots only</span></div></div></div></article>
-<article class="pj-tile pj-tile--strip" data-tags="apps building" data-slug="freelancer-marketplace" style="--project-hue:250;--i:4"><div class="pj-inner"><div class="pj-body"><div class="pj-meta"><span class="pj-pill pj-pill--building"><span class="pj-glyph" aria-hidden="true">◐</span>Building</span></div><h3 class="pj-title">Freelancer Marketplace</h3><p class="pj-hook">A marketplace connecting clients with freelancers, with auth, profiles and listings.</p><ul class="pj-chips" aria-label="Stack"><li>Next.js</li><li>Prisma</li><li>Clerk</li></ul><div class="pj-actions"><span class="pj-note">In progress</span></div></div></div></article>
+<article class="pj-tile pj-tile--medium pj-tile--cta pj-tile--linked" data-tags="apps games live" data-slug="snatch" style="--project-hue:330;--i:2"><div class="pj-inner"><div class="pj-media pj-media--browser" style="--project-hue:330"><div class="pj-device pj-device--browser "><div class="pj-chrome" aria-hidden="true"><span class="pj-lights"><i></i><i></i><i></i></span><span class="pj-url">snatch.jaiwant.com</span></div><div class="pj-screen" style="aspect-ratio:960/600"><img src="/assets/projects/snatch/home-desktop-960x600.webp" srcset="/assets/projects/snatch/home-desktop-480x300.webp 480w, /assets/projects/snatch/home-desktop-960x600.webp 960w, /assets/projects/snatch/home-desktop-1440x900.webp 1440w" sizes="(max-width: 720px) 90vw, (max-width: 1100px) 45vw, 400px" width="960" height="600" alt="SNATCH! on a laptop: the game&#x27;s home screen." decoding="async" loading="lazy" class="is-active"></div></div></div><div class="pj-body"><div class="pj-meta"><span class="pj-pill pj-pill--live"><i class="pj-dot" aria-hidden="true"></i>Live</span></div><h3 class="pj-title"><a class="pj-stretch" href="/projects/snatch/">SNATCH!</a></h3><p class="pj-hook">A two-player arcade game you play in your browser: no install, no sign-up, and no game server behind it.</p><dl class="pj-facts"><div><dt>Players</dt><dd>2</dd></div><div><dt>Match</dt><dd>first to 3, or 90 seconds</dd></div></dl><ul class="pj-chips" aria-label="Stack"><li>TypeScript</li><li>Phaser 3</li><li>WebRTC</li><li>Vite</li></ul><div class="pj-actions"><a class="pj-btn pj-btn--primary" href="https://snatch.jaiwant.com" target="_blank" rel="noopener">Play now <span aria-hidden="true">→</span><span class="sr-only"> (opens in a new tab)</span></a><a class="pj-btn" href="https://github.com/jaiwant1996/snatch" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a><a class="pj-btn pj-btn--text" href="/projects/snatch/" aria-label="SNATCH! case study">Case study <span aria-hidden="true">→</span></a></div></div></div></article>
+<article class="pj-tile pj-tile--small pj-tile--linked" data-tags="private tools" data-slug="kundli-studio" style="--project-hue:40;--i:3"><div class="pj-inner"><div class="pj-media pj-media--browser" style="--project-hue:40"><div class="pj-device pj-device--browser "><div class="pj-chrome" aria-hidden="true"><span class="pj-lights"><i></i><i></i><i></i></span><span class="pj-url">localhost:8764</span></div><div class="pj-screen" style="aspect-ratio:960/600" data-cycle="1"><img src="/assets/projects/kundli-studio/overview-desktop-960x600.webp" srcset="/assets/projects/kundli-studio/overview-desktop-480x300.webp 480w, /assets/projects/kundli-studio/overview-desktop-960x600.webp 960w, /assets/projects/kundli-studio/overview-desktop-1440x900.webp 1440w" sizes="(max-width: 720px) 90vw, (max-width: 1100px) 45vw, 400px" width="960" height="600" alt="Kundli Studio on a laptop: the Overview of a sample chart with the ascendant, moon and sun signs, the running Vimshottari dasha as a ring, house-by-house strengths and a transit summary." decoding="async" loading="lazy" class="is-active"><img src="/assets/projects/kundli-studio/birth-chart-desktop-960x600.webp" srcset="/assets/projects/kundli-studio/birth-chart-desktop-480x300.webp 480w, /assets/projects/kundli-studio/birth-chart-desktop-960x600.webp 960w, /assets/projects/kundli-studio/birth-chart-desktop-1440x900.webp 1440w" sizes="(max-width: 720px) 90vw, (max-width: 1100px) 45vw, 400px" width="960" height="600" alt="Kundli Studio on a laptop: the Birth chart tab with the sample chart drawn in North Indian style beside the planetary positions table." decoding="async" loading="lazy"></div></div></div><div class="pj-body"><div class="pj-meta"><span class="pj-pill pj-pill--private"><span class="pj-glyph" aria-hidden="true">◆</span>Private tool</span></div><h3 class="pj-title"><a class="pj-stretch" href="/projects/kundli-studio/">Kundli Studio</a></h3><p class="pj-hook">A Vedic astrology chart studio built on one classical method, instead of a mash-up of conflicting scoring systems.</p><dl class="pj-facts"><div><dt>Chart types</dt><dd>16</dd></div><div><dt>Runs</dt><dd>on my computer</dd></div></dl><ul class="pj-chips" aria-label="Stack"><li>Python</li><li>Swiss Ephemeris</li><li>JavaScript</li></ul><div class="pj-actions"><a class="pj-btn pj-btn--text" href="/projects/kundli-studio/" aria-label="Kundli Studio case study">Case study <span aria-hidden="true">→</span></a><span class="pj-note">Screenshots only</span></div></div></div></article>
+<article class="pj-tile pj-tile--strip" data-tags="apps building" data-slug="freelancer-marketplace" style="--project-hue:250;--i:4"><div class="pj-inner"><div class="pj-body"><div class="pj-meta"><span class="pj-pill pj-pill--building"><span class="pj-glyph" aria-hidden="true">◐</span>Building</span></div><h3 class="pj-title">Freelancer Marketplace</h3><p class="pj-hook">A marketplace connecting clients with freelancers, with sign-in, profiles and listings.</p><ul class="pj-chips" aria-label="Stack"><li>Next.js</li><li>Prisma</li><li>Clerk</li></ul><div class="pj-actions"><span class="pj-note">In progress</span></div></div></div></article>
     </div>
   </section>
 <!-- PROJECTS:END -->
-  <!-- PROJECTS-DATA:START -->
-<script type="application/json" id="projectsData">[{"slug": "steering-club", "name": "Steering Club", "status": "building", "url": "/projects/steering-club/", "page": true, "live": "https://app.steeringclub.com"}, {"slug": "on-duty-club", "name": "On Duty Club", "status": "building", "url": "/projects/on-duty-club/", "page": true, "live": "https://ondutyclub.com"}, {"slug": "snatch", "name": "SNATCH!", "status": "live", "url": "/projects/snatch/", "page": true, "live": "https://snatch.jaiwant.com"}, {"slug": "kundli-studio", "name": "Kundli Studio", "status": "private", "url": "/projects/kundli-studio/", "page": true, "live": ""}, {"slug": "freelancer-marketplace", "name": "Freelancer Marketplace", "status": "building", "url": "/projects/freelancer-marketplace/", "page": false, "live": ""}]</script>
-<!-- PROJECTS-DATA:END -->
+  </div>
 
-  <!-- EXPERIENCE TIMELINE -->
+  <!-- 4 · EXPERIENCE -->
   <section class="experience-section container" id="work">
-    <div class="section-head reveal">
-      <p class="section-tag">04 / Experience</p>
-      <h2>Where I've put this to <span class="gradient-text">work.</span></h2>
+    <div class="section-head pj-fade">
+      <p class="section-tag">Day job</p>
+      <h2>What I do at work.</h2>
     </div>
-
-    <div class="timeline">
-      <div class="timeline-progress" id="timelineProgress"></div>
-
-      <div class="timeline-item reveal-up">
-        <div class="timeline-dot"></div>
-        <div class="timeline-card tilt">
-          <div class="timeline-header">
-            <div>
-              <h3>Assistant Manager</h3>
-              <p class="timeline-org">KPMG · Gurgaon (On-site)</p>
-            </div>
-            <span class="timeline-date">Apr 2023 — Present</span>
-          </div>
-          <p class="timeline-blurb">
-            Three-plus years turning BFSI transformation mandates into shipped outcomes —
-            banks, NBFCs, microfinance institutions, credit bureaus, and public-sector clients,
-            start to finish. BFSI's chaos: now considerably more tamed.
-          </p>
-          <ul class="timeline-list">
-            <li><strong>Core lending transformation (Temenos LOS/LMS):</strong> Authored the BRD and to-be journey for an NBFC-MFI's onboarding-to-disbursement overhaul, baselining 20 business-critical KPIs with post-go-live forecasting.</li>
-            <li><strong>On-ground go-live support:</strong> Two branches, hand-holding field officers through the collections-to-disbursement cycle, resolving live issues via direct head-office IT escalation.</li>
-            <li><strong>Go-to-market strategy:</strong> Ran competitive benchmarking and regulatory-landscape analysis for a credit bureau's identity-theft-protection launch.</li>
-            <li><strong>RFP &amp; vendor selection:</strong> Closed end-to-end RFPs for a treasury management system and an enterprise document management system, for a housing finance company and an international commercial bank.</li>
-            <li><strong>Process digitization:</strong> Led as-is discovery and to-be design for a public-sector export credit institution's paper-to-digital transformation.</li>
-          </ul>
-          <div class="tag-cloud">
-            <span>Core Lending (LOS/LMS)</span>
-            <span>Business Requirements (BRD)</span>
-            <span>KPI Baselining &amp; Forecasting</span>
-            <span>RFP &amp; Vendor Selection</span>
-            <span>GTM Strategy</span>
-            <span>Process Digitization</span>
-          </div>
+    <div class="role pj-fade">
+      <div class="role-head">
+        <div>
+          <h3>Assistant Manager, KPMG</h3>
+          <p class="role-place">Gurgaon, India</p>
         </div>
+        <p class="role-date">Apr 2023 – present</p>
       </div>
-
-    </div>
-
-    <div class="education-row reveal-up">
-      <div class="edu-card">
-        <p class="edu-degree">MBA, Information Technology Business Management</p>
-        <p class="edu-school">Symbiosis International University · Pune, India</p>
-        <p class="edu-date">April 2023</p>
-      </div>
-      <div class="edu-card">
-        <p class="edu-degree">BS, Computer Science</p>
-        <p class="edu-school">Michigan State University · Michigan, USA</p>
-        <p class="edu-date">April 2020</p>
-      </div>
+      <p class="role-lead">
+        I work with banks, lenders and public-sector institutions that need to replace or improve the software
+        they run on, from the first workshop to launch day.
+      </p>
+      <ul class="role-points">
+        <li>
+          <h4>Rebuilt how a lender takes a loan</h4>
+          <p>Mapped how the process should work, wrote the spec the engineers built from, and set 20 targets to measure whether the new way actually worked.</p>
+        </li>
+        <li>
+          <h4>Helped pick the right software vendor</h4>
+          <p>Ran two vendor selections end to end, one for a housing-finance company and one for an international bank.</p>
+        </li>
+        <li>
+          <h4>Stayed on for launch</h4>
+          <p>Worked in person at two branches after launch, walking staff through the new process and getting live problems fixed through the head-office tech team.</p>
+        </li>
+      </ul>
     </div>
   </section>
 
-  <!-- BEYOND WORK -->
-  <section class="beyond-section container" id="Beyond">
-    <div class="section-head reveal">
-      <p class="section-tag">05 / Beyond the Spreadsheets</p>
-      <h2>Things I do <span class="gradient-text">when I'm not wrangling your KPIs.</span></h2>
+  <!-- 5 · BEYOND WORK -->
+  <section class="beyond-section container" id="beyond">
+    <div class="section-head pj-fade">
+      <p class="section-tag">Beyond work</p>
+      <h2>Outside of work.</h2>
     </div>
-    <div class="bento-grid beyond-grid">
-      <div class="bento-tile tilt reveal-up">
-        <p class="tile-icon">🎸</p>
-        <h3>Guitar — 15+ Years</h3>
-        <p class="tile-desc">Zero formal lessons. YouTube University, Class of Forever.</p>
+    <div class="beyond-row pj-fade">
+      <div>
+        <h3>Guitar</h3>
+        <p>15+ years, entirely self-taught.</p>
       </div>
-      <div class="bento-tile tilt reveal-up">
-        <p class="tile-icon">🎵</p>
-        <h3>Music Composition</h3>
-        <p class="tile-desc">Some of it's on SoundCloud. I promise at least one track is decent.</p>
+      <div>
+        <h3>Music</h3>
+        <p>I write my own tracks. Some are on SoundCloud.</p>
         <div class="sc-facade" id="scFacade">
           <button type="button" class="sc-play" id="scPlay" aria-label="Load and play the SoundCloud player">
             <span class="sc-play-icon" aria-hidden="true">▶</span>
-            <span class="sc-play-text"><strong>Play on SoundCloud</strong><small>jaiwant96 · loads only when you click</small></span>
-            <span class="sc-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="sc-play-text"><strong>Play on SoundCloud</strong><small>Loads only when you click</small></span>
           </button>
         </div>
-        <a href="https://soundcloud.com/jaiwant96" target="_blank" rel="noopener" class="tile-link">Listen on SoundCloud →</a>
       </div>
-      <div class="bento-tile tilt reveal-up">
-        <p class="tile-icon">🕉️</p>
-        <h3>Hindu Philosophy</h3>
-        <p class="tile-desc">A long-standing interest — probably explains the fascination with systems, patterns, and asking "why" one layer too many.</p>
-      </div>
-      <div class="bento-tile tilt reveal-up" id="githubTile">
-        <p class="tile-icon">🐙</p>
-        <h3>Currently on GitHub</h3>
-        <p class="tile-desc" id="githubStats">Fetching live stats…</p>
-        <a href="https://github.com/jaiwant1996/" target="_blank" rel="noopener" class="tile-link">View profile →</a>
+      <div>
+        <h3>Philosophy</h3>
+        <p>A long-running interest in Hindu philosophy, and in how ideas fit together.</p>
       </div>
     </div>
   </section>
 
-  <!-- CONTACT -->
+  <!-- 6 · CONTACT -->
   <section class="contact-section container" id="contact">
-    <div class="contact-inner reveal-up">
-      <p class="section-tag center">Let's Build Something</p>
-      <h2 class="contact-title">Ready to hire a consultant who <span class="gradient-text">actually ships?</span></h2>
-      <p class="contact-sub">Reach out about strategy work, process improvements, or your next big system overhaul.</p>
-
-      <div class="contact-links">
-        <a href="mailto:jaiwant96@gmail.com" class="contact-pill magnetic">✉️ jaiwant96@gmail.com</a>
-        <button class="contact-pill magnetic copy-btn" id="copyEmailBtn" type="button" data-copy="jaiwant96@gmail.com" aria-label="Copy email address">📋 Copy</button>
-      </div>
-      <div class="contact-links">
-        <a href="tel:+918009042224" class="contact-pill magnetic">📞 +91 - 800 900 42224</a>
-      </div>
-
-      <div class="social-row">
-        <a href="https://github.com/jaiwant1996/" target="_blank" rel="noopener" aria-label="GitHub">
-          <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.9 1.3 1.9 1.3 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6a4.6 4.6 0 0 1 1.2-3.2 4.3 4.3 0 0 1 .1-3.2s1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2a4.3 4.3 0 0 1 .1 3.2 4.6 4.6 0 0 1 1.2 3.2c0 4.7-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3Z"/></svg>
-        </a>
-        <a href="https://www.linkedin.com/in/jaiwant/" target="_blank" rel="noopener" aria-label="LinkedIn">
-          <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M20.4 3H3.6A.6.6 0 0 0 3 3.6v16.8a.6.6 0 0 0 .6.6h16.8a.6.6 0 0 0 .6-.6V3.6a.6.6 0 0 0-.6-.6ZM8.3 18.2H5.7V9.7h2.6ZM7 8.6a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm11.2 9.6h-2.6v-4.1c0-1 0-2.3-1.4-2.3s-1.6 1.1-1.6 2.2v4.2h-2.6V9.7h2.5v1.2a2.7 2.7 0 0 1 2.5-1.4c2.7 0 3.2 1.8 3.2 4.1Z"/></svg>
-        </a>
-        <a href="https://soundcloud.com/jaiwant96" target="_blank" rel="noopener" aria-label="SoundCloud">
-          <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M1.6 14.5c-.1 0-.2.1-.2.2l-.3 2-.1.1-.1-.1-.3-2c0-.1-.1-.2-.2-.2s-.2.1-.2.2l-.2 2 .2 2c0 .1.1.2.2.2s.2-.1.2-.2l.3-2 .1-.1.1.1.3 2c0 .1.1.2.2.2s.2-.1.2-.2l.3-2-.3-2Zm1.4-1c-.1 0-.2.1-.2.2l-.3 3-.1.1-.1-.1-.3-3c0-.1-.1-.2-.2-.2s-.2.1-.2.2l-.2 3 .2 3.1c0 .1.1.2.2.2s.2-.1.2-.2l.3-3.1.1-.1.1.1.3 3.1c0 .1.1.2.2.2s.2-.1.2-.2l.3-3.1-.3-3Zm1.7-1.4c-.1 0-.3.1-.3.3l-.2 4.1.2 3.2c0 .2.2.3.3.3.1 0 .3-.1.3-.3l.3-3.2-.3-4.1c0-.2-.2-.3-.3-.3Zm1.8-.9c-.2 0-.3.1-.3.3l-.2 5 .2 3.2c0 .2.1.3.3.3.2 0 .3-.1.3-.3l.3-3.2-.3-5c0-.2-.1-.3-.3-.3Zm1.9-.5c-.2 0-.3.2-.3.3l-.2 5.5.2 3.2c0 .2.1.3.3.3.2 0 .3-.1.4-.3l.2-3.2-.2-5.5c0-.2-.2-.3-.4-.3Zm2-.7c-.2 0-.4.2-.4.4l-.2 6.1.2 3.2c0 .2.2.4.4.4.2 0 .4-.2.4-.4l.2-3.2-.2-6.1c0-.2-.2-.4-.4-.4Zm2.2 0a10.5 10.5 0 0 0-1.1.1c-.2 0-.3.2-.3.4v9.2c0 .2.1.3.3.4 0 0 3.9.2 4.1.2 2.5 0 4.5-2 4.5-4.5s-2-4.5-4.5-4.5c-.7 0-1.4.2-2 .5-.4-1.1-1.5-1.8-2.7-1.8Zm7.4 4.3a4.5 4.5 0 0 0-1-.1c-.2 0-.3.2-.3.3v5.6c0 .1.1.3.3.3.1 0 3 0 3.1 0a3 3 0 0 0 0-6.1c-.7 0-1.4.2-2.1.5Z"/></svg>
-        </a>
+    <div class="contact-grid">
+      <div class="contact-copy pj-fade">
+        <p class="section-tag">Contact</p>
+        <h2>Get in touch.</h2>
+        <p class="contact-sub">I'm open to new opportunities, and happy to talk about the side projects too. Email is quickest.</p>
+        <div class="contact-actions">
+          <a href="mailto:jaiwant96@gmail.com" class="contact-email">jaiwant96@gmail.com</a>
+          <button class="copy-btn" id="copyEmailBtn" type="button" data-copy="jaiwant96@gmail.com">Copy</button>
+        </div>
+        <p class="contact-resume"><a href="assets/resume.pdf" download class="btn btn-ghost">Download résumé</a></p>
+        <div class="social-row">
+          <a href="https://github.com/jaiwant1996/" target="_blank" rel="noopener" aria-label="GitHub (opens in a new tab)">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.9 1.3 1.9 1.3 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6a4.6 4.6 0 0 1 1.2-3.2 4.3 4.3 0 0 1 .1-3.2s1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2a4.3 4.3 0 0 1 .1 3.2 4.6 4.6 0 0 1 1.2 3.2c0 4.7-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3Z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/jaiwant/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M20.4 3H3.6A.6.6 0 0 0 3 3.6v16.8a.6.6 0 0 0 .6.6h16.8a.6.6 0 0 0 .6-.6V3.6a.6.6 0 0 0-.6-.6ZM8.3 18.2H5.7V9.7h2.6ZM7 8.6a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm11.2 9.6h-2.6v-4.1c0-1 0-2.3-1.4-2.3s-1.6 1.1-1.6 2.2v4.2h-2.6V9.7h2.5v1.2a2.7 2.7 0 0 1 2.5-1.4c2.7 0 3.2 1.8 3.2 4.1Z"/></svg>
+          </a>
+          <a href="https://soundcloud.com/jaiwant96" target="_blank" rel="noopener" aria-label="SoundCloud (opens in a new tab)">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M1.6 14.5c-.1 0-.2.1-.2.2l-.3 2-.1.1-.1-.1-.3-2c0-.1-.1-.2-.2-.2s-.2.1-.2.2l-.2 2 .2 2c0 .1.1.2.2.2s.2-.1.2-.2l.3-2 .1-.1.1.1.3 2c0 .1.1.2.2.2s.2-.1.2-.2l.3-2-.3-2Zm1.4-1c-.1 0-.2.1-.2.2l-.3 3-.1.1-.1-.1-.3-3c0-.1-.1-.2-.2-.2s-.2.1-.2.2l-.2 3 .2 3.1c0 .1.1.2.2.2s.2-.1.2-.2l.3-3.1.1-.1.1.1.3 3.1c0 .1.1.2.2.2s.2-.1.2-.2l.3-3.1-.3-3Zm1.7-1.4c-.1 0-.3.1-.3.3l-.2 4.1.2 3.2c0 .2.2.3.3.3.1 0 .3-.1.3-.3l.3-3.2-.3-4.1c0-.2-.2-.3-.3-.3Zm1.8-.9c-.2 0-.3.1-.3.3l-.2 5 .2 3.2c0 .2.1.3.3.3.2 0 .3-.1.3-.3l.3-3.2-.3-5c0-.2-.1-.3-.3-.3Zm1.9-.5c-.2 0-.3.2-.3.3l-.2 5.5.2 3.2c0 .2.1.3.3.3.2 0 .3-.1.4-.3l.2-3.2-.2-5.5c0-.2-.2-.3-.4-.3Zm2-.7c-.2 0-.4.2-.4.4l-.2 6.1.2 3.2c0 .2.2.4.4.4.2 0 .4-.2.4-.4l.2-3.2-.2-6.1c0-.2-.2-.4-.4-.4Zm2.2 0a10.5 10.5 0 0 0-1.1.1c-.2 0-.3.2-.3.4v9.2c0 .2.1.3.3.4 0 0 3.9.2 4.1.2 2.5 0 4.5-2 4.5-4.5s-2-4.5-4.5-4.5c-.7 0-1.4.2-2 .5-.4-1.1-1.5-1.8-2.7-1.8Zm7.4 4.3a4.5 4.5 0 0 0-1-.1c-.2 0-.3.2-.3.3v5.6c0 .1.1.3.3.3.1 0 3 0 3.1 0a3 3 0 0 0 0-6.1c-.7 0-1.4.2-2.1.5Z"/></svg>
+          </a>
+        </div>
       </div>
 
-      <div class="brand-signoff reveal-up">
-        <img src="assets/logo.png" alt="Jaiwant — Star Gazer · Automater · Explorer" class="brand-logo" width="260" height="301">
-        <p class="footer-note">© 2026 Jaiwant Bhushan. Built with Python energy and shipped ahead of deadline.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- SEND MESSAGE / CONTACT FORM -->
-  <div class="parent-center" id="sendMessage">
-    <div class="child reveal-up">
-      <p class="section-tag center">Contact Me</p>
-      <h2 class="contact-title">Send a message, <span class="gradient-text">directly.</span></h2>
-      <div class="contact-form">
+      <div class="contact-form pj-fade">
         <form action="https://api.web3forms.com/submit" method="POST" id="contactForm">
           <input type="hidden" name="access_key" value="c5ce3451-b66b-41bd-9316-de0b90f559c4">
-
-          <div class="input-group">
-            <input type="text" name="name" placeholder=" " required aria-label="Name" autocomplete="name">
-            <label>Name</label>
+          <p class="form-title">Or send a message from here</p>
+          <div class="field">
+            <label for="cfName">Name</label>
+            <input id="cfName" type="text" name="name" required autocomplete="name">
           </div>
-
-          <div class="input-group">
-            <input type="email" name="email" placeholder=" " required aria-label="Email address" autocomplete="email">
-            <label>Email Address</label>
+          <div class="field">
+            <label for="cfEmail">Email address</label>
+            <input id="cfEmail" type="email" name="email" required autocomplete="email">
           </div>
-
-          <div class="input-group">
-            <textarea name="message" rows="5" placeholder=" " required aria-label="Your message"></textarea>
-            <label>Your Message</label>
+          <div class="field">
+            <label for="cfMessage">Message</label>
+            <textarea id="cfMessage" name="message" rows="5" required></textarea>
           </div>
-
-          <button class="submit-btn magnetic" type="submit">
-            Send Message <span class="arrow">→</span>
-          </button>
+          <button class="btn btn-primary submit-btn" type="submit">Send message <span aria-hidden="true">→</span></button>
           <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
         </form>
       </div>
     </div>
-  </div>
+
+    <div class="brand-signoff">
+      <img src="assets/logo.png" alt="Jaiwant — Star Gazer · Automater · Explorer" class="brand-logo" width="104" height="120" loading="lazy" decoding="async">
+      <p class="footer-note">© 2026 Jaiwant Bhushan. The project pages are generated with Python.</p>
+    </div>
+  </section>
 
 </main>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 <script src="js/main.js" defer></script>
 <script src="js/projects.js" defer></script>
 </body>

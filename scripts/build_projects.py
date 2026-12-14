@@ -4,9 +4,9 @@
     python scripts/build_projects.py
 
 What it does (standard library only, no dependencies):
-  * injects the project tiles, the hero "currently building" badge and the
-    command-palette data into index.html, between the marker comments
-    (<!-- PROJECTS:START --> ... <!-- PROJECTS:END --> etc.)
+  * injects the project tiles and the hero "currently building" status line into
+    index.html, between the marker comments
+    (<!-- PROJECTS:START --> ... <!-- PROJECTS:END --> and BUILD-BADGE)
   * writes one case-study page per project to projects/<slug>/index.html
   * writes sitemap.xml and robots.txt, and ensures .nojekyll exists
   * writes an SVG placeholder for every screenshot that doesn't exist yet
@@ -38,7 +38,6 @@ STATUS = {
     "private": ("Private tool", "pj-pill--private"),
 }
 STATUS_GLYPH = {"building": "◐", "private": "◆"}  # ◐ ◆ (live uses a pulsing dot)
-FILTERS = [("all", "All"), ("live", "Live"), ("building", "Building"), ("tools", "Tools")]
 
 
 def esc(s) -> str:
@@ -267,26 +266,13 @@ def tile_html(p: dict, by_slug: dict, idx: int) -> str:
 
 def section_html(projects: list[dict]) -> str:
     by_slug = {p["slug"]: p for p in projects}
-    counts = {k: 0 for k, _ in FILTERS}
-    counts["all"] = len(projects)
-    for p in projects:
-        for k in ("live", "building", "tools"):
-            if k in p["tags"]:
-                counts[k] += 1
-    chips = "".join(
-        f'<button type="button" class="pj-chip{" is-active" if k == "all" else ""}" data-filter="{k}" aria-pressed="{"true" if k == "all" else "false"}">'
-        f'{label}<span class="pj-count">{counts[k]}</span></button>'
-        for k, label in FILTERS
-    )
     tiles = "\n".join(tile_html(p, by_slug, i) for i, p in enumerate(projects))
     return f"""<section class="projects-section container" id="built" aria-labelledby="builtHeading">
-    <div class="section-head reveal">
-      <p class="section-tag">03 / Things I've Built</p>
-      <h2 id="builtHeading">Proof, not just slides. <span class="gradient-text">Things I've actually shipped.</span></h2>
-      <p class="pj-lede">Personal projects, built end to end on my own time: product, voice infrastructure, Android. Open any tile for the case study: the problem, the build, and the trade-offs.</p>
+    <div class="section-head pj-fade">
+      <p class="section-tag">Side projects</p>
+      <h2 id="builtHeading">Things I've built.</h2>
+      <p class="pj-lede">Apps and tools I design, build and launch on my own time. Open any tile for a short write-up: the problem, what I built, and the trade-offs I chose.</p>
     </div>
-    <div class="pj-filters" role="group" aria-label="Filter projects">{chips}</div>
-    <p class="sr-only" id="pjAnnounce" role="status" aria-live="polite"></p>
     <div class="pj-grid" id="pjGrid">
 {tiles}
     </div>
@@ -298,19 +284,9 @@ def hero_badge(projects: list[dict]) -> str:
     if not cur:
         return ""
     return (
-        f'<a class="avail-badge build-badge reveal" href="{page_url(cur)}">'
-        f'<span class="avail-dot build-dot"></span>Currently building: {esc(cur["name"])}</a>'
+        f'<a class="status" href="{page_url(cur)}">'
+        f'<span class="status-dot" aria-hidden="true"></span>Currently building: {esc(cur["name"])}</a>'
     )
-
-
-def palette_json(projects: list[dict]) -> str:
-    data = []
-    for p in projects:
-        data.append({
-            "slug": p["slug"], "name": p["name"], "status": p["status"], "url": page_url(p),
-            "page": has_page(p) or p.get("kind") == "anchor", "live": p["links"].get("live", ""),
-        })
-    return '<script type="application/json" id="projectsData">' + json.dumps(data, ensure_ascii=False).replace("</", "<\\/") + "</script>"
 
 
 # --------------------------------------------------------------------------- case pages
@@ -435,7 +411,7 @@ def page_html(p: dict, projects: list[dict]) -> str:
 <header class="pj-nav">
   <div class="pj-nav-inner">
     <a href="/" class="logo" aria-label="Jaiwant Bhushan, home"><img src="/assets/logo-emblem.png" alt="" class="logo-mark" width="34" height="34"><span class="logo-word">Jaiwant<span class="logo-dot">.</span></span></a>
-    <nav class="pj-nav-links" aria-label="Site"><a href="/#built">All projects</a><a href="/#contact" class="nav-cta">Hire me</a></nav>
+    <nav class="pj-nav-links" aria-label="Site"><a href="/#built">All projects</a><a href="/#contact" class="nav-cta">Get in touch</a></nav>
   </div>
 </header>
 <main id="main">
@@ -488,7 +464,6 @@ def main() -> None:
     text = INDEX.read_text(encoding="utf-8")
     text = inject(text, "PROJECTS", section_html(projects))
     text = inject(text, "BUILD-BADGE", hero_badge(projects))
-    text = inject(text, "PROJECTS-DATA", palette_json(projects))
     INDEX.write_text(text, encoding="utf-8", newline="\n")
 
     made = []

@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#05070b">
 <title>SNATCH! — case study | Jaiwant Bhushan</title>
-<meta name="description" content="A 1v1 peer-to-peer arcade game that runs entirely in the browser, with no server and no install.">
+<meta name="description" content="A two-player arcade game you play in your browser: no install, no sign-up, and no game server behind it.">
 <link rel="canonical" href="https://jaiwant.com/projects/snatch/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Jaiwant Bhushan">
 <meta property="og:title" content="SNATCH! — a project by Jaiwant Bhushan">
-<meta property="og:description" content="A 1v1 peer-to-peer arcade game that runs entirely in the browser, with no server and no install.">
+<meta property="og:description" content="A two-player arcade game you play in your browser: no install, no sign-up, and no game server behind it.">
 <meta property="og:url" content="https://jaiwant.com/projects/snatch/">
 <meta property="og:image" content="https://jaiwant.com/assets/projects/snatch/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="SNATCH! on a laptop: the game&#x27;s home screen.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SNATCH! — case study | Jaiwant Bhushan">
-<meta name="twitter:description" content="A 1v1 peer-to-peer arcade game that runs entirely in the browser, with no server and no install.">
+<meta name="twitter:description" content="A two-player arcade game you play in your browser: no install, no sign-up, and no game server behind it.">
 <meta name="twitter:image" content="https://jaiwant.com/assets/projects/snatch/og.jpg">
 <link rel="icon" type="image/png" sizes="256x256" href="/assets/favicon-emblem.png">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png">
@@ -34,7 +34,7 @@
 <header class="pj-nav">
   <div class="pj-nav-inner">
     <a href="/" class="logo" aria-label="Jaiwant Bhushan, home"><img src="/assets/logo-emblem.png" alt="" class="logo-mark" width="34" height="34"><span class="logo-word">Jaiwant<span class="logo-dot">.</span></span></a>
-    <nav class="pj-nav-links" aria-label="Site"><a href="/#built">All projects</a><a href="/#contact" class="nav-cta">Hire me</a></nav>
+    <nav class="pj-nav-links" aria-label="Site"><a href="/#built">All projects</a><a href="/#contact" class="nav-cta">Get in touch</a></nav>
   </div>
 </header>
 <main id="main">
@@ -44,8 +44,8 @@
       <div class="pj-hero-copy pj-fade">
         <div class="pj-meta"><span class="pj-pill pj-pill--live"><i class="pj-dot" aria-hidden="true"></i>Live</span></div>
         <h1>SNATCH!</h1>
-        <p class="pj-hero-hook">A 1v1 peer-to-peer arcade game that runs entirely in the browser, with no server and no install.</p>
-        <dl class="pj-facts"><div><dt>Players</dt><dd>2</dd></div><div><dt>Match</dt><dd>first to 3, or 90 s</dd></div></dl>
+        <p class="pj-hero-hook">A two-player arcade game you play in your browser: no install, no sign-up, and no game server behind it.</p>
+        <dl class="pj-facts"><div><dt>Players</dt><dd>2</dd></div><div><dt>Match</dt><dd>first to 3, or 90 seconds</dd></div></dl>
         <ul class="pj-chips" aria-label="Stack"><li>TypeScript</li><li>Phaser 3</li><li>WebRTC</li><li>Vite</li></ul>
         <div class="pj-actions"><a class="pj-btn pj-btn--primary" href="https://snatch.jaiwant.com" target="_blank" rel="noopener">Play now <span aria-hidden="true">→</span><span class="sr-only"> (opens in a new tab)</span></a><a class="pj-btn" href="https://github.com/jaiwant1996/snatch" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></div>
         
@@ -54,7 +54,7 @@
     </div>
   </section>
   <section class="pj-sec container" style="--project-hue:330"><div class="pj-sec-inner pj-fade"><p class="section-tag">The problem</p><h2>Why it exists</h2><p class="pj-prose">I wanted a game two friends could start in under ten seconds: no sign-up, no install, and no game server for me to run or pay for.</p></div></section><section class="pj-sec container" style="--project-hue:330"><div class="pj-sec-inner pj-fade"><p class="section-tag">What I built</p><h2>What it does</h2><ul class="pj-list"><li>Real-time 1v1 duel: grab the token, carry it into your own home gate, and knock it loose from the carrier</li><li>Rooms by six-character code or invite link, plus a live list of open lobbies</li><li>Desktop keyboard controls and a virtual joystick and dash button on touch screens</li><li>Peer-to-peer voice chat over the same connection as the game</li></ul></div></section><section class="pj-sec container" style="--project-hue:330"><div class="pj-sec-inner pj-fade"><p class="section-tag">How it works</p><h2>The moving parts</h2><div class="pj-arch"><div class="pj-lane"><p class="pj-lane-title">One match</p><ol class="pj-flow"><li class="pj-node"><span class="pj-node-label">Host browser</span><span class="pj-node-note">runs the official simulation</span></li><li class="pj-arrow" aria-hidden="true"></li><li class="pj-node"><span class="pj-node-label">WebRTC data channel</span><span class="pj-node-note">peer-to-peer</span></li><li class="pj-arrow" aria-hidden="true"></li><li class="pj-node"><span class="pj-node-label">Guest browser</span><span class="pj-node-note">sends only inputs</span></li></ol></div><div class="pj-lane"><p class="pj-lane-title">Getting connected</p><ol class="pj-flow"><li class="pj-node"><span class="pj-node-label">Static site</span><span class="pj-node-note">GitHub Pages</span></li><li class="pj-arrow" aria-hidden="true"></li><li class="pj-node"><span class="pj-node-label">Public relays</span><span class="pj-node-note">find each other</span></li><li class="pj-arrow" aria-hidden="true"></li><li class="pj-node"><span class="pj-node-label">Direct connection</span><span class="pj-node-note">game and voice</span></li></ol></div></div></div></section><section class="pj-sec container" style="--project-hue:330"><div class="pj-sec-inner pj-fade"><p class="section-tag">Decisions and trade-offs</p><h2>What I chose, and what it cost</h2><ol class="pj-decisions"><li>Host-authoritative peer-to-peer instead of a dedicated game server. Nothing to run or pay for, at the cost of a small latency edge for the host.</li><li>No accounts and no database. Stats stay on the device, which is the right trade for a game played between friends.</li><li>Input validation but no anti-cheat. A modified host could cheat, which is fine for friends and not for ranked play, so the game doesn&#x27;t pretend to be that.</li><li>Some network pairs can&#x27;t connect without a relay server. The game says so clearly rather than silently falling back to a server.</li></ol></div></section><section class="pj-sec container" style="--project-hue:330"><div class="pj-sec-inner pj-fade"><p class="section-tag">Gallery</p><h2>Screenshots</h2><ul class="pj-gallery"><li><button type="button" class="pj-shot pj-shot--browser" data-index="0" data-full="/assets/projects/snatch/home-desktop-1440x900.webp" data-alt="SNATCH! on a laptop: the game&#x27;s home screen." data-caption="Home" data-w="960" data-h="600" aria-label="Open screenshot 1 of 2: Home"><img src="/assets/projects/snatch/home-desktop-960x600.webp" srcset="/assets/projects/snatch/home-desktop-480x300.webp 480w, /assets/projects/snatch/home-desktop-960x600.webp 960w, /assets/projects/snatch/home-desktop-1440x900.webp 1440w" sizes="(max-width: 720px) 90vw, 360px" width="960" height="600" alt="SNATCH! on a laptop: the game&#x27;s home screen." decoding="async" loading="lazy"><span class="pj-cap">Home</span></button></li><li><button type="button" class="pj-shot pj-shot--phone" data-index="1" data-full="/assets/projects/snatch/home-mobile-780x1688.webp" data-alt="SNATCH! on a phone: the game&#x27;s home screen." data-caption="Mobile" data-w="780" data-h="1688" aria-label="Open screenshot 2 of 2: Mobile"><img src="/assets/projects/snatch/home-mobile-780x1688.webp" srcset="/assets/projects/snatch/home-mobile-390x844.webp 390w, /assets/projects/snatch/home-mobile-780x1688.webp 780w" sizes="(max-width: 720px) 90vw, 360px" width="780" height="1688" alt="SNATCH! on a phone: the game&#x27;s home screen." decoding="async" loading="lazy"><span class="pj-cap">Mobile</span></button></li></ul></div></section><section class="pj-sec container" style="--project-hue:330"><div class="pj-sec-inner pj-fade"><p class="section-tag">What's next</p><h2>Where it goes from here</h2><ul class="pj-list"><li>A relay option for networks where peer-to-peer fails</li></ul></div></section>
-  <nav class="pj-prevnext container" aria-label="More projects"><a class="pj-pn" href="/projects/on-duty-club/" style="--project-hue:168"><span class="pj-pn-label">← Previous project</span><span class="pj-pn-name">On Duty Club</span><span class="pj-pn-hook">A trusted community for seafarers: find shipmates, get answers, stay safe from scams and get help at sea.</span></a><a class="pj-pn" href="/projects/kundli-studio/" style="--project-hue:40"><span class="pj-pn-label">Next project →</span><span class="pj-pn-name">Kundli Studio</span><span class="pj-pn-hook">A Vedic astrology (Jyotish) chart studio built on a single classical method, BPHS, rather than a mash-up of contradictory scoring systems.</span></a></nav>
+  <nav class="pj-prevnext container" aria-label="More projects"><a class="pj-pn" href="/projects/on-duty-club/" style="--project-hue:168"><span class="pj-pn-label">← Previous project</span><span class="pj-pn-name">On Duty Club</span><span class="pj-pn-hook">A trusted community for seafarers: find shipmates, get answers, stay safe from scams and get help at sea.</span></a><a class="pj-pn" href="/projects/kundli-studio/" style="--project-hue:40"><span class="pj-pn-label">Next project →</span><span class="pj-pn-name">Kundli Studio</span><span class="pj-pn-hook">A Vedic astrology chart studio built on one classical method, instead of a mash-up of conflicting scoring systems.</span></a></nav>
 </main>
 <footer class="pj-footer container">
   <p>© 2026 Jaiwant Bhushan. A personal project, unrelated to my day job.</p>

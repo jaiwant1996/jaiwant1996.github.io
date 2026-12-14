@@ -28,50 +28,11 @@
   outline: 2px solid var(--cyan); outline-offset: 3px;
 }
 
-/* ---------- Hero additions ---------- */
-.hero-badges { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
-.hero-badges .avail-badge { margin-bottom: 0; }
-.build-badge {
-  color: var(--pj-building); background: rgba(245, 185, 66, 0.08); border-color: rgba(245, 185, 66, 0.3);
-  transition: border-color 0.2s ease, background 0.2s ease;
-}
-.build-badge:hover { border-color: rgba(245, 185, 66, 0.6); background: rgba(245, 185, 66, 0.14); }
-.build-dot { background: var(--pj-building); animation-name: buildPulse; }
-@keyframes buildPulse {
-  0% { box-shadow: 0 0 0 0 rgba(245, 185, 66, 0.5); }
-  70% { box-shadow: 0 0 0 8px rgba(245, 185, 66, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(245, 185, 66, 0); }
-}
-.btn-quiet {
-  color: var(--text-1); background: transparent; padding: 14px 14px;
-  transition: color 0.2s ease;
-}
-.btn-quiet:hover { color: var(--text-0); }
-.btn-quiet .arrow { display: inline-block; transition: transform 0.25s ease; }
-.btn-quiet:hover .arrow { transform: translateY(3px); }
-
-/* ---------- Recruiter panel: wide fact ---------- */
-.recruiter-fact-wide { grid-column: 1 / -1; }
-.recruiter-fact-link { color: var(--cyan); }
-.recruiter-fact-link:hover { color: var(--indigo); }
-
 /* ---------- Section ---------- */
-.projects-section { scroll-margin-top: 20px; }
-.pj-lede { margin-top: 16px; color: var(--text-1); font-size: 1.04rem; line-height: 1.7; max-width: 62ch; }
-
-.pj-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
-.pj-chip {
-  display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 16px;
-  border-radius: 999px; border: 1px solid var(--glass-border); background: transparent;
-  color: var(--text-1); font: 500 0.86rem var(--ff-body); cursor: pointer;
-  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
-}
-.pj-chip:hover { border-color: var(--glass-border-hover); color: var(--text-0); }
-.pj-chip.is-active { background: rgba(85, 230, 209, 0.12); border-color: rgba(85, 230, 209, 0.5); color: var(--cyan); }
-.pj-count { font: 500 0.72rem var(--ff-mono); opacity: 0.85; font-variant-numeric: tabular-nums; }
+.pj-lede { margin-top: 20px; color: var(--text-1); font-size: clamp(1.05rem, 1.8vw, 1.2rem); line-height: 1.7; max-width: 58ch; }
 
 /* ---------- Bento grid ---------- */
-.pj-grid { display: grid; gap: 20px; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: row dense; }
+.pj-grid { display: grid; gap: 24px; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: row dense; }
 .pj-tile--feature, .pj-tile--medium { grid-column: span 2; }   /* big + medium: two columns wide */
 .pj-tile--small { grid-column: span 1; }                       /* small tools / in-progress work */
 .pj-tile--strip { grid-column: 1 / -1; }                      /* full-width, text-only row */
@@ -239,7 +200,7 @@
 .pj-tile--strip .pj-title { font-size: 1.25rem; }
 @container pjtile (min-width: 560px) {
   .pj-tile--strip .pj-inner { flex-direction: row; align-items: center; }
-  .pj-tile--strip .pj-body { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding: 20px 24px; }
+  .pj-tile--strip .pj-body { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 12px 24px; padding: 20px 24px; }
   .pj-tile--strip .pj-hook { flex: 1 1 320px; }
   .pj-tile--strip .pj-actions { margin-top: 0; padding-top: 0; }
   .pj-tile--strip .pj-chips { margin: 0; }
@@ -250,10 +211,6 @@
 .pj-tile--small .pj-media--phone { height: 230px; }
 .pj-tile--small .pj-title { font-size: 1.2rem; }
 .pj-tile--small .pj-hook { font-size: 0.9rem; }
-
-/* ---------- Filtered state: even grid, no gaps ---------- */
-.pj-grid.is-filtered { grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
-.pj-grid.is-filtered .pj-tile { grid-column: auto; grid-row: auto; }
 
 /* ---------- Responsive grid ---------- */
 @media (max-width: 1100px) {
@@ -276,7 +233,7 @@ html.pj-anim .pj-tile.is-in, html.pj-anim .pj-fade.is-in {
 }
 @media (prefers-reduced-motion: reduce) {
   html.pj-anim .pj-tile, html.pj-anim .pj-fade { opacity: 1; transform: none; }
-  .pj-dot, .build-dot, .sc-bars i { animation: none !important; }
+  .pj-dot, .status-dot, .sc-bars i { animation: none !important; }
   .pj-screen img, .pj-btn, .pj-tile { transition: none !important; }
   .pj-tile:hover .pj-screen img.is-active { transform: none !important; }
 }
@@ -449,38 +406,8 @@ body.pj-page main > section { padding-top: 0; padding-bottom: 0; }
   .pj-footer { padding-bottom: 40px; }
 }
 
-/* ---------- Command palette: group header ---------- */
-.cmdk-group {
-  padding: 10px 12px 4px; font: 0.68rem var(--ff-mono); letter-spacing: 0.1em; text-transform: uppercase;
-  color: var(--text-1); list-style: none;
-}
-
 /* Medium tile (SNATCH!): float the whole browser frame, centred, instead of cropping it */
 @container pjtile (min-width: 560px) {
   .pj-tile--medium .pj-media { align-items: center; padding: 28px 14px 28px 24px; }
   .pj-tile--medium .pj-device--browser { border-radius: 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
-}
-
-/* ---------- Hero entrance: CSS-driven so the LCP text never waits on GSAP from a CDN ---------- */
-@keyframes heroIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-.hero .reveal { animation: heroIn 0.7s ease-out both; }
-.hero-content > .reveal:nth-child(2) { animation-delay: 0.06s; }
-.hero-content > .reveal:nth-child(3) { animation-delay: 0.12s; }
-.hero-content > .reveal:nth-child(4) { animation-delay: 0.18s; }
-.hero-content > .reveal:nth-child(5) { animation-delay: 0.24s; }
-.hero-content > .reveal:nth-child(6) { animation-delay: 0.3s; }
-.hero-content > .reveal:nth-child(7) { animation-delay: 0.36s; }
-@media (prefers-reduced-motion: reduce) { .hero .reveal { animation: none; opacity: 1; transform: none; } }
-
-/* ---------- Phone performance: drop the two costliest decorative layers ----------
-   (grain is 2% opacity, i.e. invisible, but forces a full-screen blend + SVG filter;
-   the hero glow blobs are 90px blurs animated forever.) */
-@media (max-width: 720px) {
-  .grain { display: none; }
-  .hero-glow { animation: none; filter: blur(50px); }
-}
-
-/* Touch devices never get the JS tilt/magnetic effects, so don't pay for their compositor layers */
-@media (pointer: coarse), (max-width: 720px) {
-  .tilt, .magnetic { will-change: auto; transform-style: flat; }
 }

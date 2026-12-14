@@ -19,6 +19,35 @@ Edit `data/projects.json`, then run `python scripts/build_projects.py`.
 - [ ] **Hero badge** says "Currently building: Steering Club" (from `currently_building: true`). Remove the flag to hide it.
 - [ ] **Review every screenshot once** (see section 5), especially if you recapture anything.
 
+## 0b. Simplification pass (the redesign that followed)
+
+**Positioning:** "A technologist who does strategy by day and ships real products on the side." One person, two proofs: the day job and the side projects. Everything on the page now supports that one story.
+
+**Page structure, top to bottom:** Hero, About, Things I've Built (the centrepiece, on its own lifted band with the biggest heading), Experience, Beyond work, Contact. Anchors: `#top #about #built #work #beyond #contact`. Section numbers ("01 /") are gone.
+
+**Cut entirely:** ⌘K command palette, "For Recruiters" panel and chatbot, Skills Radar, jargon marquee, Konami/sparkle egg, typewriter rotator, time-of-day greeting, the "Tidy it up" KPI demo, the four stat tiles, the three skill/tag-cloud tiles, the certifications tile, the GitHub live-stats tile and its API call, the scroll-progress bar, cursor glow, tilt and magnetic hover, grain, starfield and the 3D wireframe (so Three.js, GSAP and ScrollTrigger are no longer loaded at all), the second contact block, the "Open to new opportunities" hero badge (the same message now sits in the Contact lede), the phone number, the two education cards (now one line in the About facts row), the project filter chips (five tiles don't need them).
+
+**Kept and simplified:** Experience is plain English, three points, no acronyms and no client names. The recruiter panel's real value became an always-visible Résumé button (nav, hero and contact) plus a facts row in About. One contact section holds the email, copy button, résumé, socials and the working web3forms form (same access key, same endpoint). The brand logo sign-off stays. Case-study pages, the build-badge injection, `sitemap.xml`, `robots.txt` and all meta/OG tags are intact; the home page title, description and OG image text were rewritten to the new positioning.
+
+**Single source of truth is unchanged:** content still comes from `data/projects.json` via `python scripts/build_projects.py`. I edited the JSON (plain-language hooks and facts) and regenerated. Removed from the build script: the ⌘K data block (`PROJECTS-DATA` markers), the filter chips and the number in the section tag. The generated `PROJECTS:START/END` block was never hand-edited.
+
+**Files changed in this pass:** `index.html` (rewritten), `css/style.css` (rewritten, 854 to 240 lines), `css/projects.css` (removed hero/recruiter/⌘K/filter/perf-hack rules), `js/main.js` (1080 to about 90 lines), `js/projects.js` (filter code removed; it also drives every fade-in via the `.pj-fade` class), `scripts/build_projects.py`, `scripts/capture_screenshots.py` (home OG card wording), `data/projects.json`, `assets/og-home.jpg`.
+
+**Verification (local server, Playwright + Lighthouse):**
+
+| Check | Result |
+|---|---|
+| Console errors, failed requests, horizontal overflow | none, on the home page and all four case pages at 375 / 768 / 1280 / 1920 px |
+| Mobile menu (open, Escape closes, link closes), scroll highlight, copy email, SoundCloud facade (iframe only after click) | pass |
+| Contact form with a mocked web3forms response | success message shown and form reset; failure message shown on a network error; the access key is still posted |
+| Duplicate IDs, dead anchors, broken internal links, bad `aria-controls`/`for` refs, unbalanced tags | none |
+| Lighthouse mobile, home (3 runs) | Performance 99 / 100 / 100, Accessibility 100, Best Practices 100, SEO 100 (CLS 0 to 0.019, LCP about 1.3 s) |
+| Lighthouse mobile, `/projects/steering-club/` | 99 / 100 / 100 / 100 |
+
+Earlier numbers in section 4 (home Performance about 90) are from the first pass, before Three.js, GSAP and the canvases were removed.
+
+**Things to know:** the nav label is "Things I've built" and the hero CTA is "See what I've built ↓". Sections 1 to 5 below describe the first pass; where they mention ⌘K, the recruiter panel, filters or the KPI demo, those were removed here.
+
 ## 1. What I found (Step 0)
 
 - Stack: plain static HTML / CSS / vanilla JS. No build step, no framework. GitHub Pages, `CNAME` = `jaiwant.com`.

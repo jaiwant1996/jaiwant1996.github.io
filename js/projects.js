@@ -1,5 +1,5 @@
 /* Things I've Built — progressive enhancement. Vanilla, deferred, no dependencies.
-   Works on index.html (filters, crossfade, SoundCloud facade) and on /projects/<slug>/ pages (lightbox).
+   Works on index.html (fade-ins, crossfade, SoundCloud facade) and on /projects/<slug>/ pages (lightbox).
    Everything degrades to plain, fully visible HTML if this file never runs. */
 (function () {
   'use strict';
@@ -8,7 +8,7 @@
   var root = document.documentElement;
 
   /* ---------- Staggered fade-up on scroll (IntersectionObserver) ---------- */
-  var revealEls = document.querySelectorAll('.pj-tile, .pj-fade');
+  var revealEls = document.querySelectorAll('.pj-tile, .pj-fade'); // .pj-fade is used for every fade-in on the page, not just projects
   if (revealEls.length && !reduced && 'IntersectionObserver' in window) {
     root.classList.add('pj-anim');
     var io = new IntersectionObserver(function (entries) {
@@ -22,35 +22,6 @@
       });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
     revealEls.forEach(function (el) { io.observe(el); });
-  }
-
-  /* ---------- Filter chips ---------- */
-  var grid = document.getElementById('pjGrid');
-  var announce = document.getElementById('pjAnnounce');
-  if (grid) {
-    var chips = document.querySelectorAll('.pj-chip');
-    var tiles = grid.querySelectorAll('.pj-tile');
-    chips.forEach(function (chip) {
-      chip.addEventListener('click', function () {
-        var f = chip.getAttribute('data-filter');
-        chips.forEach(function (c) {
-          var on = c === chip;
-          c.classList.toggle('is-active', on);
-          c.setAttribute('aria-pressed', on ? 'true' : 'false');
-        });
-        var shown = 0;
-        tiles.forEach(function (t) {
-          var match = f === 'all' || (' ' + t.getAttribute('data-tags') + ' ').indexOf(' ' + f + ' ') > -1;
-          t.hidden = !match;
-          if (match) {
-            shown++;
-            t.classList.add('is-in'); // already-hidden tiles never intersected; show them now
-          }
-        });
-        grid.classList.toggle('is-filtered', f !== 'all');
-        if (announce) announce.textContent = 'Showing ' + shown + ' project' + (shown === 1 ? '' : 's') + (f === 'all' ? '' : ' filtered by ' + chip.firstChild.textContent.trim());
-      });
-    });
   }
 
   /* ---------- Auto-cycling crossfade for tiles with several same-frame screenshots ---------- */

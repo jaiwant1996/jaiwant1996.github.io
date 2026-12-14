@@ -154,6 +154,7 @@
 
 .pj-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
 .pj-chips li {
+  display: inline-flex; align-items: center; gap: 7px;
   font: 500 0.73rem var(--ff-mono); color: var(--text-1); padding: 5px 10px; border-radius: 999px;
   border: 1px solid var(--pj-line); background: rgba(255, 255, 255, 0.03);
 }
@@ -411,3 +412,6 @@ body.pj-page main > section { padding-top: 0; padding-bottom: 0; }
   .pj-tile--medium .pj-media { align-items: center; padding: 28px 14px 28px 24px; }
   .pj-tile--medium .pj-device--browser { border-radius: 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
 }
+
+/* Technology logos inside stack chips (Simple Icons, CC0) */
+.pj-tech { width: 13px; height: 13px; flex: none; fill: currentColor; opacity: 0.9; }

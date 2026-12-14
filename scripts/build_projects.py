@@ -4,9 +4,9 @@
     python scripts/build_projects.py
 
 What it does (standard library only, no dependencies):
-  * injects the project tiles and the hero "currently building" status line into
-    index.html, between the marker comments
-    (<!-- PROJECTS:START --> ... <!-- PROJECTS:END --> and BUILD-BADGE)
+  * injects the project tiles, the hero "currently building" status line and the
+    "Tools I work with" logo strip into index.html, between the marker comments
+    (<!-- PROJECTS:START --> ... <!-- PROJECTS:END -->, BUILD-BADGE, TOOLS)
   * writes one case-study page per project to projects/<slug>/index.html
   * writes sitemap.xml and robots.txt, and ensures .nojekyll exists
   * writes an SVG placeholder for every screenshot that doesn't exist yet
@@ -45,9 +45,14 @@ def esc(s) -> str:
 
 
 # --------------------------------------------------------------------------- data
+TOOLS: list[dict] = []
+
+
 def load() -> list[dict]:
     raw = json.loads(DATA.read_text(encoding="utf-8"))
     projects = sorted(raw["projects"], key=lambda p: p.get("order", 999))
+    TECH_MAP.update(raw.get("tech_icons", {}))
+    TOOLS[:] = raw.get("tools", [])
     for p in projects:
         p.setdefault("category", [])
         p.setdefault("links", {})
@@ -220,8 +225,29 @@ def facts_html(p: dict) -> str:
     return f'<dl class="pj-facts">{items}</dl>'
 
 
+ICON_DIR = ROOT / "assets" / "icons" / "tech"
+_ICON_CACHE: dict[str, str] = {}
+TECH_MAP: dict[str, str] = {}
+
+
+def icon_svg(slug: str, cls: str = "pj-tech") -> str:
+    """Inline a Simple Icons logo (CC0) from assets/icons/tech/<slug>.svg; "" if the file is missing."""
+    if slug not in _ICON_CACHE:
+        f = ICON_DIR / f"{slug}.svg"
+        m = re.search(r'<path[^>]*\sd="([^"]+)"', f.read_text(encoding="utf-8")) if f.exists() else None
+        _ICON_CACHE[slug] = m.group(1) if m else ""
+    d = _ICON_CACHE[slug]
+    return f'<svg class="{cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="{d}"/></svg>' if d else ""
+
+
 def chips_html(p: dict, limit=5) -> str:
-    return '<ul class="pj-chips" aria-label="Stack">' + "".join(f"<li>{esc(s)}</li>" for s in p["stack"][:limit]) + "</ul>"
+    return '<ul class="pj-chips" aria-label="Stack">' + "".join(
+        f"<li>{icon_svg(TECH_MAP[s]) if s in TECH_MAP else ''}{esc(s)}</li>" for s in p["stack"][:limit]) + "</ul>"
+
+
+def tools_html(tools: list[dict]) -> str:
+    items = "".join(f'<li>{icon_svg(t["icon"], "tool-logo")}<span>{esc(t["name"])}</span></li>' for t in tools)
+    return f'<ul class="tools-strip" aria-label="Tools I work with">{items}</ul>'
 
 
 def actions_html(p: dict, *, tile=True) -> str:
@@ -434,7 +460,7 @@ def page_html(p: dict, projects: list[dict]) -> str:
   {prevnext}
 </main>
 <footer class="pj-footer container">
-  <p>© 2026 {AUTHOR}. A personal project, unrelated to my day job.</p>
+  <p>© 2026 {AUTHOR}. A personal project, unrelated to my day job. Technology logos by <a href="https://simpleicons.org" target="_blank" rel="noopener">Simple Icons</a> (CC0); trademarks belong to their owners.</p>
   <p><a href="/">jaiwant.com</a> · <a href="/#contact">Get in touch</a></p>
 </footer>
 <dialog class="pj-lightbox" id="pjLightbox" aria-label="Screenshot viewer">
@@ -464,6 +490,7 @@ def main() -> None:
     text = INDEX.read_text(encoding="utf-8")
     text = inject(text, "PROJECTS", section_html(projects))
     text = inject(text, "BUILD-BADGE", hero_badge(projects))
+    text = inject(text, "TOOLS", tools_html(TOOLS))
     INDEX.write_text(text, encoding="utf-8", newline="\n")
 
     made = []

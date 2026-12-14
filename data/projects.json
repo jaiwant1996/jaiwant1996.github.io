@@ -1,5 +1,5 @@
 {
-  "_readme": "Single source of truth for the 'Things I've Built' section and /projects/<slug>/ pages. Edit this file, drop screenshots in assets/projects/<slug>/ (or run scripts/capture_screenshots.py), then run: python scripts/build_projects.py. Fields: slug, name, hook, status (building|live|private), category[] (apps|tools|games|community), tile (feature = 2 cols + duo frames | medium = 2 cols | small = 1 col | strip = full-width row, text only), frame (phone|browser), hue (0-360, tints the glow behind the device frame), featured, order, casestudy (false = tile only, no /projects/ page), kind ('anchor' = tile scrolls to an on-page demo), links{live,code,store,note}, stack[], facts[{k,v}], family{label,with}, screenshots[{src (path WITHOUT extension; the build resolves -WxH.webp variants), alt, frame, caption}], capture[{name,url,viewports[desktop|mobile],steps[]}], problem, built[], architecture (list of lanes {title,nodes[{label,note}]}), decisions[], next[], og_title, cta. Anything still marked TODO(jai) is collected in docs/SHOWCASE_PLAN.md.",
+  "_readme": "Single source of truth for the 'Things I've Built' section and /projects/<slug>/ pages. Edit this file, drop screenshots in assets/projects/<slug>/ (or run scripts/capture_screenshots.py), then run: python scripts/build_projects.py. Fields: slug, name, hook, status (building|live|private), category[] (apps|tools|games|community), tile (feature = 2 cols + duo frames | medium = 2 cols | small = 1 col | strip = full-width row, text only), frame (phone|browser), hue (0-360, tints the glow behind the device frame), featured, order, casestudy (false = tile only, no /projects/ page), kind ('anchor' = tile scrolls to an on-page demo), links{live,code,store,note}, stack[], facts[{k,v}], family{label,with}, screenshots[{src (path WITHOUT extension; the build resolves -WxH.webp variants), alt, frame, caption}], capture[{name,url,viewports[desktop|mobile],steps[]}], problem, built[], architecture (list of lanes {title,nodes[{label,note}]}), decisions[], next[], og_title, cta. Anything still marked TODO(jai) is collected in docs/SHOWCASE_PLAN.md. tech_icons maps a stack chip name to a logo file in assets/icons/tech/ (Simple Icons, CC0); tools[] feeds the 'Tools I work with' strip on the home page.",
   "projects": [
     {
       "slug": "steering-club",
@@ -632,6 +632,61 @@
       "architecture": [],
       "decisions": [],
       "next": []
+    }
+  ],
+  "tech_icons": {
+    "Firebase": "firebase",
+    "Firestore": "firebase",
+    "Firebase App Hosting": "firebase",
+    "WebRTC": "webrtc",
+    "Android": "android",
+    "DigitalOcean": "digitalocean",
+    "Next.js": "nextdotjs",
+    "TypeScript": "typescript",
+    "Tailwind": "tailwindcss",
+    "Vite": "vite",
+    "Python": "python",
+    "JavaScript": "javascript",
+    "Prisma": "prisma",
+    "Clerk": "clerk",
+    "LiveKit": "livekit"
+  },
+  "tools": [
+    {
+      "name": "Python",
+      "icon": "python"
+    },
+    {
+      "name": "pandas",
+      "icon": "pandas"
+    },
+    {
+      "name": "Excel",
+      "icon": "microsoftexcel"
+    },
+    {
+      "name": "AWS",
+      "icon": "amazonaws"
+    },
+    {
+      "name": "Azure",
+      "icon": "microsoftazure"
+    },
+    {
+      "name": "Android",
+      "icon": "android"
+    },
+    {
+      "name": "Firebase",
+      "icon": "firebase"
+    },
+    {
+      "name": "Next.js",
+      "icon": "nextdotjs"
+    },
+    {
+      "name": "TypeScript",
+      "icon": "typescript"
     }
   ]
 }

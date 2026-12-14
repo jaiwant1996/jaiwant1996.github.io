@@ -46,6 +46,8 @@ Edit `data/projects.json`, then run `python scripts/build_projects.py`.
 
 Earlier numbers in section 4 (home Performance about 90) are from the first pass, before Three.js, GSAP and the canvases were removed.
 
+**Graphics pass (icons, logos, timeline):** inline SVG icon sprite in `index.html` (hand-drawn line icons plus a guitar glyph in the Lucide style, ISC). Technology logos come from [Simple Icons](https://simpleicons.org) (CC0), 17 small SVGs in `assets/icons/tech/` (source and trademark note in `assets/icons/README.md`). The build script inlines them into every stack chip (mapping in `tech_icons` in `data/projects.json`) and into a "Tools I work with" strip in About (`tools` in the same JSON, injected between the `TOOLS` markers). A "The path so far" timeline in Experience uses only dates already on the site (BS Apr 2020, AWS 2022, MBA and KPMG Apr 2023, Azure 2025, now building Steering Club); its last node links to `/projects/steering-club/` and is hand-written in `index.html`, so update it if the flagship changes. A credit line sits in the footers. Checks repeated: no overflow or console errors, no dead links, Lighthouse mobile home 100 / 100 / 100 / 100 and case page 99 / 100 / 100 / 100.
+
 **Things to know:** the nav label is "Things I've built" and the hero CTA is "See what I've built ↓". Sections 1 to 5 below describe the first pass; where they mention ⌘K, the recruiter panel, filters or the KPI demo, those were removed here.
 
 ## 1. What I found (Step 0)

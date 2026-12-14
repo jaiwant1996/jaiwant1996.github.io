@@ -1,5 +1,5 @@
 {
-  "_readme": "Single source of truth for the 'Things I've Built' section and /projects/<slug>/ pages. Edit this file, drop screenshots in assets/projects/<slug>/ (or run scripts/capture_screenshots.py), then run: python scripts/build_projects.py. Fields: slug, name, hook, status (building|live|private), category[] (apps|tools|games|community), tile (feature = 2 cols + duo frames | medium = 2 cols | small = 1 col | strip = 1 col, text only), frame (phone|browser), hue (0-360, tints the glow behind the device frame), featured, order, casestudy (false = tile only, no /projects/ page), kind ('anchor' = tile scrolls to an on-page demo), links{live,code,store,note}, stack[], facts[{k,v}], family{label,with}, screenshots[{src (path WITHOUT extension; the build resolves -WxH.webp variants), alt, frame, caption}], capture[{name,url,viewports[desktop|mobile],steps[]}], problem, built[], architecture (list of lanes {title,nodes[{label,note}]}), decisions[], next[], og_title, cta. Anything still marked TODO(jai) is collected in docs/SHOWCASE_PLAN.md.",
+  "_readme": "Single source of truth for the 'Things I've Built' section and /projects/<slug>/ pages. Edit this file, drop screenshots in assets/projects/<slug>/ (or run scripts/capture_screenshots.py), then run: python scripts/build_projects.py. Fields: slug, name, hook, status (building|live|private), category[] (apps|tools|games|community), tile (feature = 2 cols + duo frames | medium = 2 cols | small = 1 col | strip = full-width row, text only), frame (phone|browser), hue (0-360, tints the glow behind the device frame), featured, order, casestudy (false = tile only, no /projects/ page), kind ('anchor' = tile scrolls to an on-page demo), links{live,code,store,note}, stack[], facts[{k,v}], family{label,with}, screenshots[{src (path WITHOUT extension; the build resolves -WxH.webp variants), alt, frame, caption}], capture[{name,url,viewports[desktop|mobile],steps[]}], problem, built[], architecture (list of lanes {title,nodes[{label,note}]}), decisions[], next[], og_title, cta. Anything still marked TODO(jai) is collected in docs/SHOWCASE_PLAN.md.",
   "projects": [
     {
       "slug": "steering-club",
@@ -612,7 +612,7 @@
       "category": [
         "apps"
       ],
-      "tile": "small",
+      "tile": "strip",
       "frame": "browser",
       "hue": 250,
       "featured": false,
@@ -628,89 +628,6 @@
         "Next.js",
         "Prisma",
         "Clerk"
-      ],
-      "facts": [],
-      "screenshots": [
-        {
-          "src": "assets/projects/freelancer-marketplace/home-desktop",
-          "alt": "Freelancer Marketplace: screenshot coming soon.",
-          "frame": "browser",
-          "caption": "Coming soon"
-        }
-      ],
-      "capture": [],
-      "problem": "",
-      "built": [],
-      "architecture": [],
-      "decisions": [],
-      "next": []
-    },
-    {
-      "slug": "collective-meditation",
-      "name": "Collective Meditation",
-      "hook": "An Android app, published on Google Play.",
-      "status": "live",
-      "category": [
-        "apps"
-      ],
-      "tile": "small",
-      "frame": "phone",
-      "hue": 285,
-      "featured": false,
-      "order": 6,
-      "casestudy": false,
-      "links": {
-        "live": "",
-        "code": "",
-        "store": "",
-        "note": ""
-      },
-      "stack": [
-        "Android"
-      ],
-      "facts": [],
-      "screenshots": [
-        {
-          "src": "assets/projects/collective-meditation/home-mobile",
-          "alt": "Collective Meditation: screenshot coming soon.",
-          "frame": "phone",
-          "caption": "Coming soon"
-        }
-      ],
-      "capture": [],
-      "problem": "",
-      "built": [],
-      "architecture": [],
-      "decisions": [],
-      "next": []
-    },
-    {
-      "slug": "kpi-pipeline-demo",
-      "name": "KPI Pipeline demo",
-      "hook": "Messy client data in, clean KPI table out. The one-click \"Tidy it up\" demo from the section above.",
-      "status": "live",
-      "category": [
-        "tools"
-      ],
-      "tile": "strip",
-      "kind": "anchor",
-      "anchor": "#kpi-demo",
-      "frame": "browser",
-      "hue": 190,
-      "featured": false,
-      "order": 7,
-      "casestudy": false,
-      "cta": "Try it live",
-      "links": {
-        "live": "",
-        "code": "",
-        "store": "",
-        "note": ""
-      },
-      "stack": [
-        "Python",
-        "Pandas",
-        "JavaScript"
       ],
       "facts": [],
       "screenshots": [],

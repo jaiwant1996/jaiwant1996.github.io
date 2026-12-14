@@ -12,8 +12,7 @@ Edit `data/projects.json`, then run `python scripts/build_projects.py`.
 - [ ] **Steering Club, native Android screenshots**: capture on your phone (demo data or a test account only, no real numbers or driver names). Save as `assets/projects/steering-club/android-<n>-390x844.webp`, then add a `screenshots` entry. TODO(jai)
 - [ ] **On Duty Club, your brief and the live site disagree.** Your draft called it "the wider community home for India's working drivers". `ondutyclub.com` is live and says "The seafarers' community" (and the repo README says merchant-navy seafarers). I used the real description and flagged it rather than publish a claim I know is wrong. The "Sister project of Steering Club" label is kept because you described that relationship. Confirm or reword it. TODO(jai)
 - [ ] **On Duty Club status**: kept as "Building" per your brief, though sign-up is open on the live site. Switch to `live` if you prefer. TODO(jai)
-- [ ] **Freelancer Marketplace**: the hook is your draft, there is no screenshot, link or repo, and no case-study page (`casestudy: false`). Add them, then set `casestudy: true` and fill `problem/built/decisions`. TODO(jai)
-- [ ] **Collective Meditation**: needs the Google Play URL (`links.store`), a real hook, screenshots, and `casestudy: true` plus content when ready. The hook is a placeholder ("An Android app, published on Google Play."). TODO(jai)
+- [ ] **Freelancer Marketplace**: the hook is your draft and it has no screenshot, link or repo, so it shows as a text-only row (`tile: strip`, `casestudy: false`). To upgrade it, add screenshots, set `tile` to `small` and `casestudy` to `true`, and fill `problem/built/decisions`. TODO(jai)
 - [ ] **Kundli Studio**: your brief says "Kundli", the app itself says "Kundali Studio". I used your spelling. Confirm. Also confirm "Android tablet version in progress" under What's next. TODO(jai)
 - [ ] **"What's next" lists** for Steering Club, On Duty Club and SNATCH! are my drafts (SNATCH!'s "relay option" comes from its README's TURN note). Edit or delete. TODO(jai)
 - [ ] **SoundCloud**: the embed loads your profile (`soundcloud.com/jaiwant96`), which plays your latest tracks. To pin one track, replace the URL in `js/projects.js` (search `soundcloud.com/jaiwant96`) with the track's URL. TODO(jai)
@@ -56,9 +55,9 @@ Edited (listing everything that changed in existing files):
 - **Crossfade** is implemented for any tile with 2+ same-frame screenshots (pauses on hover/focus, off under reduced motion). Kundli Studio's tile uses it (two browser shots). Every case-study page has a gallery with a **lightbox**: native `<dialog>`, focus trap, Escape, arrow keys, focus returns to the thumbnail.
 - **OG images are JPEG**, not WebP, on purpose: LinkedIn and WhatsApp don't reliably render WebP link previews. In-page images are WebP with `srcset`/`sizes` and explicit `width`/`height`.
 - **Absolute paths** (`/css/...`, `/assets/...`) in generated pages, which is correct for the custom domain root. Preview with `python -m http.server` from the repo root.
-- **No Code buttons** where `links.code` is empty. No Visit button for Kundli (screenshots only), Freelancer (in progress) or Collective Meditation (link missing).
+- **No Code buttons** where `links.code` is empty. No Visit button for Kundli (screenshots only) or Freelancer (in progress).
 - **Copy.** I only used facts from your brief, the live sites, and the READMEs of SNATCH!, On Duty Club, Kundli Studio and Steering Club. No numbers, users, costs, pricing or revenue. The 4 "decisions" for Steering Club follow your brief; wording is qualitative on purpose. No KPMG client names anywhere. The footer line on case pages says it's a personal project unrelated to your day job.
-- **KPI Pipeline demo** is a text-only tile whose button scrolls to the existing demo (`#kpi-demo`). Counted as Live and Tools in the filters.
+- **Removed later at your request:** the KPI Pipeline demo tile and the Collective Meditation tile. The original "Tidy it up" demo in What I Do is untouched. The "1 app, 0 co-founders" stat and "Built an Android app solo" line elsewhere on the site were not changed.
 
 ## 4. Quality bar
 
@@ -92,8 +91,7 @@ Captured by `scripts/capture_screenshots.py` (desktop 1440x900, mobile 390x844 @
 | Steering Club | https://app.steeringclub.com (live): first screen only | captured (language chooser) |
 | Steering Club | **local demo copy** of the web app on `:8765` | captured: Home and All rooms, desktop + mobile |
 | Kundli Studio | **local copy on `:8764`** with an empty profile folder | captured: Overview and Birth chart |
-| Freelancer Marketplace | no URL | **placeholder** ("Screenshot coming soon") |
-| Collective Meditation | no URL / store link | **placeholder** |
+| Freelancer Marketplace | no URL | none (text-only row) |
 | Steering Club Android app | n/a | **manual**: capture on your phone |
 
 How the sensitive ones were made safe:

@@ -37,6 +37,7 @@ import base64
 import html
 import io
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -117,6 +118,8 @@ def make_og(slug: str, desktop_png: bytes | None, p: dict) -> str:
 
 def make_share_cards() -> None:
     """1200x630 link previews in the site's colours: assets/og-home.jpg and assets/work/<slug>.jpg."""
+    page_html = (ROOT / "index.html").read_text(encoding="utf-8")
+    headline = re.search(r'class="intro-name">[^<]*</span>\s*([^<]+)</h1>', page_html).group(1).strip()
     font = base64.b64encode((ROOT / "assets" / "fonts" / "source-sans-3.woff2").read_bytes()).decode()
     serif = base64.b64encode((ROOT / "assets" / "fonts" / "newsreader.woff2").read_bytes()).decode()
     css = ("@font-face{font-family:S;src:url(data:font/woff2;base64," + font + ");font-weight:400 700}"
@@ -135,7 +138,7 @@ def make_share_cards() -> None:
 
     shots = {ROOT / "assets" / "og-home.jpg": card(
         '<div class="col"><div class="bar"></div><p class="name">Jaiwant Bhushan</p>'
-        '<h1 style="max-width:900px">I help banks decide what to fix in their technology, then help get it live.</h1>'
+        f'<h1 style="max-width:900px">{headline}</h1>'
         '<p class="foot">jaiwant.com</p></div>')}
     work = ROOT / "data" / "work.json"
     for c in json.loads(work.read_text(encoding="utf-8"))["cases"] if work.exists() else []:

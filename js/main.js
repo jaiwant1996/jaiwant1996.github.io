@@ -73,13 +73,33 @@
       bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ')';
       head.classList.toggle('scrolled', window.scrollY > 8);
       var here = area || (path === '/' ? sectionAt('main section[id]') : '');
-      mark(navLinks, here === 'outside' ? 'background' : here);
+      mark(navLinks, here === 'skills' || here === 'outside' ? 'about' : here);
       if (tocLinks.length) mark(tocLinks, sectionAt('main .doc-sec[id]'));
     };
     var queue = function () { if (!queued) { queued = true; window.requestAnimationFrame(update); } };
     window.addEventListener('scroll', queue, { passive: true });
     window.addEventListener('resize', queue);
     update();
+  }
+
+  /* ---------- Gentle reveal: only for what starts below the screen ---------- */
+  if (window.IntersectionObserver && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var later = Array.prototype.filter.call(
+      document.querySelectorAll('main h2, .case, .project, .timeline > li, .cap-group, .beyond-item, .doc-sec'),
+      function (el) { return el.getBoundingClientRect().top > window.innerHeight; });
+    var show = function (el) {
+      el.classList.add('in');
+      window.setTimeout(function () { el.classList.remove('reveal', 'in'); }, 700);
+    };
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting && entry.boundingClientRect.top > 0) return;
+        seen.unobserve(entry.target);
+        show(entry.target);
+      });
+    }, { rootMargin: '0px 0px -6% 0px' });
+    later.forEach(function (el) { el.classList.add('reveal'); seen.observe(el); });
+    window.addEventListener('beforeprint', function () { later.forEach(function (el) { el.classList.remove('reveal'); }); });
   }
 
   /* ---------- Copy email ---------- */

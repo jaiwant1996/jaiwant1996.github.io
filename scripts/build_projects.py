@@ -9,6 +9,7 @@ Standard library only. It:
       WORK      client case cards, from data/work.json
       PROJECTS  project cards, from data/projects.json
       QUOTES    recommendations from data/work.json (nothing at all when there are none)
+      METHOD, ABOUT, CAPS, BEYOND   the sections about you, from data/profile.json
   * writes /work/<slug>/, /projects/<slug>/, 404.html, sitemap.xml, robots.txt, .nojekyll
   * adds the cost model (data/cost.json) to any project with "cost_model": true
 
@@ -132,7 +133,7 @@ def photo_html() -> str:
     real = ROOT / "assets" / "profile-photo.jpg"
     src = "assets/profile-photo.jpg" if real.exists() else "assets/profile.jpg"
     alt = f"{AUTHOR}" if real.exists() else f"Pencil sketch of {AUTHOR}"
-    return f'<img class="portrait" src="{src}" alt="{alt}" width="720" height="720" fetchpriority="high" decoding="async">'
+    return f'<img class="portrait" src="{src}" alt="{alt}" width="720" height="720" loading="lazy" decoding="async">'
 
 
 # --------------------------------------------------------------------------- home blocks
@@ -200,6 +201,92 @@ def quotes_html(work: dict) -> str:
     return f'<section class="section wrap quotes" aria-labelledby="quotesHeading"><h2 id="quotesHeading">What people I\'ve worked with say</h2><div class="quote-grid">{items}</div></section>'
 
 
+def method_html(m: dict) -> str:
+    """The four-step method. js/home.js and js/system.js bring the drawing to life."""
+    if not m:
+        return ""
+    steps = "".join(
+        f'<li class="step" data-mode="{esc(s["mode"])}"><span class="step-n" aria-hidden="true">{n}</span>'
+        f'<h3>{esc(s["title"])}</h3><p>{esc(s["text"])}</p><p class="step-proof">{esc(s["proof"])}</p></li>'
+        for n, s in enumerate(m["steps"], 1))
+    tabs = "".join(f'<button type="button" class="chip" aria-pressed="{"true" if n == 0 else "false"}">{esc(s["title"])}</button>'
+                   for n, s in enumerate(m["steps"]))
+    also = "".join(f'<div><h3>{esc(a["title"])}</h3><p>{a["html"]}</p></div>' for a in m.get("also", []))
+    return f"""<section class="section method" id="approach" aria-labelledby="methodHeading">
+<div class="wrap">
+  <h2 id="methodHeading">{esc(m["heading"])}</h2>
+  <p class="lede">{esc(m["lede"])}</p>
+  <div class="method-grid">
+    <figure class="method-visual"><canvas data-system="method" aria-hidden="true"></canvas><figcaption>{esc(m["note"])}</figcaption></figure>
+    <div class="method-tabs" role="group" aria-label="Steps" hidden>{tabs}</div>
+    <ol class="method-steps">{steps}</ol>
+  </div>
+  <div class="method-also">{also}</div>
+</div>
+</section>"""
+
+
+def about_html(a: dict) -> str:
+    if not a:
+        return ""
+    text = "".join(f"<p>{esc(x)}</p>" for x in a["paragraphs"])
+    items = []
+    for t in a["timeline"]:
+        more = ""
+        if t.get("more"):
+            li = "".join(f'<li><a href="{esc(x["url"])}">{esc(x["text"])}</a></li>' if x.get("url") else f'<li>{esc(x["text"])}</li>'
+                         for x in t["more"])
+            more = f'<details><summary>{esc(t["more_label"])}</summary><ul class="list">{li}</ul></details>'
+        body = f'<p>{esc(t["text"])}</p>' if t.get("text") else ""
+        items.append(f'<li><p class="t-when">{esc(t["when"])}</p><div><h3>{esc(t["title"])}</h3>'
+                     f'<p class="t-place">{esc(t["place"])}</p>{body}{more}</div></li>')
+    return f"""<section class="section wrap about" id="about" aria-labelledby="aboutHeading">
+  <h2 id="aboutHeading">{esc(a["heading"])}</h2>
+  <div class="about-grid">
+    <div class="about-text">{text}</div>
+    {photo_html()}
+  </div>
+  <ol class="timeline">{"".join(items)}</ol>
+  <p class="small certs">{esc(a["certifications"])}</p>
+</section>"""
+
+
+def caps_html(c: dict) -> str:
+    """Capabilities, each tagged with where it was used, so a visitor can filter."""
+    if not c:
+        return ""
+    where = c["where"]
+    buttons = '<button type="button" class="chip" data-where="" aria-pressed="true">All</button>' + "".join(
+        f'<button type="button" class="chip" data-where="{k}" aria-pressed="false">{esc(v)}</button>' for k, v in where.items())
+    groups = []
+    for g in c["groups"]:
+        items = []
+        for i in g["items"]:
+            said = ", ".join(where[w] for w in i["in"])
+            sr = f'<span class="sr-only"> (used in: {esc(said)})</span>' if said else ""
+            items.append(f'<li data-in="{" ".join(i["in"])}">{esc(i["name"])}{sr}</li>')
+        groups.append(f'<div class="cap-group"><h3>{esc(g["title"])}</h3><ul>{"".join(items)}</ul></div>')
+    return f"""<section class="section section--tint caps" id="skills" aria-labelledby="capsHeading">
+<div class="wrap">
+  <h2 id="capsHeading">{esc(c["heading"])}</h2>
+  <p class="lede caps-lede" hidden>{esc(c["lede"])}</p>
+  <div class="caps-filter" role="group" aria-label="Show skills used in" hidden>{buttons}</div>
+  <p class="sr-only" id="capsStatus" role="status"></p>
+  <div class="cap-grid">{"".join(groups)}</div>
+</div>
+</section>"""
+
+
+def beyond_html(b: dict) -> str:
+    if not b:
+        return ""
+    items = "".join(f'<div class="beyond-item"><h3>{esc(i["title"])}</h3><p>{i["html"]}</p></div>' for i in b["items"])
+    return f"""<section class="section wrap beyond" id="outside" aria-labelledby="outsideHeading">
+  <h2 id="outsideHeading">{esc(b["heading"])}</h2>
+  <div class="beyond-grid">{items}</div>
+</section>"""
+
+
 # --------------------------------------------------------------------------- page shell
 THEME_BOOT = ("<script>document.documentElement.classList.add('js');"
               "try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>")
@@ -248,7 +335,7 @@ def site_header() -> str:
   <div class="wrap head-row">
     <a class="brand" href="/"><img src="/assets/logo-emblem.png" alt="" width="32" height="32">Jaiwant<span class="sr-only"> Bhushan, home</span></a>
     <nav class="nav" id="navMenu" aria-label="Main">
-      <ul><li><a href="/#work">Work</a></li><li><a href="/#built">Built</a></li><li><a href="/#background">Background</a></li><li><a href="/#contact">Contact</a></li></ul>
+      <ul><li><a href="/#work">Work</a></li><li><a href="/#approach">Approach</a></li><li><a href="/#built">Built</a></li><li><a href="/#about">About</a></li><li><a href="/#contact">Contact</a></li></ul>
     </nav>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch between light and dark">{SUN_MOON}</button>
     <a class="btn btn-small" href="/assets/resume.pdf" download>Résumé</a>
@@ -295,6 +382,12 @@ def case_page(c: dict, cases: list[dict]) -> str:
                              f'<figcaption>{esc(c["diagram_caption"])}</figcaption></figure>'))
     if c.get("did"):
         parts.append(section(c["did_heading"], ul(c["did"])))
+    general = "General background, not findings or details from this client."
+    if c.get("background"):
+        terms = "".join(f'<div><dt>{esc(i["term"])}</dt><dd>{esc(i["text"])}</dd></div>' for i in c["background"]["items"])
+        parts.append(section(c["background"]["heading"], f'<p class="note">{general}</p><dl class="terms">{terms}</dl>'))
+    if c.get("questions"):
+        parts.append(section(c["questions"]["heading"], f'<p class="note">{general}</p>' + ul(c["questions"]["items"])))
     if c.get("team_did"):
         parts.append(section("What the rest of the team did", ul(c["team_did"])))
     for j in c.get("judgement", []):
@@ -525,7 +618,11 @@ def main() -> None:
 
     index = ROOT / "index.html"
     text = index.read_text(encoding="utf-8")
-    text = inject(text, "PHOTO", photo_html())
+    profile = read_json("profile.json", {})
+    text = inject(text, "METHOD", method_html(profile.get("method")))
+    text = inject(text, "ABOUT", about_html(profile.get("about")))
+    text = inject(text, "CAPS", caps_html(profile.get("capabilities")))
+    text = inject(text, "BEYOND", beyond_html(profile.get("beyond")))
     text = inject(text, "WORK", work_cards(work))
     text = inject(text, "PROJECTS", project_cards(projects))
     text = inject(text, "QUOTES", quotes_html(work))

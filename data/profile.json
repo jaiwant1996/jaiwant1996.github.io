@@ -1,0 +1,310 @@
+{
+  "_readme": "Home page sections about you. Edit, then run: python scripts/build_projects.py. Only facts you can defend in an interview: no client names, no numbers or results you cannot back up. In capabilities, 'in' says where you used it: payments, lending, kpmg (elsewhere at KPMG), products.",
+  "method": {
+    "heading": "From a tangle to a working system",
+    "lede": "Four steps, each with an example from my own work.",
+    "note": "The drawing is an illustration, not a real system.",
+    "steps": [
+      {
+        "mode": "follow",
+        "title": "Follow it",
+        "text": "I start with one thing, such as a payment or a loan application, and follow it through each system it touches.",
+        "proof": "In the payments review: merchant payouts, a revolving credit line and transfers, route by route."
+      },
+      {
+        "mode": "snag",
+        "title": "Find the snag",
+        "text": "I mark the places where the route has gaps.",
+        "proof": "In the same review, I pointed out the gaps."
+      },
+      {
+        "mode": "fix",
+        "title": "Choose the fix",
+        "text": "I suggest a change, starting from how others in the industry handle it.",
+        "proof": "For that bank, my suggested fixes were based on industry practice."
+      },
+      {
+        "mode": "work",
+        "title": "See it work",
+        "text": "A fix only counts when the people who use it can do their job with it.",
+        "proof": "At a microfinance lender, I supported user testing and was on site in branches for the pilot launch."
+      }
+    ],
+    "also": [
+      {
+        "title": "I test technical choices with numbers",
+        "html": "Why run my own voice server? The <a href=\"/projects/steering-club/#cost\">cost calculator</a> lets you change the figures and see when it is cheaper."
+      },
+      {
+        "title": "I use AI tools, and check what they produce",
+        "html": "I used AI coding tools to build all my products. One wrote most of the code for this site. I decided what goes on it, set the rules on what it may claim, and review it before it goes live."
+      }
+    ]
+  },
+  "about": {
+    "heading": "Between the business and the system",
+    "paragraphs": [
+      "I studied computer science at Michigan State University, then took an MBA in IT business management at Symbiosis. Since April 2023 I have worked in technology consulting at KPMG India.",
+      "The work sits between people who know what the business needs and people who know what the systems can do. I work with both, and with the partners who build the systems.",
+      "Outside work I build my own products. I am adding to my Python, SQL, data analysis and AI skills. What interests me most is consulting, product strategy, solution architecture and pre-sales: the places where a business problem meets a system."
+    ],
+    "timeline": [
+      {
+        "when": "2023 to now",
+        "title": "Assistant Manager, technology consulting",
+        "place": "KPMG India, Gurgaon",
+        "text": "Technology consulting for banks and lenders.",
+        "more_label": "What I have worked on",
+        "more": [
+          {
+            "text": "A payments review for a bank in Southeast Asia",
+            "url": "/work/payments-review/"
+          },
+          {
+            "text": "A new lending system at an Indian microfinance lender",
+            "url": "/work/lending-system-launch/"
+          },
+          {
+            "text": "Contributing to operational KPI baselines (the starting measures a change is judged against) and to process improvement"
+          },
+          {
+            "text": "Bids: technical presentations, supporting documents and vendor research"
+          },
+          {
+            "text": "Python scripts that automate project reporting"
+          },
+          {
+            "text": "Alongside business and technology teams and implementation partners: requirements, testing, reporting and reconciliation (checking that two sets of records agree)"
+          }
+        ]
+      },
+      {
+        "when": "2023",
+        "title": "MBA, IT Business Management",
+        "place": "Symbiosis International University"
+      },
+      {
+        "when": "2020",
+        "title": "BS, Computer Science",
+        "place": "Michigan State University"
+      }
+    ],
+    "certifications": "Certifications: AWS Cloud Practitioner (2022), Azure Fundamentals (2025)."
+  },
+  "capabilities": {
+    "heading": "What I can do, and where I've done it",
+    "lede": "Pick a piece of work to see which skills it used.",
+    "where": {
+      "payments": "Payments review",
+      "lending": "Lending launch",
+      "kpmg": "Elsewhere at KPMG",
+      "products": "My products"
+    },
+    "groups": [
+      {
+        "title": "Business and strategy",
+        "items": [
+          {
+            "name": "Finding gaps",
+            "in": [
+              "payments"
+            ]
+          },
+          {
+            "name": "Recommending fixes",
+            "in": [
+              "payments"
+            ]
+          },
+          {
+            "name": "Process improvement",
+            "in": [
+              "kpmg"
+            ]
+          },
+          {
+            "name": "KPI baselines",
+            "in": [
+              "kpmg"
+            ]
+          },
+          {
+            "name": "Vendor research",
+            "in": [
+              "kpmg"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Consulting and delivery",
+        "items": [
+          {
+            "name": "Business requirements",
+            "in": [
+              "lending",
+              "kpmg"
+            ]
+          },
+          {
+            "name": "User testing support",
+            "in": [
+              "lending"
+            ]
+          },
+          {
+            "name": "On-site launch support",
+            "in": [
+              "lending"
+            ]
+          },
+          {
+            "name": "Reconciliation",
+            "in": [
+              "kpmg"
+            ]
+          },
+          {
+            "name": "Project reporting",
+            "in": [
+              "kpmg"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Technology and systems",
+        "items": [
+          {
+            "name": "How payments move",
+            "in": [
+              "payments"
+            ]
+          },
+          {
+            "name": "Loan application systems",
+            "in": [
+              "lending"
+            ]
+          },
+          {
+            "name": "Web and Android apps",
+            "in": [
+              "products"
+            ]
+          },
+          {
+            "name": "Live voice (LiveKit, WebRTC)",
+            "in": [
+              "products"
+            ]
+          },
+          {
+            "name": "Cloud services",
+            "in": [
+              "products"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Data and analytics",
+        "items": [
+          {
+            "name": "Python for reporting",
+            "in": [
+              "kpmg"
+            ]
+          },
+          {
+            "name": "Excel and pandas",
+            "in": [
+              "kpmg"
+            ]
+          },
+          {
+            "name": "SQL (building up)",
+            "in": []
+          },
+          {
+            "name": "Data analysis (building up)",
+            "in": []
+          },
+          {
+            "name": "AI coding tools",
+            "in": [
+              "products"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Product thinking",
+        "items": [
+          {
+            "name": "Taking an idea to a live app",
+            "in": [
+              "products"
+            ]
+          },
+          {
+            "name": "Weighing running costs",
+            "in": [
+              "products"
+            ]
+          },
+          {
+            "name": "Designing for a specific group of users",
+            "in": [
+              "products"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Communication and people",
+        "items": [
+          {
+            "name": "Business and technology teams",
+            "in": [
+              "kpmg"
+            ]
+          },
+          {
+            "name": "Implementation partners",
+            "in": [
+              "kpmg"
+            ]
+          },
+          {
+            "name": "Technical presentations",
+            "in": [
+              "kpmg"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "beyond": {
+    "heading": "When I'm not working",
+    "items": [
+      {
+        "title": "Music",
+        "html": "I play guitar and write music, which I put on <a href=\"https://soundcloud.com/jaiwant96\" target=\"_blank\" rel=\"noopener\">SoundCloud<span class=\"sr-only\"> (opens in a new tab)</span></a>."
+      },
+      {
+        "title": "Philosophy",
+        "html": "I read Hindu philosophy."
+      },
+      {
+        "title": "Jyotish",
+        "html": "Vedic astrology, treated as a system with rules you can trace. I built <a href=\"/projects/kundli-studio/\">Kundli Studio</a> around one classical text."
+      },
+      {
+        "title": "Building things",
+        "html": "A voice app for drivers, a community for seafarers and a browser game, so far."
+      }
+    ]
+  }
+}

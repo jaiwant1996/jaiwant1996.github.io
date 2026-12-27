@@ -1,6 +1,5 @@
 /* 3D scenes (three.js) are an extra, so they must not slow down reading.
    - Nothing loads without a graphics chip, or if the visitor is saving data.
-   - The network behind the headline is for computers only.
    - Diagrams and charts load once the visitor first scrolls, touches or types.
    Without them the page shows the same information flat. */
 (function () {
@@ -9,10 +8,6 @@
   var hosts = Array.prototype.slice.call(document.querySelectorAll('[data-scene]'));
   if (!hosts.length || !window.IntersectionObserver || !window.ResizeObserver) return;
   if (navigator.connection && navigator.connection.saveData) return;
-
-  var computer = window.matchMedia('(min-width: 900px) and (pointer: fine)').matches;
-  hosts = hosts.filter(function (el) { return el.getAttribute('data-scene') !== 'hero' || computer; });
-  if (!hosts.length) return;
 
   var fast = function () {
     try {
@@ -40,18 +35,13 @@
     else window.setTimeout(fn, 300);
   };
 
-  var isHero = function (el) { return el.getAttribute('data-scene') === 'hero'; };
-  var onLoad = function () { idle(function () { watch(hosts.filter(isHero)); }); };
-  if (document.readyState === 'complete') onLoad();
-  else window.addEventListener('load', onLoad);
-
   var signs = ['pointermove', 'pointerdown', 'touchstart', 'keydown', 'scroll'];
   var started = false;
   var begin = function () {
     if (started) return;
     started = true;
     signs.forEach(function (type) { window.removeEventListener(type, begin); });
-    idle(function () { watch(hosts.filter(function (el) { return !isHero(el); })); });
+    idle(function () { watch(hosts); });
   };
   signs.forEach(function (type) { window.addEventListener(type, begin, { passive: true }); });
   if (window.scrollY > 0) begin();

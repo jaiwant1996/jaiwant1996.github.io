@@ -1,5 +1,5 @@
 {
-  "_readme": "Client work. Edit, then run: python scripts/build_projects.py. Never use client names. Fields per case: slug, title, client, role, team, dates, outcome (the last four are shown only when filled), problem and summary (home card), description (search and link previews), situation_heading, situation[], diagram_heading, diagram_caption (diagram is assets/work/<slug>.svg), did_heading, did[], team_did[], judgement[{question, options[], chose, why}], led_to, differently. recommendations: up to two {quote, name, role, permission: true}; nothing is shown without permission.",
+  "_readme": "Client work. Edit, then run: python scripts/build_projects.py. Never use client names. Fields per case: slug, title, client, role, team, dates, outcome (the last four are shown only when filled), problem and summary (home card), description (search and link previews), situation_heading, situation[], diagram_heading, diagram_caption (diagram is assets/work/<slug>.svg), did_heading, did[], team_did[], judgement[{question, options[], chose, why}], led_to, differently. background{heading, items[{term,text}]} and questions{heading, items[]} are general knowledge, labelled on the page as not about the client. recommendations: up to two {quote, name, role, permission: true}; nothing is shown without permission.",
   "cases": [
     {
       "slug": "payments-review",
@@ -13,6 +13,8 @@
       "problem": "Money moves through the bank's systems by several routes. The review looked for the weak points.",
       "summary": "I looked at how merchant payouts (money paid to shops for sales), a revolving credit line (borrow, repay, borrow again) and transfers move through them. I pointed out gaps and suggested fixes.",
       "description": "A payments review for a bank in Southeast Asia: merchant payouts, a revolving credit line and transfers, the gaps in them and suggested fixes.",
+      "background": {"heading": "How these three kinds of payment work", "items": [{"term": "Merchant payout", "text": "A customer pays a shop, the money is collected, and the shop is later paid its share, usually after fees."}, {"term": "Revolving credit line", "text": "There is a limit. Drawing money lowers what is left, repaying restores it, and interest is normally charged on what is drawn."}, {"term": "Transfers in and out", "text": "Money arrives from other banks or leaves for them over shared payment networks, and must end up recorded against the right account."}]},
+      "questions": {"heading": "Questions a review like this should answer", "items": ["Can a payment be recorded in one system and missing from another?", "When a step fails, who notices, and how soon?", "Which steps still need a person to copy or check something by hand?", "Can a failed payment be tried again without paying twice?"]},
       "situation_heading": "What the review covered",
       "situation": [
         "I reviewed three ways money moves through a bank in Southeast Asia: payouts to merchants, a revolving credit line, and transfers coming in and going out.",
@@ -45,6 +47,8 @@
       "problem": "A new system for microfinance (small) loan applications had to be specified, tested and used in branches.",
       "summary": "I wrote parts of the requirements, supported user testing and gave on-site support in branches during the pilot, a limited first launch.",
       "description": "A lending programme at an Indian microfinance lender: requirements, user testing and on-site branch support during the pilot launch.",
+      "background": {"heading": "Why a lending launch goes in stages", "items": [{"term": "Loan origination", "text": "Everything from a first application to the money being paid out: details, identity and repayment checks, a decision, documents and payment."}, {"term": "User testing", "text": "The people who will use the system try real tasks on it. They find gaps that a written requirement misses."}, {"term": "Pilot", "text": "A few places get the system first, so problems surface while they are small and can still be fixed."}]},
+      "questions": {"heading": "Questions a launch like this should answer", "items": ["Can a field officer finish an application where the connection is poor?", "What happens to an application that is left half done?", "When the system stops a loan, can the officer see why?", "Who does a branch call on the first day, and how fast do they answer?"]},
       "situation_heading": "What the lender was changing",
       "situation": [
         "An Indian microfinance lender was bringing in a new system for loan applications. Microfinance means small loans, often to people that banks do not usually serve.",
@@ -64,6 +68,6 @@
       "differently": ""
     }
   ],
-  "also": "I also prepare technical presentations and supporting documents for bids, research vendors, and write Python scripts that automate project reporting.",
+  "also": "",
   "recommendations": []
 }

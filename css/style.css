@@ -12,9 +12,18 @@
   font-style: normal;
   font-display: swap;
 }
+/* Headings. One weight only, so nothing should ask for another. */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('../assets/fonts/cormorant-garamond.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
 
 :root {
   color-scheme: light;
+  --serif: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
   --bg: #FBF8F2;
   --surface: #FFFFFF;
   --tint: #E8EEFB;
@@ -147,10 +156,11 @@ a:hover { color: var(--gold-text); }
 :where(a, button, input, textarea, summary, [tabindex]):focus-visible { outline: 3px solid var(--gold-text); outline-offset: 3px; }
 [hidden] { display: none !important; }
 
-h1, h2, h3 { font-weight: 700; line-height: 1.15; letter-spacing: -0.012em; text-wrap: balance; }
+h1, h2, h3 { line-height: 1.15; text-wrap: balance; }
+h1, h2, h3, .brand, .email { font-family: var(--serif); font-weight: 600; font-synthesis: none; font-variant-numeric: lining-nums; }
 h2, h3 { color: var(--heading); }
-h2 { font-size: clamp(1.75rem, 3.6vw, 2.5rem); }
-h3 { font-size: 1.3rem; }
+h2 { font-size: clamp(2.1rem, 4.2vw, 3rem); }
+h3 { font-size: 1.55rem; }
 
 .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding-left: clamp(20px, 5vw, 40px); padding-right: clamp(20px, 5vw, 40px); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -159,11 +169,13 @@ h3 { font-size: 1.3rem; }
 .skip { position: absolute; left: 12px; top: -80px; z-index: 100; padding: 10px 16px; background: var(--btn); color: var(--btn-text); }
 .skip:focus { top: 8px; color: var(--btn-text); }
 
+@media (min-width: 760px) { body { line-height: 1.65; } }
+
 /* ---------- Buttons and link rows ---------- */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 20px;
   border: 1.5px solid var(--line-strong); border-radius: 4px; background: transparent; color: var(--text);
-  font-family: inherit; font-size: 1rem; font-weight: 700; line-height: 1; text-decoration: none; cursor: pointer; white-space: nowrap;
+  font-family: inherit; font-size: 1rem; font-weight: 600; line-height: 1; text-decoration: none; cursor: pointer; white-space: nowrap;
 }
 .btn:hover { border-color: var(--text); color: var(--text); }
 .btn-primary { background: var(--btn); border-color: var(--btn); color: var(--btn-text); }
@@ -177,7 +189,7 @@ h3 { font-size: 1.3rem; }
 /* ---------- Header ---------- */
 .site-head { position: sticky; top: 0; z-index: 50; background: var(--bg); border-bottom: 1px solid var(--line); view-transition-name: site-head; }
 .head-row { display: flex; align-items: center; gap: 10px; min-height: 64px; }
-.brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-right: auto; font-weight: 700; font-size: 1.2rem; text-decoration: none; }
+.brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-right: auto; font-size: 1.55rem; text-decoration: none; }
 .nav ul { display: flex; gap: 28px; margin-right: 12px; }
 .nav a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; font-size: 1rem; text-decoration: none; }
 .nav a:hover { text-decoration: underline; }
@@ -207,8 +219,8 @@ html:not(.js) #themeBtn { display: none; }
 /* ---------- Opening ---------- */
 .intro { display: grid; gap: 18px; padding-top: 28px; padding-bottom: 48px; }
 .portrait { order: -1; width: 76px; height: 76px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); }
-.intro-name { display: block; margin-bottom: 12px; font-size: 1.15rem; font-weight: 700; color: var(--gold-text); letter-spacing: 0; }
-.intro h1 { font-size: clamp(2.1rem, 5.4vw, 3.7rem); line-height: 1.08; letter-spacing: -0.022em; max-width: 17em; }
+.intro-name { display: block; margin-bottom: 8px; font-size: 1.45rem; color: var(--gold-text); }
+.intro h1 { font-size: clamp(2.45rem, 6vw, 4.1rem); line-height: 1.08; letter-spacing: -0.01em; max-width: 17em; }
 .intro-line { margin-top: 18px; max-width: 34em; color: var(--text-2); font-size: 1.2rem; }
 .intro .actions { margin-top: 24px; }
 
@@ -230,7 +242,7 @@ section.wrap.section::before { content: ''; position: absolute; top: 0; left: cl
 .case { position: relative; display: grid; gap: 20px; padding: 28px 0; border-bottom: 1px solid var(--line); }
 .case:last-of-type { border-bottom: 0; }
 .case-client { color: var(--gold-text); font-weight: 700; font-size: 1rem; }
-.case h3 { margin: 4px 0 12px; font-size: clamp(1.4rem, 2.6vw, 1.85rem); }
+.case h3 { margin: 4px 0 10px; font-size: clamp(1.7rem, 3vw, 2.25rem); }
 .case h3 a, .project h3 a { text-decoration: none; }
 .case p + p { margin-top: 10px; }
 .case .more { font-weight: 700; text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 4px; }
@@ -256,10 +268,10 @@ section.wrap.section::before { content: ''; position: absolute; top: 0; left: cl
 
 /* ---------- Built ---------- */
 .project { position: relative; display: grid; gap: 14px; align-content: start; }
-.project-text h3 { font-size: 1.45rem; }
+.project-text h3 { font-size: 1.75rem; }
 .project-text p { margin-top: 6px; }
 .project--lead { margin-top: 28px; }
-.project--lead h3 { font-size: clamp(1.7rem, 3vw, 2.2rem); }
+.project--lead h3 { font-size: clamp(2.05rem, 3.5vw, 2.6rem); }
 .project-text .links { position: relative; z-index: 2; margin-top: 4px; }
 .project-pair { display: grid; gap: 32px; margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--line-strong); }
 .also { margin-top: 32px; color: var(--text-2); }
@@ -274,7 +286,7 @@ section.wrap.section::before { content: ''; position: absolute; top: 0; left: cl
 /* ---------- How I work ---------- */
 .how { display: grid; gap: 28px; margin-top: 28px; }
 .how > div { border-top: 3px solid var(--gold); padding-top: 14px; }
-.how h3 { font-size: 1.2rem; margin-bottom: 8px; }
+.how h3 { font-size: 1.5rem; margin-bottom: 8px; }
 .how p { color: var(--text-2); }
 @media (min-width: 860px) { .how { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; } }
 
@@ -292,7 +304,7 @@ section.wrap.section::before { content: ''; position: absolute; top: 0; left: cl
 .history strong { display: block; }
 .history + .small { margin-top: 14px; }
 .small + .small { margin-top: 6px; }
-.outside h2 { font-size: 1.5rem; }
+.outside h2 { font-size: 1.8rem; }
 .section.outside { padding-top: 36px; padding-bottom: 40px; }
 @media (min-width: 860px) {
   .background, .outside { grid-template-columns: 340px minmax(0, 1fr); gap: 56px; align-items: start; }
@@ -301,7 +313,7 @@ section.wrap.section::before { content: ''; position: absolute; top: 0; left: cl
 /* ---------- Contact ---------- */
 .contact { display: grid; gap: 36px; }
 .email-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 20px; }
-.email { display: inline-flex; align-items: center; min-height: 44px; font-size: clamp(1.25rem, 3vw, 1.6rem); font-weight: 700; }
+.email { display: inline-flex; align-items: center; min-height: 44px; font-size: clamp(1.5rem, 3.5vw, 1.95rem); }
 .form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-content: start; }
 .field { display: flex; flex-direction: column; gap: 4px; }
 .field label { font-weight: 600; font-size: 1rem; }
@@ -321,7 +333,14 @@ section.wrap.section::before { content: ''; position: absolute; top: 0; left: cl
 
 /* ---------- Phones: keep the home page short ---------- */
 @media (max-width: 759px) {
-  .section { padding-top: 38px; padding-bottom: 38px; }
+  .section { padding-top: 32px; padding-bottom: 32px; }
+  .intro { padding-bottom: 36px; }
+  .intro h1 { font-size: 2.35rem; }
+  h2 { font-size: 1.95rem; }
+  .case h3 { font-size: 1.6rem; }
+  .project-text h3 { font-size: 1.6rem; }
+  .project--lead h3 { font-size: 1.85rem; }
+  .how h3 { font-size: 1.4rem; }
   .intro .btn { padding: 0 14px; }
   .case { gap: 16px; padding: 24px 0; }
   .case-figure { max-width: 320px; }

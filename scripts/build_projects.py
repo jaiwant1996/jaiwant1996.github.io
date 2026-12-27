@@ -235,6 +235,7 @@ def head(title: str, desc: str, path: str, og: str, og_alt: str, *, og_type: str
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
 {THEME_BOOT}
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/projects.css">

@@ -217,8 +217,8 @@ def head(title: str, desc: str, path: str, og: str, og_alt: str, *, og_type: str
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#F5F7FA" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0B1530" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#13295C" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A1533" media="(prefers-color-scheme: dark)">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 {canonical}<meta property="og:type" content="{og_type}">
@@ -309,8 +309,10 @@ def case_page(c: dict, cases: list[dict]) -> str:
 <body>
 {site_header()}
 <main id="main" class="wrap doc">
+  <div class="doc-head">
   <p class="back"><a href="/#work">All client work</a></p>
   <h1>{esc(c["title"])}</h1>
+  </div>
   <dl class="summary">{summary}</dl>
   {"".join(parts)}
   {pager(others + [("/#contact", "Ask me about this work")], "More")}
@@ -441,10 +443,12 @@ def project_page(p: dict, projects: list[dict], cost: dict | None) -> str:
 <body>
 {site_header()}
 <main id="main" class="wrap doc">
+  <div class="doc-head">
   <p class="back"><a href="/#built">All projects</a></p>
   <h1>{esc(name)}</h1>
   <p class="standfirst">{esc(p["hook"])}</p>
   {act}{note}
+  </div>
   <div class="doc-media">{media(p, eager=True, name="pj-" + p["slug"])}</div>
   <dl class="summary">{summary}</dl>
   {"".join(parts)}
@@ -470,9 +474,11 @@ def not_found_page() -> str:
 <body>
 {site_header()}
 <main id="main" class="wrap doc">
+  <div class="doc-head">
   <h1>That page isn't here</h1>
   <p class="standfirst">The address may have changed, or it was typed wrong.</p>
   <p class="actions"><a class="btn btn-primary" href="/">Go to the home page</a><a class="btn" href="/#work">See my client work</a></p>
+  </div>
 </main>
 {site_footer(f"© {dt.date.today().year} {AUTHOR}")}
 <script src="/js/main.js" defer></script>

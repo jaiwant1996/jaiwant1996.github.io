@@ -106,7 +106,7 @@ def make_og(slug: str, desktop_png: bytes | None, p: dict) -> str:
         if og.size != (1200, 630):
             og = og.resize((1200, 630), Image.LANCZOS)
     else:
-        og = Image.new("RGB", (1200, 630), (11, 21, 48))
+        og = Image.new("RGB", (1200, 630), (19, 41, 92))
         d = ImageDraw.Draw(og)
         d.text((72, 210), p["name"], font=find_font(True, 92), fill=(238, 241, 248))
         d.text((72, 330), p["hook"][:80] + ("…" if len(p["hook"]) > 80 else ""), font=find_font(False, 32), fill=(183, 192, 214))
@@ -119,11 +119,11 @@ def make_share_cards() -> None:
     """1200x630 link previews in the site's colours: assets/og-home.jpg and assets/work/<slug>.jpg."""
     font = base64.b64encode((ROOT / "assets" / "fonts" / "source-sans-3.woff2").read_bytes()).decode()
     css = ("@font-face{font-family:S;src:url(data:font/woff2;base64," + font + ");font-weight:400 700}"
-           "*{margin:0;box-sizing:border-box}body{width:1200px;height:630px;background:#0B1530;color:#EEF1F8;font-family:S;"
+           "*{margin:0;box-sizing:border-box}body{width:1200px;height:630px;background:#13295C;color:#EEF1F8;font-family:S;"
            "padding:72px 80px;display:flex;gap:64px}h1{font-size:64px;line-height:1.08;letter-spacing:-1px;text-wrap:balance}"
            ".name{color:#D9B66F;font-size:32px;font-weight:700;margin-bottom:28px}.foot{color:#B7C0D6;font-size:28px;margin-top:auto}"
            ".col{display:flex;flex-direction:column;flex:1}.bar{width:120px;height:8px;background:#C9A35B;margin-bottom:40px}"
-           ".diagram{width:440px;height:486px;flex:none}.dg-box{fill:#121F42;stroke:#47568A;stroke-width:1.25}"
+           ".diagram{width:440px;height:486px;flex:none}.dg-box{fill:#1C3771;stroke:#5871AB;stroke-width:1.25}"
            ".dg-mark{fill:rgba(201,163,91,.18);stroke:#C9A35B;stroke-width:2}.dg-line{stroke:#B7C0D6;stroke-width:1.5}"
            ".dg-head{fill:#B7C0D6}.dg-tie{stroke:#C9A35B;stroke-width:2}.dg-title{fill:#EEF1F8;font-size:15px;font-weight:700}"
            ".dg-text{fill:#EEF1F8;font-size:14px}.dg-sub{fill:#B7C0D6;font-size:13.5px}.dg-mine{fill:#D9B66F;font-size:14.5px;font-weight:700}")

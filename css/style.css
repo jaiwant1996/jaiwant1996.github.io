@@ -1,7 +1,7 @@
 /* ============================================
    jaiwant.com: shared styles and the home page.
    Project and case-study pages add projects.css.
-   Colours come from the logo: midnight navy and gold.
+   Colours come from the logo: navy and gold, on warm ivory and pale blue.
    Gold (#C9A35B) is for shapes only; gold text uses --gold-text.
    ============================================ */
 
@@ -15,22 +15,28 @@
 
 :root {
   color-scheme: light;
-  --bg: #F5F7FA;
+  --bg: #FBF8F2;
   --surface: #FFFFFF;
-  --tint: #EBEEF4;
-  --text: #0B1530;
-  --text-2: #4A5568;
-  --line: #D6DCE7;
-  --line-strong: #AEB7CA;
-  --field-line: #6E7890;
+  --tint: #E8EEFB;
+  --text: #152044;
+  --text-2: #465173;
+  --heading: #17326B;
+  --line: #DDE0EA;
+  --line-strong: #A9B6D3;
+  --field-line: #667399;
   --gold: #C9A35B;
   --gold-text: #7A5A1E;
-  --gold-soft: rgba(201, 163, 91, 0.16);
-  --btn: #0B1530;
+  --gold-soft: rgba(201, 163, 91, 0.18);
+  --btn: #1D3F86;
   --btn-text: #FFFFFF;
-  --btn-hover: #1C2B55;
+  --btn-hover: #152F69;
   --ok: #1E6B45;
   --bad: #A62B2B;
+  --band: #13295C;
+  --band-surface: #1C3771;
+  --dg-box: #EBF0FC;
+  --dg-edge: #7C93C8;
+  --dg-mark: #F8EBC9;
   --sun: none;
   --moon: block;
 }
@@ -38,21 +44,27 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --bg: #0B1530;
-    --surface: #121F42;
-    --tint: #101C3C;
-    --text: #EEF1F8;
-    --text-2: #B7C0D6;
-    --line: #27365F;
-    --line-strong: #47568A;
-    --field-line: #7F8BB3;
-    --gold-text: #D9B66F;
-    --gold-soft: rgba(201, 163, 91, 0.18);
-    --btn: #C9A35B;
-    --btn-text: #0B1530;
-    --btn-hover: #DBB973;
+    --bg: #111D42;
+    --surface: #1A2B5B;
+    --tint: #16254F;
+    --text: #EEF1FA;
+    --text-2: #BCC6E2;
+    --heading: #F4F6FD;
+    --line: #2C3E73;
+    --line-strong: #4C639F;
+    --field-line: #8496C6;
+    --gold-text: #E3C07A;
+    --gold-soft: rgba(227, 190, 114, 0.18);
+    --btn: #E3BE72;
+    --btn-text: #101D40;
+    --btn-hover: #F1D391;
     --ok: #7FD6A6;
     --bad: #FF9B9B;
+    --band: #0A1533;
+    --band-surface: #16254F;
+    --dg-box: #1A2B5B;
+    --dg-edge: #5871AB;
+    --dg-mark: rgba(227, 190, 114, 0.2);
     --sun: block;
     --moon: none;
   }
@@ -60,24 +72,57 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0B1530;
-  --surface: #121F42;
-  --tint: #101C3C;
-  --text: #EEF1F8;
-  --text-2: #B7C0D6;
-  --line: #27365F;
-  --line-strong: #47568A;
-  --field-line: #7F8BB3;
-  --gold-text: #D9B66F;
-  --gold-soft: rgba(201, 163, 91, 0.18);
-  --btn: #C9A35B;
-  --btn-text: #0B1530;
-  --btn-hover: #DBB973;
+  --bg: #111D42;
+  --surface: #1A2B5B;
+  --tint: #16254F;
+  --text: #EEF1FA;
+  --text-2: #BCC6E2;
+  --heading: #F4F6FD;
+  --line: #2C3E73;
+  --line-strong: #4C639F;
+  --field-line: #8496C6;
+  --gold-text: #E3C07A;
+  --gold-soft: rgba(227, 190, 114, 0.18);
+  --btn: #E3BE72;
+  --btn-text: #101D40;
+  --btn-hover: #F1D391;
   --ok: #7FD6A6;
   --bad: #FF9B9B;
+  --band: #0A1533;
+  --band-surface: #16254F;
+  --dg-box: #1A2B5B;
+  --dg-edge: #5871AB;
+  --dg-mark: rgba(227, 190, 114, 0.2);
   --sun: block;
   --moon: none;
 }
+
+/* Navy bands: the header, the opening, page headings, contact and footer.
+   They redefine the tokens, so buttons, links and fields inside adapt. */
+.site-head, .intro, .doc-head, #contact, .site-foot {
+  color-scheme: dark;
+  --bg: var(--band);
+  --surface: var(--band-surface);
+  --text: #F7F8FD;
+  --text-2: #C7D2EE;
+  --heading: #FFFFFF;
+  --line: #2E477F;
+  --line-strong: #5871AB;
+  --field-line: #93A5D3;
+  --gold-text: #E9C884;
+  --gold-soft: rgba(233, 200, 132, 0.16);
+  --btn: #E3BE72;
+  --btn-text: #142454;
+  --btn-hover: #F1D391;
+  --ok: #8FE3B4;
+  --bad: #FFB4B4;
+  color: var(--text);
+}
+/* Full-width colour behind a centred column, without adding scroll width. */
+.intro, .doc-head, .site-foot { background-color: var(--band); }
+.intro, .doc-head { border-image: linear-gradient(var(--band) calc(100% - 4px), var(--gold) 0) fill 0 / / 0 100vmax; }
+/* The footer colour also runs down to the bottom of a short page. */
+.site-foot { border-image: linear-gradient(var(--band), var(--band)) fill 0 / / 0 100vmax 100vmax; }
 
 /* The one piece of motion: a card grows into its page. Browsers without it just navigate. */
 @media (prefers-reduced-motion: no-preference) {
@@ -103,6 +148,7 @@ a:hover { color: var(--gold-text); }
 [hidden] { display: none !important; }
 
 h1, h2, h3 { font-weight: 700; line-height: 1.15; letter-spacing: -0.012em; text-wrap: balance; }
+h2, h3 { color: var(--heading); }
 h2 { font-size: clamp(1.75rem, 3.6vw, 2.5rem); }
 h3 { font-size: 1.3rem; }
 
@@ -176,6 +222,8 @@ html:not(.js) #themeBtn { display: none; }
 section.wrap.section { position: relative; }
 section.wrap.section::before { content: ''; position: absolute; top: 0; left: clamp(20px, 5vw, 40px); right: clamp(20px, 5vw, 40px); border-top: 1px solid var(--line-strong); }
 .section--tint { background: var(--tint); }
+#contact { background: var(--band); padding-bottom: 32px; }
+.intro + section.wrap.section::before { display: none; }
 .section--tint + section.wrap.section::before { display: none; }
 
 /* ---------- Client work: one row per case, words beside a diagram ---------- */
@@ -196,8 +244,8 @@ section.wrap.section::before { content: ''; position: absolute; top: 0; left: cl
 
 /* ---------- Diagrams (inline SVG, coloured by the theme) ---------- */
 .diagram { display: block; width: 100%; height: auto; overflow: visible; font-family: inherit; }
-.dg-box { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.25; }
-.dg-mark { fill: var(--gold-soft); stroke: var(--gold); stroke-width: 2; }
+.dg-box { fill: var(--dg-box); stroke: var(--dg-edge); stroke-width: 1.25; }
+.dg-mark { fill: var(--dg-mark); stroke: var(--gold); stroke-width: 2; }
 .dg-line { stroke: var(--text-2); stroke-width: 1.5; }
 .dg-head { fill: var(--text-2); }
 .dg-tie { stroke: var(--gold); stroke-width: 2; }

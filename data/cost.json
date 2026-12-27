@@ -1,0 +1,33 @@
+{
+  "_readme": "Cost calculator on the Steering Club page (js/cost.js). Prices are in US dollars. When you change one, change 'checked' too, then run: python scripts/build_projects.py",
+  "checked": "27 December 2026",
+  "provider": {
+    "name": "LiveKit Cloud",
+    "plans": [
+      { "name": "Build", "fee": 0, "minutes": 5000, "per_min": null, "gb": 50, "per_gb": null, "concurrent": 100 },
+      { "name": "Ship", "fee": 50, "minutes": 150000, "per_min": 0.0005, "gb": 250, "per_gb": 0.12, "concurrent": 1000 },
+      { "name": "Scale", "fee": 500, "minutes": 1500000, "per_min": 0.0004, "gb": 3000, "per_gb": 0.1, "concurrent": 5000 }
+    ]
+  },
+  "server": {
+    "name": "DigitalOcean Basic server with 2 virtual processors and 4 GiB of memory",
+    "fee": 24,
+    "gb": 4000,
+    "per_gb": 0.01,
+    "capacity": 300
+  },
+  "assume": {
+    "days": 30,
+    "kbps": 50,
+    "busy_hours": 4,
+    "driver_options": [10, 100, 1000, 10000],
+    "default_drivers": 1000,
+    "default_minutes": 30
+  },
+  "sources": [
+    { "label": "LiveKit Cloud pricing", "url": "https://livekit.com/pricing" },
+    { "label": "DigitalOcean server pricing", "url": "https://www.digitalocean.com/pricing/droplets" },
+    { "label": "DigitalOcean data transfer charges", "url": "https://docs.digitalocean.com/platform/billing/bandwidth/" },
+    { "label": "LiveKit's published load test", "url": "https://docs.livekit.io/transport/self-hosting/benchmark/" }
+  ]
+}

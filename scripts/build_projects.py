@@ -338,7 +338,7 @@ def cost_section(cost: dict) -> str:
         "A provider bills for every minute a driver is connected to a room, whether they are talking or listening.",
         f"Each connected phone receives about {a['kbps']} kilobits of audio a second.",
         f"The day's use is packed into {a['busy_hours']} busy hours, which sets how many are connected at once.",
-        f"One server handles {server['capacity']} connected drivers. This is my cautious estimate from LiveKit's published audio test, not a test of my own.",
+        f"One server handles {server['capacity']} connected drivers. This is an estimate, not a measured figure: LiveKit's published test has a 16-processor server sending audio to 3,000 listeners.",
         f"The server is a {server['name']} at ${server['fee']} a month, with {server['gb']:,} GiB of outgoing data included, then ${server['per_gb']:.2f} per GiB.",
         "Not counted: my own time, text messages for sign-in codes, the app's database, taxes, and the extra pieces needed to join several servers together.",
     ]

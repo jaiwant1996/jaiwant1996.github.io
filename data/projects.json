@@ -256,7 +256,7 @@
       "decisions": [
         "I run the voice server myself instead of paying a provider for every minute. A voice app's bill grows with every minute people spend talking, so I took on running a server to keep that bill predictable.",
         "Spending caps and off switches from the first day, so a free app run by one person cannot produce a surprise cloud bill.",
-        "I worked out the costs at 10 daily drivers and at 10,000 before relying on either.",
+        "Designed with running costs in mind, from 10 daily drivers to 10,000.",
         "Words and steps a driver already knows: plain terms, phone-number sign-in, and a microphone you can switch off with one tap."
       ],
       "next": [

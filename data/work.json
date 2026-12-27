@@ -10,7 +10,7 @@
       "dates": "",
       "outcome": "",
       "problem": "Money moves through the bank's systems by several routes. The review looked for the weak points.",
-      "summary": "I looked at how merchant payouts, a revolving credit line and transfers move through those systems, pointed out gaps and suggested fixes.",
+      "summary": "I looked at how merchant payouts (money paid to shops for sales), a revolving credit line (borrow, repay, borrow again) and transfers move through them. I pointed out gaps and suggested fixes.",
       "description": "A payments review for a bank in Southeast Asia: merchant payouts, a revolving credit line and transfers, the gaps in them and suggested fixes.",
       "situation_heading": "What the review covered",
       "situation": [
@@ -40,13 +40,13 @@
       "team": "",
       "dates": "",
       "outcome": "",
-      "problem": "A new system for loan applications had to be written down, tested and put into use in branches.",
-      "summary": "I wrote parts of the requirements, supported user testing and gave on-site support in branches during the pilot launch.",
+      "problem": "A new system for microfinance (small) loan applications had to be specified, tested and used in branches.",
+      "summary": "I wrote parts of the requirements, supported user testing and gave on-site support in branches during the pilot, a limited first launch.",
       "description": "A lending programme at an Indian microfinance lender: requirements, user testing and on-site branch support during the pilot launch.",
       "situation_heading": "What the lender was changing",
       "situation": [
         "An Indian microfinance lender was bringing in a new system for loan applications. Microfinance means small loans, often to people that banks do not usually serve.",
-        "The system was first launched as a pilot: a limited release, to find problems before going further."
+        "The system was first launched as a pilot, which means a limited first release."
       ],
       "diagram_heading": "From written requirements to the branches",
       "diagram_caption": "A simplified picture of the stages. Gold marks the ones I worked on.",

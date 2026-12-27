@@ -31,6 +31,57 @@
     });
   }
 
+  /* ---------- Finding your way: reading progress and the current section ---------- */
+  var head = document.querySelector('.site-head');
+  if (head) {
+    var bar = document.createElement('span');
+    bar.className = 'progress';
+    bar.setAttribute('aria-hidden', 'true');
+    head.appendChild(bar);
+
+    var navLinks = document.querySelectorAll('#navMenu a');
+    var toc = document.querySelector('.toc ul');
+    var tocLinks = document.querySelectorAll('.toc a');
+    var path = window.location.pathname;
+    var area = path.indexOf('/work/') === 0 ? 'work' : path.indexOf('/projects/') === 0 ? 'built' : '';
+
+    var mark = function (links, id) {
+      links.forEach(function (a) {
+        var on = Boolean(id) && a.hash === '#' + id;
+        var was = a.hasAttribute('aria-current');
+        if (on && !was) {
+          a.setAttribute('aria-current', 'true');
+          if (toc && toc.contains(a)) toc.scrollTo({ left: a.parentElement.offsetLeft - toc.offsetLeft - 8 });
+        } else if (!on && was) {
+          a.removeAttribute('aria-current');
+        }
+      });
+    };
+    // The last section whose top has passed a line a third of the way down the screen.
+    var sectionAt = function (selector) {
+      var current = '';
+      var atEnd = window.innerHeight + window.scrollY >= root.scrollHeight - 2;
+      document.querySelectorAll(selector).forEach(function (el) {
+        if (atEnd || el.getBoundingClientRect().top < window.innerHeight * 0.35) current = el.id;
+      });
+      return current;
+    };
+    var queued = false;
+    var update = function () {
+      queued = false;
+      var max = root.scrollHeight - window.innerHeight;
+      bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ')';
+      head.classList.toggle('scrolled', window.scrollY > 8);
+      var here = area || (path === '/' ? sectionAt('main section[id]') : '');
+      mark(navLinks, here === 'outside' ? 'background' : here);
+      if (tocLinks.length) mark(tocLinks, sectionAt('main .doc-sec[id]'));
+    };
+    var queue = function () { if (!queued) { queued = true; window.requestAnimationFrame(update); } };
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    update();
+  }
+
   /* ---------- Copy email ---------- */
   var copyBtn = document.getElementById('copyEmailBtn');
   if (copyBtn) {

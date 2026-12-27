@@ -9,7 +9,7 @@
 .media--duo .device--browser { width: 86%; }
 .media--duo .device--phone { position: absolute; right: 0; bottom: 0; width: 24%; }
 .media--single .device--phone { width: min(100%, 220px); }
-.device--browser { border: 1px solid var(--line-strong); border-radius: 6px; overflow: hidden; background: var(--surface); }
+.device--browser { border: 1px solid var(--line-strong); border-radius: 12px; overflow: hidden; background: var(--surface); }
 .chrome { display: flex; align-items: center; gap: 5px; height: 26px; padding: 0 9px; border-bottom: 1px solid var(--line); }
 .chrome i { width: 7px; height: 7px; flex: none; border-radius: 50%; background: var(--line-strong); }
 .chrome span { margin-left: 8px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--text-2); font-size: 0.78rem; }
@@ -18,18 +18,26 @@
 .screen { overflow: hidden; background: #0B1530; }
 .screen img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
 
+/* ---------- "On this page" bar for long project pages ---------- */
+.toc { position: sticky; top: 64px; z-index: 40; margin-top: 28px; background: var(--bg); border-bottom: 1px solid var(--line); }
+.toc ul { display: flex; gap: 8px; overflow-x: auto; padding: 9px 8px; margin: 0 -8px; scrollbar-width: none; }
+.toc a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface); font-size: 0.95rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.toc a:hover { border-color: var(--gold); }
+.toc a[aria-current] { background: var(--btn); border-color: var(--btn); color: var(--btn-text); }
+html:has(.toc) { scroll-padding-top: 136px; }
+
 /* ---------- Document pages ---------- */
 .doc { padding-bottom: 56px; }
 .doc-head { padding-top: 16px; padding-bottom: 36px; }
 .doc > * { max-width: 760px; }
 .back a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
-.doc h1 { font-size: clamp(2.45rem, 6vw, 3.9rem); line-height: 1.08; margin-top: 8px; }
+.doc h1 { font-size: clamp(2.2rem, 5.2vw, 3.4rem); line-height: 1.1; letter-spacing: -0.012em; margin-top: 8px; }
 .standfirst { margin-top: 14px; font-size: 1.3rem; color: var(--text-2); }
 .doc-head .actions { margin-top: 22px; }
 .note { margin-top: 12px; color: var(--text-2); font-size: 1rem; }
 .doc > .doc-media { max-width: 900px; margin-top: 32px; }
 
-.summary { margin-top: 32px; padding: 2px 20px; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--gold); border-radius: 4px; }
+.summary { margin-top: 32px; padding: 2px 20px; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--gold); border-radius: 14px; }
 .summary > div:last-child { border-bottom: 0; }
 .summary > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px 20px; padding: 10px 0; border-bottom: 1px solid var(--line); }
 .summary dt { color: var(--text-2); }
@@ -37,8 +45,8 @@
 @media (min-width: 620px) { .summary > div { grid-template-columns: 11em minmax(0, 1fr); } }
 
 .doc-sec { margin-top: 56px; }
-.doc-sec h2 { font-size: clamp(1.85rem, 3.6vw, 2.35rem); margin-bottom: 14px; }
-.doc-sec h3 { font-size: 1.4rem; margin: 20px 0 10px; }
+.doc-sec h2 { font-size: clamp(1.65rem, 3.2vw, 2.05rem); margin-bottom: 14px; }
+.doc-sec h3 { font-size: 1.25rem; margin: 20px 0 10px; }
 .doc-sec p + p { margin-top: 14px; }
 .list li { position: relative; padding-left: 24px; }
 .list li + li { margin-top: 10px; }

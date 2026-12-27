@@ -235,7 +235,7 @@ def head(title: str, desc: str, path: str, og: str, og_alt: str, *, og_type: str
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 {THEME_BOOT}
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/projects.css">
@@ -407,19 +407,24 @@ def project_page(p: dict, projects: list[dict], cost: dict | None) -> str:
     act = f'<p class="actions">{"".join(actions)}</p>' if actions else ""
     note = f'<p class="note">{esc(L["note"])}</p>' if L.get("note") else ""
 
-    parts = []
+    parts, jumps = [], []
+
+    def add(anchor: str, label: str, html_block: str) -> None:
+        jumps.append(f'<li><a href="#{anchor}">{label}</a></li>')
+        parts.append(html_block)
+
     if p.get("problem"):
-        parts.append(section(f"Why {name} exists", f'<p>{esc(p["problem"])}</p>'))
+        add("why", "Why", section(f"Why {name} exists", f'<p>{esc(p["problem"])}</p>', anchor="why"))
     if p.get("built"):
-        parts.append(section(f"What {name} does today", ul(p["built"])))
+        add("today", "What it does", section(f"What {name} does today", ul(p["built"]), anchor="today"))
     if p.get("architecture"):
-        parts.append(section(f"How {name} fits together", arch_html(p)))
+        add("how", "How it works", section(f"How {name} fits together", arch_html(p), anchor="how"))
     if p.get("cost_model") and cost:
-        parts.append(cost_section(cost))
+        add("cost", "Running cost", cost_section(cost))
     if p.get("decisions"):
-        parts.append(section("Choices I made, and why", ul(p["decisions"])))
+        add("choices", "Choices", section("Choices I made, and why", ul(p["decisions"]), anchor="choices"))
     if p.get("learned"):
-        parts.append(section(f"What I learned from {name}", ul(p["learned"])))
+        add("learned", "Lessons", section(f"What I learned from {name}", ul(p["learned"]), anchor="learned"))
     if ims:
         shots = []
         for n, im in enumerate(ims):
@@ -428,9 +433,10 @@ def project_page(p: dict, projects: list[dict], cost: dict | None) -> str:
                 f'<li><button type="button" class="shot shot--{im["frame"]}" data-full="{esc(im["max"])}" data-alt="{esc(im["alt"])}" '
                 f'data-caption="{esc(im["caption"])}" aria-label="Enlarge screenshot {n + 1} of {len(ims)}: {esc(im["caption"] or im["alt"])}">'
                 f'{img_tag(im, "(max-width: 760px) 44vw, 260px")}{cap}</button></li>')
-        parts.append(section(f"{name} on screen", f'<ul class="gallery">{"".join(shots)}</ul>'))
+        add("screens", "Screenshots", section(f"{name} on screen", f'<ul class="gallery">{"".join(shots)}</ul>', anchor="screens"))
     if p.get("next"):
-        parts.append(section(f"What I'm adding to {name} next", ul(p["next"])))
+        add("next", "What's next", section(f"What I'm adding to {name} next", ul(p["next"]), anchor="next"))
+    bar = f'<nav class="toc" aria-label="On this page"><ul>{"".join(jumps)}</ul></nav>' if len(jumps) > 3 else ""
 
     i = projects.index(p)
     others = [(f"/projects/{q['slug']}/", f"Next project: {q['name']}") for q in [projects[(i + 1) % len(projects)]]]
@@ -452,6 +458,7 @@ def project_page(p: dict, projects: list[dict], cost: dict | None) -> str:
   </div>
   <div class="doc-media">{media(p, eager=True, name="pj-" + p["slug"])}</div>
   <dl class="summary">{summary}</dl>
+  {bar}
   {"".join(parts)}
   {pager(others + [("/#contact", "Ask me about it")], "More projects")}
 </main>

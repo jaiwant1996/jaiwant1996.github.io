@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Capture project screenshots for the "Things I've Built" showcase.
+"""Capture project screenshots and draw the link-preview cards.
 
     pip install playwright pillow
     python -m playwright install chromium        # once
     python scripts/capture_screenshots.py                   # everything in data/projects.json
     python scripts/capture_screenshots.py --only snatch     # one project
     python scripts/capture_screenshots.py --list            # show what would be captured
+    python scripts/capture_screenshots.py --cards           # only redraw the link-preview cards
 
 For every project, data/projects.json can carry a "capture" list:
 
@@ -32,6 +33,8 @@ Use demo data (the Steering Club demo backend, a sample chart in Kundli Studio).
 from __future__ import annotations
 
 import argparse
+import base64
+import html
 import io
 import json
 import sys
@@ -77,20 +80,6 @@ def find_font(bold: bool, size: int):
         return ImageFont.load_default()
 
 
-def gradient(w: int, h: int, hue: int) -> Image.Image:
-    """Dark base with a soft radial glow in the project's hue (matches the site's tiles)."""
-    import colorsys
-
-    def rgb(l, s):
-        r, g, b = colorsys.hls_to_rgb(hue / 360, l, s)
-        return int(r * 255), int(g * 255), int(b * 255)
-
-    img = Image.new("RGB", (w, h), (10, 15, 22))
-    glow = Image.new("RGB", (w, h), rgb(0.30, 0.7))
-    mask = Image.radial_gradient("L").resize((w * 2, h * 2)).crop((0, 0, w, h)).point(lambda v: 255 - v)
-    return Image.composite(glow, img, mask.point(lambda v: int(v * 0.85)))
-
-
 def save_variants(png: bytes, slug: str, name: str, vp: str) -> list[str]:
     cfg = VIEWPORTS[vp]
     im = Image.open(io.BytesIO(png)).convert("RGB")
@@ -117,31 +106,51 @@ def make_og(slug: str, desktop_png: bytes | None, p: dict) -> str:
         if og.size != (1200, 630):
             og = og.resize((1200, 630), Image.LANCZOS)
     else:
-        og = gradient(1200, 630, p.get("hue", 168))
+        og = Image.new("RGB", (1200, 630), (11, 21, 48))
         d = ImageDraw.Draw(og)
-        d.text((72, 210), p["name"], font=find_font(True, 92), fill=(242, 245, 247))
-        d.text((72, 330), p["hook"][:80] + ("…" if len(p["hook"]) > 80 else ""), font=find_font(False, 32), fill=(166, 176, 186))
-        d.text((72, 540), "jaiwant.com", font=find_font(False, 28), fill=(85, 230, 209))
+        d.text((72, 210), p["name"], font=find_font(True, 92), fill=(238, 241, 248))
+        d.text((72, 330), p["hook"][:80] + ("…" if len(p["hook"]) > 80 else ""), font=find_font(False, 32), fill=(183, 192, 214))
+        d.text((72, 540), "jaiwant.com", font=find_font(False, 28), fill=(201, 163, 91))
     og.save(folder / "og.jpg", "JPEG", quality=85, optimize=True)
     return "og.jpg"
 
 
-def make_home_og() -> None:
-    """assets/og-home.jpg: the site-wide 1200x630 link-preview card (name, tagline, flagship screenshot)."""
-    og = gradient(1200, 630, 168)
-    d = ImageDraw.Draw(og)
-    d.text((72, 150), "Jaiwant Bhushan", font=find_font(True, 64), fill=(242, 245, 247))
-    d.text((72, 255), "Strategy by day,", font=find_font(False, 34), fill=(85, 230, 209))
-    d.text((72, 305), "real products on the side.", font=find_font(False, 34), fill=(166, 176, 186))
-    d.text((72, 540), "jaiwant.com", font=find_font(False, 28), fill=(166, 176, 186))
-    shot = next(iter(sorted((OUT / "steering-club").glob("rooms-desktop-960x*.webp"))), None)
-    if shot:
-        im = Image.open(shot).convert("RGB")
-        im.thumbnail((390, 340))
-        box = Image.new("RGB", (im.width + 4, im.height + 4), (60, 70, 82))
-        box.paste(im, (2, 2))
-        og.paste(box, (1200 - box.width - 48, 170))
-    og.save(ROOT / "assets" / "og-home.jpg", "JPEG", quality=85, optimize=True)
+def make_share_cards() -> None:
+    """1200x630 link previews in the site's colours: assets/og-home.jpg and assets/work/<slug>.jpg."""
+    font = base64.b64encode((ROOT / "assets" / "fonts" / "source-sans-3.woff2").read_bytes()).decode()
+    css = ("@font-face{font-family:S;src:url(data:font/woff2;base64," + font + ");font-weight:400 700}"
+           "*{margin:0;box-sizing:border-box}body{width:1200px;height:630px;background:#0B1530;color:#EEF1F8;font-family:S;"
+           "padding:72px 80px;display:flex;gap:64px}h1{font-size:64px;line-height:1.08;letter-spacing:-1px;text-wrap:balance}"
+           ".name{color:#D9B66F;font-size:32px;font-weight:700;margin-bottom:28px}.foot{color:#B7C0D6;font-size:28px;margin-top:auto}"
+           ".col{display:flex;flex-direction:column;flex:1}.bar{width:120px;height:8px;background:#C9A35B;margin-bottom:40px}"
+           ".diagram{width:440px;height:486px;flex:none}.dg-box{fill:#121F42;stroke:#47568A;stroke-width:1.25}"
+           ".dg-mark{fill:rgba(201,163,91,.18);stroke:#C9A35B;stroke-width:2}.dg-line{stroke:#B7C0D6;stroke-width:1.5}"
+           ".dg-head{fill:#B7C0D6}.dg-tie{stroke:#C9A35B;stroke-width:2}.dg-title{fill:#EEF1F8;font-size:15px;font-weight:700}"
+           ".dg-text{fill:#EEF1F8;font-size:14px}.dg-sub{fill:#B7C0D6;font-size:13.5px}.dg-mine{fill:#D9B66F;font-size:14.5px;font-weight:700}")
+
+    def card(body: str) -> str:
+        return f"<!DOCTYPE html><meta charset=utf-8><style>{css}</style><body>{body}</body>"
+
+    shots = {ROOT / "assets" / "og-home.jpg": card(
+        '<div class="col"><div class="bar"></div><p class="name">Jaiwant Bhushan</p>'
+        '<h1 style="max-width:900px">I help banks decide what to fix in their technology, then help get it live.</h1>'
+        '<p class="foot">jaiwant.com</p></div>')}
+    work = ROOT / "data" / "work.json"
+    for c in json.loads(work.read_text(encoding="utf-8"))["cases"] if work.exists() else []:
+        svg = (ROOT / "assets" / "work" / f"{c['slug']}.svg").read_text(encoding="utf-8")
+        shots[ROOT / "assets" / "work" / f"{c['slug']}.jpg"] = card(
+            f'<div class="col"><div class="bar"></div><p class="name">{html.escape(c["client"])}</p>'
+            f'<h1 style="font-size:56px">{html.escape(c["title"])}</h1><p class="foot">Jaiwant Bhushan · jaiwant.com</p></div>{svg}')
+
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch()
+        page = browser.new_page(viewport={"width": 1200, "height": 630})
+        for path, markup in shots.items():
+            page.set_content(markup)
+            page.evaluate("document.fonts.ready")
+            path.write_bytes(page.screenshot(type="jpeg", quality=86))
+            print(f"  card  {path.relative_to(ROOT)}")
+        browser.close()
 
 
 def run_steps(page, steps: list) -> None:
@@ -185,7 +194,11 @@ def main() -> None:
     ap.add_argument("--only", help="capture just this project slug")
     ap.add_argument("--list", action="store_true", help="list capture targets and exit")
     ap.add_argument("--headed", action="store_true", help="show the browser")
+    ap.add_argument("--cards", action="store_true", help="only redraw the link-preview cards")
     args = ap.parse_args()
+    if args.cards:
+        make_share_cards()
+        return
 
     projects = sorted(json.loads(DATA.read_text(encoding="utf-8"))["projects"], key=lambda p: p.get("order", 999))
     if args.only:
@@ -221,14 +234,13 @@ def main() -> None:
                     print(f"  ok    {label}  {c['url']}")
         browser.close()
 
-    # OG images for every case-study page (captured crop if we have one, else a branded card)
+    # link previews for project pages (captured crop if we have one, else a plain card)
     for p in projects:
-        if p.get("casestudy"):
-            if p["slug"] in desktop_for_og or not (OUT / p["slug"] / "og.jpg").exists():
-                make_og(p["slug"], desktop_for_og.get(p["slug"]), p)
+        if p["slug"] in desktop_for_og or not (OUT / p["slug"] / "og.jpg").exists():
+            make_og(p["slug"], desktop_for_og.get(p["slug"]), p)
 
     if not args.only:
-        make_home_og()
+        make_share_cards()
 
     # ---- summary ----
     print("\n=== Capture summary ===")
@@ -249,7 +261,7 @@ def main() -> None:
                 print(f"  * {p['slug']}: {s['src']}  ({s.get('frame', p.get('frame'))} frame)")
     if not todo:
         print("  (nothing — every screenshot in projects.json exists)")
-    print("  * Steering Club native Android app: capture on your phone (see TODO in docs/SHOWCASE_PLAN.md)")
+    print("  * Steering Club native Android app: capture on your phone")
     print("\nReminder: open every new image in assets/projects/ and check for real phone numbers, OTPs,")
     print("emails, driver names, API keys, Firebase config or birth data BEFORE committing.")
 

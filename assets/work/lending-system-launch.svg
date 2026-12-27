@@ -1,0 +1,19 @@
+<svg class="diagram" viewBox="0 0 360 306" role="img" aria-labelledby="lend-title lend-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="lend-title">Stages from written requirements to a branch pilot</title>
+<desc id="lend-desc">Four stages in order: requirements, build, user testing and a pilot in branches. I wrote parts of the requirements, supported user testing and was on site in branches for the pilot.</desc>
+<defs><marker id="lend-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head" d="M0 0 10 5 0 10z"/></marker></defs>
+<rect class="dg-mark" x="1" y="2" width="222" height="56" rx="6"/>
+<text class="dg-title" x="16" y="26">Requirements</text><text class="dg-sub" x="16" y="46">what the system must do</text>
+<line class="dg-tie" x1="223" y1="30" x2="240" y2="30"/><text class="dg-mine" x="247" y="35">I wrote parts</text>
+<line class="dg-line" x1="112" y1="60" x2="112" y2="82" marker-end="url(#lend-head)"/>
+<rect class="dg-box" x="1" y="84" width="222" height="56" rx="6"/>
+<text class="dg-title" x="16" y="108">Build</text><text class="dg-sub" x="16" y="128">the system is made</text>
+<line class="dg-line" x1="112" y1="142" x2="112" y2="164" marker-end="url(#lend-head)"/>
+<rect class="dg-mark" x="1" y="166" width="222" height="56" rx="6"/>
+<text class="dg-title" x="16" y="190">User testing</text><text class="dg-sub" x="16" y="210">users try it before launch</text>
+<line class="dg-tie" x1="223" y1="194" x2="240" y2="194"/><text class="dg-mine" x="247" y="199">I supported it</text>
+<line class="dg-line" x1="112" y1="224" x2="112" y2="246" marker-end="url(#lend-head)"/>
+<rect class="dg-mark" x="1" y="248" width="222" height="56" rx="6"/>
+<text class="dg-title" x="16" y="272">Pilot in branches</text><text class="dg-sub" x="16" y="292">a first, limited launch</text>
+<line class="dg-tie" x1="223" y1="276" x2="240" y2="276"/><text class="dg-mine" x="247" y="281">I was on site</text>
+</svg>

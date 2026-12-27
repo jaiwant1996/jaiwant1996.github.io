@@ -1,0 +1,67 @@
+{
+  "_readme": "Client work. Edit, then run: python scripts/build_projects.py. Never use client names. Fields per case: slug, title, client, role, team, dates, outcome (the last four are shown only when filled), problem and summary (home card), description (search and link previews), situation_heading, situation[], diagram_heading, diagram_caption (diagram is assets/work/<slug>.svg), did_heading, did[], team_did[], judgement[{question, options[], chose, why}], led_to, differently. recommendations: up to two {quote, name, role, permission: true}; nothing is shown without permission.",
+  "cases": [
+    {
+      "slug": "payments-review",
+      "title": "Finding the gaps in a bank's payment systems",
+      "client": "A bank in Southeast Asia",
+      "role": "",
+      "team": "",
+      "dates": "",
+      "outcome": "",
+      "problem": "Money moves through the bank's systems by several routes. The review looked for the weak points.",
+      "summary": "I looked at how merchant payouts, a revolving credit line and transfers move through those systems, pointed out gaps and suggested fixes.",
+      "description": "A payments review for a bank in Southeast Asia: merchant payouts, a revolving credit line and transfers, the gaps in them and suggested fixes.",
+      "situation_heading": "What the review covered",
+      "situation": [
+        "I reviewed three ways money moves through a bank in Southeast Asia: payouts to merchants, a revolving credit line, and transfers coming in and going out.",
+        "Merchants are the shops and businesses a bank pays for their sales. A revolving credit line is a borrowing limit that a customer can draw on, pay back and use again."
+      ],
+      "diagram_heading": "The three routes money takes",
+      "diagram_caption": "A simplified picture, not the bank's actual systems.",
+      "did_heading": "What I did in the review",
+      "did": [
+        "Looked at how merchant payouts move through the bank's systems",
+        "Looked at how the revolving credit line moves through them",
+        "Looked at how incoming and outgoing transfers move through them",
+        "Pointed out the gaps",
+        "Suggested fixes based on how the industry usually handles them"
+      ],
+      "team_did": [],
+      "judgement": [],
+      "led_to": "",
+      "differently": ""
+    },
+    {
+      "slug": "lending-system-launch",
+      "title": "Taking a new lending system live in the branches",
+      "client": "A microfinance lender in India",
+      "role": "",
+      "team": "",
+      "dates": "",
+      "outcome": "",
+      "problem": "A new system for loan applications had to be written down, tested and put into use in branches.",
+      "summary": "I wrote parts of the requirements, supported user testing and gave on-site support in branches during the pilot launch.",
+      "description": "A lending programme at an Indian microfinance lender: requirements, user testing and on-site branch support during the pilot launch.",
+      "situation_heading": "What the lender was changing",
+      "situation": [
+        "An Indian microfinance lender was bringing in a new system for loan applications. Microfinance means small loans, often to people that banks do not usually serve.",
+        "The system was first launched as a pilot: a limited release, to find problems before going further."
+      ],
+      "diagram_heading": "From written requirements to the branches",
+      "diagram_caption": "A simplified picture of the stages. Gold marks the ones I worked on.",
+      "did_heading": "What I did, stage by stage",
+      "did": [
+        "Wrote parts of the requirements for the new system: the written description of what it must do",
+        "Supported user testing, where the people who will use a system try it before launch",
+        "Gave on-site support in branches during the pilot launch"
+      ],
+      "team_did": [],
+      "judgement": [],
+      "led_to": "",
+      "differently": ""
+    }
+  ],
+  "also": "I also prepare technical presentations and supporting documents for bids, research vendors, and write Python scripts that automate project reporting.",
+  "recommendations": []
+}

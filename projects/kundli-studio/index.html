@@ -1,73 +1,67 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#05070b">
-<title>Kundli Studio — case study | Jaiwant Bhushan</title>
-<meta name="description" content="A Vedic astrology chart studio built on one classical method, instead of a mash-up of conflicting scoring systems.">
+<meta name="theme-color" content="#F5F7FA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1530" media="(prefers-color-scheme: dark)">
+<title>Kundli Studio | Jaiwant Bhushan</title>
+<meta name="description" content="A Vedic astrology chart tool that follows one classical text and shows its working.">
 <link rel="canonical" href="https://jaiwant.com/projects/kundli-studio/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Jaiwant Bhushan">
-<meta property="og:title" content="Kundli Studio — a project by Jaiwant Bhushan">
-<meta property="og:description" content="A Vedic astrology chart studio built on one classical method, instead of a mash-up of conflicting scoring systems.">
+<meta property="og:title" content="Kundli Studio | Jaiwant Bhushan">
+<meta property="og:description" content="A Vedic astrology chart tool that follows one classical text and shows its working.">
 <meta property="og:url" content="https://jaiwant.com/projects/kundli-studio/">
 <meta property="og:image" content="https://jaiwant.com/assets/projects/kundli-studio/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Kundli Studio on a laptop: the Overview of a sample chart with the ascendant, moon and sun signs, the running Vimshottari dasha as a ring, house-by-house strengths and a transit summary.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Kundli Studio — case study | Jaiwant Bhushan">
-<meta name="twitter:description" content="A Vedic astrology chart studio built on one classical method, instead of a mash-up of conflicting scoring systems.">
-<meta name="twitter:image" content="https://jaiwant.com/assets/projects/kundli-studio/og.jpg">
 <link rel="icon" type="image/png" sizes="256x256" href="/assets/favicon-emblem.png">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/projects.css">
 </head>
-<body class="pj-page">
-<a class="pj-skip" href="#main">Skip to content</a>
-<header class="pj-nav">
-  <div class="pj-nav-inner">
-    <a href="/" class="logo" aria-label="Jaiwant Bhushan, home"><img src="/assets/logo-emblem.png" alt="" class="logo-mark" width="34" height="34"><span class="logo-word">Jaiwant<span class="logo-dot">.</span></span></a>
-    <nav class="pj-nav-links" aria-label="Site"><a href="/#built">All projects</a><a href="/#contact" class="nav-cta">Get in touch</a></nav>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="/"><img src="/assets/logo-emblem.png" alt="" width="32" height="32">Jaiwant<span class="sr-only"> Bhushan, home</span></a>
+    <nav class="nav" id="navMenu" aria-label="Main">
+      <ul><li><a href="/#work">Work</a></li><li><a href="/#built">Built</a></li><li><a href="/#background">Background</a></li><li><a href="/#contact">Contact</a></li></ul>
+    </nav>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch between light and dark"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg></button>
+    <a class="btn btn-small" href="/assets/resume.pdf" download>Résumé</a>
+    <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navMenu"><span></span></button>
   </div>
 </header>
-<main id="main">
-  <section class="pj-hero container" style="--project-hue:40">
-    <a class="pj-back" href="/#built"><span aria-hidden="true">←</span> All projects</a>
-    <div class="pj-hero-grid">
-      <div class="pj-hero-copy pj-fade">
-        <div class="pj-meta"><span class="pj-pill pj-pill--private"><span class="pj-glyph" aria-hidden="true">◆</span>Private tool</span></div>
-        <h1>Kundli Studio</h1>
-        <p class="pj-hero-hook">A Vedic astrology chart studio built on one classical method, instead of a mash-up of conflicting scoring systems.</p>
-        <dl class="pj-facts"><div><dt>Chart types</dt><dd>16</dd></div><div><dt>Runs</dt><dd>on my computer</dd></div></dl>
-        <ul class="pj-chips" aria-label="Stack"><li><svg class="pj-tech" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903-.526 2.181-.549 3.542 0 5.82.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095 0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095m9.656 4.364v2.543c0 1.971-1.671 3.63-3.577 3.63H9.122c-1.566 0-2.862 1.34-2.862 2.91v5.452c0 1.551 1.349 2.464 2.862 2.91 1.813.532 3.55.628 5.72 0 1.44-.418 2.862-1.258 2.862-2.91V18.47h-5.719v-.727h8.582c1.664 0 2.284-1.16 2.862-2.903.598-1.793.573-3.518 0-5.819-.41-1.656-1.196-2.903-2.862-2.903zm-3.216 13.807a1.08 1.08 0 0 1 1.074 1.088c0 .604-.48 1.094-1.074 1.094-.592 0-1.075-.49-1.075-1.094 0-.601.483-1.088 1.075-1.088"/></svg>Python</li><li>Swiss Ephemeris</li><li><svg class="pj-tech" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z"/></svg>JavaScript</li></ul>
-        <div class="pj-actions"><span class="pj-note">Screenshots only</span></div>
-        
-      </div>
-      <div class="pj-hero-media pj-fade"><div class="pj-media pj-media--browser" style="--project-hue:40"><div class="pj-device pj-device--browser "><div class="pj-chrome" aria-hidden="true"><span class="pj-lights"><i></i><i></i><i></i></span><span class="pj-url">localhost:8764</span></div><div class="pj-screen" style="aspect-ratio:960/600" data-cycle="1"><img src="/assets/projects/kundli-studio/overview-desktop-960x600.webp" srcset="/assets/projects/kundli-studio/overview-desktop-480x300.webp 480w, /assets/projects/kundli-studio/overview-desktop-960x600.webp 960w, /assets/projects/kundli-studio/overview-desktop-1440x900.webp 1440w" sizes="(max-width: 900px) 92vw, 640px" width="960" height="600" alt="Kundli Studio on a laptop: the Overview of a sample chart with the ascendant, moon and sun signs, the running Vimshottari dasha as a ring, house-by-house strengths and a transit summary." decoding="async" fetchpriority="high" class="is-active"><img src="/assets/projects/kundli-studio/birth-chart-desktop-960x600.webp" srcset="/assets/projects/kundli-studio/birth-chart-desktop-480x300.webp 480w, /assets/projects/kundli-studio/birth-chart-desktop-960x600.webp 960w, /assets/projects/kundli-studio/birth-chart-desktop-1440x900.webp 1440w" sizes="(max-width: 900px) 92vw, 640px" width="960" height="600" alt="Kundli Studio on a laptop: the Birth chart tab with the sample chart drawn in North Indian style beside the planetary positions table." decoding="async" loading="lazy"></div></div></div></div>
-    </div>
-  </section>
-  <section class="pj-sec container" style="--project-hue:40"><div class="pj-sec-inner pj-fade"><p class="section-tag">The problem</p><h2>Why it exists</h2><p class="pj-prose">Most chart software mixes several traditions&#x27; scoring systems, which then disagree with each other. I wanted one tool that follows one method, Brihat Parashara Hora Shastra, and shows its working so any result can be checked by hand.</p></div></section><section class="pj-sec container" style="--project-hue:40"><div class="pj-sec-inner pj-fade"><p class="section-tag">What I built</p><h2>What it does</h2><ul class="pj-list"><li>Chart Lab with North Indian, South Indian and wheel charts across all sixteen divisional charts</li><li>Panchang at birth, yogas and doshas, each card saying exactly why it is present, partial or absent</li><li>Vimshottari and Yogini dashas opened level by level, plus Ashtakavarga and Arudhas explained as you use them</li><li>Runs entirely on my own computer: birth data never leaves the machine</li></ul></div></section><section class="pj-sec container" style="--project-hue:40"><div class="pj-sec-inner pj-fade"><p class="section-tag">How it works</p><h2>The moving parts</h2><div class="pj-arch"><div class="pj-lane"><p class="pj-lane-title">Everything stays local</p><ol class="pj-flow"><li class="pj-node"><span class="pj-node-label">Browser UI</span><span class="pj-node-note">charts and explanations</span></li><li class="pj-arrow" aria-hidden="true"></li><li class="pj-node"><span class="pj-node-label">Local Python server</span><span class="pj-node-note">listens on this computer only</span></li><li class="pj-arrow" aria-hidden="true"></li><li class="pj-node"><span class="pj-node-label">Swiss Ephemeris</span><span class="pj-node-note">planetary positions</span></li></ol></div></div></div></section><section class="pj-sec container" style="--project-hue:40"><div class="pj-sec-inner pj-fade"><p class="section-tag">Decisions and trade-offs</p><h2>What I chose, and what it cost</h2><ol class="pj-decisions"><li>One classical source of truth (BPHS) instead of blending methods. Fewer features, but every number can be traced.</li><li>Show the reasoning on every card, not just a verdict, so results can be checked by hand.</li><li>Local-only by design: nothing about anyone&#x27;s birth data leaves the machine, so there is no account or server to secure.</li><li>Hand-worked examples are kept as checks, so a calculation change that breaks a known answer gets caught.</li></ol></div></section><section class="pj-sec container" style="--project-hue:40"><div class="pj-sec-inner pj-fade"><p class="section-tag">Gallery</p><h2>Screenshots</h2><ul class="pj-gallery"><li><button type="button" class="pj-shot pj-shot--browser" data-index="0" data-full="/assets/projects/kundli-studio/overview-desktop-1440x900.webp" data-alt="Kundli Studio on a laptop: the Overview of a sample chart with the ascendant, moon and sun signs, the running Vimshottari dasha as a ring, house-by-house strengths and a transit summary." data-caption="Overview of a sample chart" data-w="960" data-h="600" aria-label="Open screenshot 1 of 2: Overview of a sample chart"><img src="/assets/projects/kundli-studio/overview-desktop-960x600.webp" srcset="/assets/projects/kundli-studio/overview-desktop-480x300.webp 480w, /assets/projects/kundli-studio/overview-desktop-960x600.webp 960w, /assets/projects/kundli-studio/overview-desktop-1440x900.webp 1440w" sizes="(max-width: 720px) 90vw, 360px" width="960" height="600" alt="Kundli Studio on a laptop: the Overview of a sample chart with the ascendant, moon and sun signs, the running Vimshottari dasha as a ring, house-by-house strengths and a transit summary." decoding="async" loading="lazy"><span class="pj-cap">Overview of a sample chart</span></button></li><li><button type="button" class="pj-shot pj-shot--browser" data-index="1" data-full="/assets/projects/kundli-studio/birth-chart-desktop-1440x900.webp" data-alt="Kundli Studio on a laptop: the Birth chart tab with the sample chart drawn in North Indian style beside the planetary positions table." data-caption="Birth chart (sample data)" data-w="960" data-h="600" aria-label="Open screenshot 2 of 2: Birth chart (sample data)"><img src="/assets/projects/kundli-studio/birth-chart-desktop-960x600.webp" srcset="/assets/projects/kundli-studio/birth-chart-desktop-480x300.webp 480w, /assets/projects/kundli-studio/birth-chart-desktop-960x600.webp 960w, /assets/projects/kundli-studio/birth-chart-desktop-1440x900.webp 1440w" sizes="(max-width: 720px) 90vw, 360px" width="960" height="600" alt="Kundli Studio on a laptop: the Birth chart tab with the sample chart drawn in North Indian style beside the planetary positions table." decoding="async" loading="lazy"><span class="pj-cap">Birth chart (sample data)</span></button></li></ul></div></section><section class="pj-sec container" style="--project-hue:40"><div class="pj-sec-inner pj-fade"><p class="section-tag">What's next</p><h2>Where it goes from here</h2><ul class="pj-list"><li>An Android tablet version (specified, in progress), fully offline</li></ul></div></section>
-  <nav class="pj-prevnext container" aria-label="More projects"><a class="pj-pn" href="/projects/snatch/" style="--project-hue:330"><span class="pj-pn-label">← Previous project</span><span class="pj-pn-name">SNATCH!</span><span class="pj-pn-hook">A two-player arcade game you play in your browser: no install, no sign-up, and no game server behind it.</span></a><a class="pj-pn" href="/projects/steering-club/" style="--project-hue:168"><span class="pj-pn-label">Next project →</span><span class="pj-pn-name">Steering Club</span><span class="pj-pn-hook">Voice-and-text lobbies where India&#x27;s auto, cab, bike-taxi and truck drivers can talk to each other while on duty.</span></a></nav>
+<main id="main" class="wrap doc">
+  <p class="back"><a href="/#built">All projects</a></p>
+  <h1>Kundli Studio</h1>
+  <p class="standfirst">A Vedic astrology chart tool that follows one classical text and shows its working.</p>
+  <p class="note">Screenshots only</p>
+  <div class="doc-media"><div class="media media--single" style="view-transition-name:pj-kundli-studio"><div class="device device--browser"><div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>localhost:8764</span></div><div class="screen" style="aspect-ratio:960/600"><img src="/assets/projects/kundli-studio/overview-desktop-960x600.webp" srcset="/assets/projects/kundli-studio/overview-desktop-480x300.webp 480w, /assets/projects/kundli-studio/overview-desktop-960x600.webp 960w, /assets/projects/kundli-studio/overview-desktop-1440x900.webp 1440w" sizes="(max-width: 760px) 90vw, 560px" width="960" height="600" alt="Kundli Studio on a laptop: the Overview of a sample chart with the ascendant, moon and sun signs, the running Vimshottari dasha as a ring, house-by-house strengths and a transit summary." decoding="async" fetchpriority="high"></div></div></div></div>
+  <dl class="summary"><div><dt>Status</dt><dd>Private tool</dd></div><div><dt>Chart types</dt><dd>16</dd></div><div><dt>Runs</dt><dd>on my computer</dd></div><div><dt>Built with</dt><dd>Python, Swiss Ephemeris, JavaScript</dd></div></dl>
+  <section class="doc-sec "><h2>Why Kundli Studio exists</h2><p>Chart software often mixes scoring systems from several traditions, which then disagree. Kundli Studio follows one text, the Brihat Parashara Hora Shastra, and shows how each result was reached.</p></section><section class="doc-sec "><h2>What Kundli Studio does today</h2><ul class="list"><li>Charts in North Indian, South Indian and wheel styles, across all sixteen divisional charts</li><li>The calendar details at birth and planetary combinations, each saying why it is present, partial or absent</li><li>Planetary periods you can open level by level, with the scoring tables explained as you use them</li><li>Runs entirely on one computer, so birth data never leaves it</li></ul></section><section class="doc-sec "><h2>How Kundli Studio fits together</h2><h3>Everything stays local</h3><ol class="flow"><li><strong>Browser UI</strong><span>charts and explanations</span></li><li><strong>Local Python server</strong><span>listens on this computer only</span></li><li><strong>Swiss Ephemeris</strong><span>planetary positions</span></li></ol></section><section class="doc-sec "><h2>Choices I made, and why</h2><ul class="list"><li>One source instead of a blend. Fewer features, but every number can be traced.</li><li>Every card shows its reasoning, so a result can be checked by hand.</li><li>Local only: no account and no server holding anyone&#x27;s birth details.</li><li>Hand-worked examples are kept as tests, so a change that breaks a known answer is caught.</li></ul></section><section class="doc-sec "><h2>Kundli Studio on screen</h2><ul class="gallery"><li><button type="button" class="shot shot--browser" data-full="/assets/projects/kundli-studio/overview-desktop-1440x900.webp" data-alt="Kundli Studio on a laptop: the Overview of a sample chart with the ascendant, moon and sun signs, the running Vimshottari dasha as a ring, house-by-house strengths and a transit summary." data-caption="Overview of a sample chart" aria-label="Enlarge screenshot 1 of 2: Overview of a sample chart"><img src="/assets/projects/kundli-studio/overview-desktop-960x600.webp" srcset="/assets/projects/kundli-studio/overview-desktop-480x300.webp 480w, /assets/projects/kundli-studio/overview-desktop-960x600.webp 960w, /assets/projects/kundli-studio/overview-desktop-1440x900.webp 1440w" sizes="(max-width: 760px) 44vw, 260px" width="960" height="600" alt="Kundli Studio on a laptop: the Overview of a sample chart with the ascendant, moon and sun signs, the running Vimshottari dasha as a ring, house-by-house strengths and a transit summary." decoding="async" loading="lazy"><span>Overview of a sample chart</span></button></li><li><button type="button" class="shot shot--browser" data-full="/assets/projects/kundli-studio/birth-chart-desktop-1440x900.webp" data-alt="Kundli Studio on a laptop: the Birth chart tab with the sample chart drawn in North Indian style beside the planetary positions table." data-caption="Birth chart (sample data)" aria-label="Enlarge screenshot 2 of 2: Birth chart (sample data)"><img src="/assets/projects/kundli-studio/birth-chart-desktop-960x600.webp" srcset="/assets/projects/kundli-studio/birth-chart-desktop-480x300.webp 480w, /assets/projects/kundli-studio/birth-chart-desktop-960x600.webp 960w, /assets/projects/kundli-studio/birth-chart-desktop-1440x900.webp 1440w" sizes="(max-width: 760px) 44vw, 260px" width="960" height="600" alt="Kundli Studio on a laptop: the Birth chart tab with the sample chart drawn in North Indian style beside the planetary positions table." decoding="async" loading="lazy"><span>Birth chart (sample data)</span></button></li></ul></section><section class="doc-sec "><h2>What I&#x27;m adding to Kundli Studio next</h2><ul class="list"><li>An Android tablet version that works fully offline, in progress</li></ul></section>
+  <nav class="pager" aria-label="More projects"><a href="/projects/steering-club/">Next project: Steering Club</a><a href="/#contact">Ask me about it</a></nav>
 </main>
-<footer class="pj-footer container">
-  <p>© 2026 Jaiwant Bhushan. A personal project, unrelated to my day job. Technology logos by <a href="https://simpleicons.org" target="_blank" rel="noopener">Simple Icons</a> (CC0); trademarks belong to their owners.</p>
-  <p><a href="/">jaiwant.com</a> · <a href="/#contact">Get in touch</a></p>
+<footer class="site-foot wrap">
+  <p>A personal project, separate from my job.</p>
+  <p class="links"><a href="https://www.linkedin.com/in/jaiwant/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a><a href="https://github.com/jaiwant1996/" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in a new tab)</span></a><a href="https://soundcloud.com/jaiwant96" target="_blank" rel="noopener">SoundCloud<span class="sr-only"> (opens in a new tab)</span></a></p>
 </footer>
-<dialog class="pj-lightbox" id="pjLightbox" aria-label="Screenshot viewer">
-  <div class="pj-lb-inner">
-    <button type="button" class="pj-lb-btn pj-lb-close" id="pjLbClose" aria-label="Close viewer">✕</button>
-    <button type="button" class="pj-lb-btn pj-lb-prev" id="pjLbPrev" aria-label="Previous screenshot">‹</button>
-    <figure><img id="pjLbImg" alt="" decoding="async"><figcaption id="pjLbCap"></figcaption></figure>
-    <button type="button" class="pj-lb-btn pj-lb-next" id="pjLbNext" aria-label="Next screenshot">›</button>
+<dialog class="lightbox" id="lightbox" aria-label="Screenshot viewer">
+  <div class="lb-inner">
+    <button type="button" class="lb-btn lb-close" id="lbClose" aria-label="Close viewer">✕</button>
+    <button type="button" class="lb-btn lb-prev" id="lbPrev" aria-label="Previous screenshot">‹</button>
+    <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+    <button type="button" class="lb-btn lb-next" id="lbNext" aria-label="Next screenshot">›</button>
   </div>
 </dialog>
+<script src="/js/main.js" defer></script>
 <script src="/js/projects.js" defer></script>
 </body>
 </html>

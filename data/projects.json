@@ -1,22 +1,14 @@
 {
-  "_readme": "Single source of truth for the 'Things I've Built' section and /projects/<slug>/ pages. Edit this file, drop screenshots in assets/projects/<slug>/ (or run scripts/capture_screenshots.py), then run: python scripts/build_projects.py. Fields: slug, name, hook, status (building|live|private), category[] (apps|tools|games|community), tile (feature = 2 cols + duo frames | medium = 2 cols | small = 1 col | strip = full-width row, text only), frame (phone|browser), hue (0-360, tints the glow behind the device frame), featured, order, casestudy (false = tile only, no /projects/ page), kind ('anchor' = tile scrolls to an on-page demo), links{live,code,store,note}, stack[], facts[{k,v}], family{label,with}, screenshots[{src (path WITHOUT extension; the build resolves -WxH.webp variants), alt, frame, caption}], capture[{name,url,viewports[desktop|mobile],steps[]}], problem, built[], architecture (list of lanes {title,nodes[{label,note}]}), decisions[], next[], og_title, cta. Anything still marked TODO(jai) is collected in docs/SHOWCASE_PLAN.md. tech_icons maps a stack chip name to a logo file in assets/icons/tech/ (Simple Icons, CC0); tools[] feeds the 'Tools I work with' strip on the home page.",
+  "_readme": "Single source of truth for 'Things I've built' and the /projects/<slug>/ pages. Edit this file, then run: python scripts/build_projects.py. Fields: slug, name, hook, status (live|early|building|private), tile (lead = large card | side = smaller card | also = one-line 'Also built' link), frame (phone|browser), order, links{live,code,store,note}, cta, stack[], facts[{k,v}], family{label,with}, screenshots[{src (path WITHOUT extension; the build resolves -WxH.webp variants), alt, frame, caption}], capture[{name,url,viewports[desktop|mobile],steps[]}], problem, role, duration, built[], architecture (lanes {title,nodes[{label,note}]}), decisions[], learned[], next[], cost_model (true = show data/cost.json). Leave role, duration and learned out until they are true; nothing is shown for an empty field.",
   "projects": [
     {
       "slug": "steering-club",
       "name": "Steering Club",
-      "hook": "Voice-and-text lobbies where India's auto, cab, bike-taxi and truck drivers can talk to each other while on duty.",
+      "hook": "Voice rooms where India's auto, cab, bike-taxi and truck drivers can talk to each other while on duty.",
       "status": "building",
-      "category": [
-        "apps",
-        "community"
-      ],
-      "tile": "feature",
+      "tile": "lead",
       "frame": "browser",
-      "hue": 168,
-      "featured": true,
       "order": 1,
-      "casestudy": true,
-      "currently_building": true,
       "family": {
         "label": "Sister project of On Duty Club",
         "with": "on-duty-club"
@@ -25,7 +17,7 @@
         "live": "https://app.steeringclub.com",
         "code": "",
         "store": "",
-        "note": "steeringclub.com itself is a coming-soon page today; the working web app is at app.steeringclub.com."
+        "note": "steeringclub.com is a coming-soon page. The working web app is at app.steeringclub.com."
       },
       "stack": [
         "Firebase",
@@ -217,76 +209,70 @@
           ]
         }
       ],
-      "problem": "Auto, cab, bike-taxi and truck drivers spend long shifts on the road, mostly on their own. I wanted them to have somewhere to talk to other drivers nearby: hands-free, quick to join, and free to use.",
+      "problem": "Drivers spend long shifts on the road, mostly on their own. Steering Club gives them somewhere to talk to other drivers nearby: hands-free, quick to join and free to use.",
       "built": [
-        "Sign-in with a phone number (one-time code) and a list of location-based lobbies, each with a live driver count",
-        "Voice rooms of 12–15 people with an open mic and simple mute / unmute, not push-to-talk",
+        "Sign-in with a phone number and a one-time code, then a list of voice rooms by location, each showing how many drivers are in it",
+        "Rooms of 12 to 15 people with an open microphone and a simple mute button, not push-to-talk",
         "Community moderation: when enough people mute someone, the whole room stops hearing them",
-        "A native Android app plus a web build, so iOS users are covered too",
-        "Voice served from my own LiveKit server in Bangalore, so audio stays close to the drivers"
+        "A native Android app, plus a web version so iPhone users can join",
+        "Voice runs on my own server in Bangalore, using LiveKit (open-source software for live audio)"
       ],
       "architecture": [
         {
-          "title": "Identity and lobbies",
+          "title": "Signing in and finding a room",
           "nodes": [
             {
               "label": "Driver's phone",
               "note": "Android app or web"
             },
             {
-              "label": "Firebase Auth",
-              "note": "phone OTP"
+              "label": "Firebase sign-in",
+              "note": "one-time code by text"
             },
             {
-              "label": "Firebase data",
-              "note": "lobbies, driver counts"
+              "label": "Firebase database",
+              "note": "rooms and driver counts"
             }
           ]
         },
         {
-          "title": "Voice",
+          "title": "Talking",
           "nodes": [
             {
               "label": "Driver's phone",
-              "note": "mic via WebRTC"
+              "note": "microphone"
             },
             {
-              "label": "LiveKit server",
-              "note": "self-hosted, Bangalore"
+              "label": "My LiveKit server",
+              "note": "Bangalore"
             },
             {
-              "label": "Everyone in the lobby",
-              "note": "12–15 people"
+              "label": "Everyone in the room",
+              "note": "12 to 15 people"
             }
           ]
         }
       ],
       "decisions": [
-        "Self-host LiveKit instead of paying a per-minute voice API. A voice app's cost grows with every minute people talk, so I took on running one server to keep that cost under my control.",
-        "Spend caps and kill switches from day one, so a free app run by one person can't turn into a surprise cloud bill.",
-        "Design for the economics at 10 daily drivers and at 10,000, not just the happy path where it goes viral and the bill follows.",
-        "India-first words and flows: plain terms a driver already uses, phone-number sign-in, and an open mic you can switch off with one tap. No product jargon."
+        "I run the voice server myself instead of paying a provider for every minute. A voice app's bill grows with every minute people spend talking, so I took on running a server to keep that bill predictable.",
+        "Spending caps and off switches from the first day, so a free app run by one person cannot produce a surprise cloud bill.",
+        "I worked out the costs at 10 daily drivers and at 10,000 before relying on either.",
+        "Words and steps a driver already knows: plain terms, phone-number sign-in, and a microphone you can switch off with one tap."
       ],
       "next": [
-        "Public launch on steeringclub.com (it is a coming-soon page today)",
-        "Tune room sizes and the mute-to-silence threshold with real drivers"
-      ]
+        "A public launch on steeringclub.com, which is a coming-soon page today",
+        "Adjusting room sizes and the number of mutes needed to silence someone, with real drivers"
+      ],
+      "cost_model": true
     },
     {
       "slug": "on-duty-club",
       "name": "On Duty Club",
-      "hook": "A trusted community for seafarers: find shipmates, get answers, stay safe from scams and get help at sea.",
-      "status": "building",
-      "category": [
-        "apps",
-        "community"
-      ],
-      "tile": "small",
+      "hook": "A free community for merchant-navy seafarers: build a profile, list your ships and find the people you sailed with.",
+      "status": "early",
+      "tile": "side",
       "frame": "browser",
-      "hue": 168,
-      "featured": false,
       "order": 2,
-      "casestudy": true,
       "family": {
         "label": "Sister project of Steering Club",
         "with": "steering-club"
@@ -329,20 +315,22 @@
           ]
         }
       ],
-      "problem": "Advice for seafarers is only useful if you can trust who it comes from and when it was true. I wanted one place where rank, ship type and port actually matter, and where scams are kept out.",
+      "problem": "Seafarers work on different ships in different oceans, and it is hard to stay in touch or to know whom to trust. On Duty Club is a free place to find people who sailed with you.",
       "built": [
-        "Member profiles with sea service and vessels, and public ship and port records",
-        "Channels by rank, ship type, topic and port; questions with answers",
-        "Port tips that record when they were true, and a private 'Heading to a port' mode",
-        "Reporting, blocking and a small moderation area, because trust and safety is the product"
+        "A seafarer profile with your rank, languages and every ship you have sailed on, found by its IMO number (each ship's permanent ID)",
+        "Finding shipmates: people whose time on a ship overlaps with yours",
+        "A crew directory, and a choice of who sees each part of your profile",
+        "Downloading or deleting your data at any time",
+        "A port lookup from a public US government list",
+        "A safety page: warning signs of fake recruitment agencies, how to check a licence, and free help lines"
       ],
       "architecture": [
         {
-          "title": "Request path",
+          "title": "How a page is served",
           "nodes": [
             {
               "label": "Member's browser",
-              "note": "static pages, low data"
+              "note": "light pages"
             },
             {
               "label": "Next.js server",
@@ -350,36 +338,32 @@
             },
             {
               "label": "Cloud Firestore",
-              "note": "server-side access only"
+              "note": "database, Singapore"
             }
           ]
         }
       ],
       "decisions": [
-        "Built for low-bandwidth connections: no autoplay media, no external fonts, no third-party scripts, and a page-weight budget checked in the build.",
-        "The database is read and written only by the server, never directly by the browser, so access rules live in one place.",
-        "Trust before growth: reporting, blocking and moderation shipped with the community features, not after.",
-        "One language and no URL prefixes for now. Fewer moving parts while the community itself is still being proven."
+        "Your current ship is private by default, and you choose who sees the rest.",
+        "No passport or seafarer document numbers are ever asked for.",
+        "Light pages with no heavy images or video, so the site works on weak ship internet.",
+        "Free for seafarers, with no way for anyone to pay to reach recruiters ahead of others."
       ],
       "next": [
-        "Keep growing the channels and port records with real members' input"
+        "Checking a recruitment agency's licence number against the official list",
+        "Reminders before certificates expire",
+        "Ask the fleet: questions about ranks, rules and contracts, answered by seafarers",
+        "Port guides: SIM cards, seafarer centres and the way out of the terminal"
       ]
     },
     {
       "slug": "snatch",
       "name": "SNATCH!",
-      "hook": "A two-player arcade game you play in your browser: no install, no sign-up, and no game server behind it.",
+      "hook": "A two-player arcade game in your browser. No install, no sign-up and no game server.",
       "status": "live",
-      "category": [
-        "apps",
-        "games"
-      ],
-      "tile": "medium",
+      "tile": "side",
       "frame": "browser",
-      "hue": 330,
-      "featured": false,
       "order": 3,
-      "casestudy": true,
       "cta": "Play now",
       "links": {
         "live": "https://snatch.jaiwant.com",
@@ -427,28 +411,28 @@
           ]
         }
       ],
-      "problem": "I wanted a game two friends could start in under ten seconds: no sign-up, no install, and no game server for me to run or pay for.",
+      "problem": "The aim was a game two friends can start in seconds: no sign-up, no install, and no game server to run or pay for.",
       "built": [
-        "Real-time 1v1 duel: grab the token, carry it into your own home gate, and knock it loose from the carrier",
-        "Rooms by six-character code or invite link, plus a live list of open lobbies",
-        "Desktop keyboard controls and a virtual joystick and dash button on touch screens",
-        "Peer-to-peer voice chat over the same connection as the game"
+        "A one-against-one duel: grab the token, carry it to your own gate, and knock it loose from the other player",
+        "Private rooms by six-character code or invite link, and a list of open rooms",
+        "Keyboard controls on a computer, a thumb stick and dash button on a phone",
+        "Voice chat over the same direct connection as the game"
       ],
       "architecture": [
         {
-          "title": "One match",
+          "title": "During a match",
           "nodes": [
             {
-              "label": "Host browser",
-              "note": "runs the official simulation"
+              "label": "Host's browser",
+              "note": "runs the official game"
             },
             {
-              "label": "WebRTC data channel",
-              "note": "peer-to-peer"
+              "label": "Direct link (WebRTC)",
+              "note": "browser to browser"
             },
             {
-              "label": "Guest browser",
-              "note": "sends only inputs"
+              "label": "Guest's browser",
+              "note": "sends only moves"
             }
           ]
         },
@@ -456,44 +440,38 @@
           "title": "Getting connected",
           "nodes": [
             {
-              "label": "Static site",
+              "label": "Static website",
               "note": "GitHub Pages"
             },
             {
               "label": "Public relays",
-              "note": "find each other"
+              "note": "help the two find each other"
             },
             {
-              "label": "Direct connection",
+              "label": "Direct link",
               "note": "game and voice"
             }
           ]
         }
       ],
       "decisions": [
-        "Host-authoritative peer-to-peer instead of a dedicated game server. Nothing to run or pay for, at the cost of a small latency edge for the host.",
-        "No accounts and no database. Stats stay on the device, which is the right trade for a game played between friends.",
-        "Input validation but no anti-cheat. A modified host could cheat, which is fine for friends and not for ranked play, so the game doesn't pretend to be that.",
-        "Some network pairs can't connect without a relay server. The game says so clearly rather than silently falling back to a server."
+        "The two browsers connect to each other, and one of them keeps the official score. There is nothing to run or pay for, but that player gets a slightly faster response.",
+        "No accounts and no database. Scores stay on the device, which suits a game between friends.",
+        "Moves are checked, but there is no real anti-cheat. That is acceptable between friends and would not be for ranked play.",
+        "Some pairs of networks cannot connect directly. The game says so instead of failing silently."
       ],
       "next": [
-        "A relay option for networks where peer-to-peer fails"
+        "A relay server option for networks where a direct connection fails"
       ]
     },
     {
       "slug": "kundli-studio",
       "name": "Kundli Studio",
-      "hook": "A Vedic astrology chart studio built on one classical method, instead of a mash-up of conflicting scoring systems.",
+      "hook": "A Vedic astrology chart tool that follows one classical text and shows its working.",
       "status": "private",
-      "category": [
-        "tools"
-      ],
-      "tile": "small",
+      "tile": "also",
       "frame": "browser",
-      "hue": 40,
-      "featured": false,
       "order": 4,
-      "casestudy": true,
       "links": {
         "live": "",
         "code": "",
@@ -563,12 +541,12 @@
           ]
         }
       ],
-      "problem": "Most chart software mixes several traditions' scoring systems, which then disagree with each other. I wanted one tool that follows one method, Brihat Parashara Hora Shastra, and shows its working so any result can be checked by hand.",
+      "problem": "Chart software often mixes scoring systems from several traditions, which then disagree. Kundli Studio follows one text, the Brihat Parashara Hora Shastra, and shows how each result was reached.",
       "built": [
-        "Chart Lab with North Indian, South Indian and wheel charts across all sixteen divisional charts",
-        "Panchang at birth, yogas and doshas, each card saying exactly why it is present, partial or absent",
-        "Vimshottari and Yogini dashas opened level by level, plus Ashtakavarga and Arudhas explained as you use them",
-        "Runs entirely on my own computer: birth data never leaves the machine"
+        "Charts in North Indian, South Indian and wheel styles, across all sixteen divisional charts",
+        "The calendar details at birth and planetary combinations, each saying why it is present, partial or absent",
+        "Planetary periods you can open level by level, with the scoring tables explained as you use them",
+        "Runs entirely on one computer, so birth data never leaves it"
       ],
       "architecture": [
         {
@@ -590,103 +568,14 @@
         }
       ],
       "decisions": [
-        "One classical source of truth (BPHS) instead of blending methods. Fewer features, but every number can be traced.",
-        "Show the reasoning on every card, not just a verdict, so results can be checked by hand.",
-        "Local-only by design: nothing about anyone's birth data leaves the machine, so there is no account or server to secure.",
-        "Hand-worked examples are kept as checks, so a calculation change that breaks a known answer gets caught."
+        "One source instead of a blend. Fewer features, but every number can be traced.",
+        "Every card shows its reasoning, so a result can be checked by hand.",
+        "Local only: no account and no server holding anyone's birth details.",
+        "Hand-worked examples are kept as tests, so a change that breaks a known answer is caught."
       ],
       "next": [
-        "An Android tablet version (specified, in progress), fully offline"
+        "An Android tablet version that works fully offline, in progress"
       ]
-    },
-    {
-      "slug": "freelancer-marketplace",
-      "name": "Freelancer Marketplace",
-      "hook": "A marketplace connecting clients with freelancers, with sign-in, profiles and listings.",
-      "status": "building",
-      "category": [
-        "apps"
-      ],
-      "tile": "strip",
-      "frame": "browser",
-      "hue": 250,
-      "featured": false,
-      "order": 5,
-      "casestudy": false,
-      "links": {
-        "live": "",
-        "code": "",
-        "store": "",
-        "note": "In progress"
-      },
-      "stack": [
-        "Next.js",
-        "Prisma",
-        "Clerk"
-      ],
-      "facts": [],
-      "screenshots": [],
-      "capture": [],
-      "problem": "",
-      "built": [],
-      "architecture": [],
-      "decisions": [],
-      "next": []
-    }
-  ],
-  "tech_icons": {
-    "Firebase": "firebase",
-    "Firestore": "firebase",
-    "Firebase App Hosting": "firebase",
-    "WebRTC": "webrtc",
-    "Android": "android",
-    "DigitalOcean": "digitalocean",
-    "Next.js": "nextdotjs",
-    "TypeScript": "typescript",
-    "Tailwind": "tailwindcss",
-    "Vite": "vite",
-    "Python": "python",
-    "JavaScript": "javascript",
-    "Prisma": "prisma",
-    "Clerk": "clerk",
-    "LiveKit": "livekit"
-  },
-  "tools": [
-    {
-      "name": "Python",
-      "icon": "python"
-    },
-    {
-      "name": "pandas",
-      "icon": "pandas"
-    },
-    {
-      "name": "Excel",
-      "icon": "microsoftexcel"
-    },
-    {
-      "name": "AWS",
-      "icon": "amazonaws"
-    },
-    {
-      "name": "Azure",
-      "icon": "microsoftazure"
-    },
-    {
-      "name": "Android",
-      "icon": "android"
-    },
-    {
-      "name": "Firebase",
-      "icon": "firebase"
-    },
-    {
-      "name": "Next.js",
-      "icon": "nextdotjs"
-    },
-    {
-      "name": "TypeScript",
-      "icon": "typescript"
     }
   ]
 }

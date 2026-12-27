@@ -1,20 +1,23 @@
 #!/usr/bin/env python3
-"""Build the "Things I've Built" showcase from data/projects.json.
+"""Build the generated parts of jaiwant.com from the files in data/.
 
     python scripts/build_projects.py
 
-What it does (standard library only, no dependencies):
-  * injects the project tiles, the hero "currently building" status line and the
-    "Tools I work with" logo strip into index.html, between the marker comments
-    (<!-- PROJECTS:START --> ... <!-- PROJECTS:END -->, BUILD-BADGE, TOOLS)
-  * writes one case-study page per project to projects/<slug>/index.html
-  * writes sitemap.xml and robots.txt, and ensures .nojekyll exists
-  * writes an SVG placeholder for every screenshot that doesn't exist yet
+Standard library only. It:
+  * fills the marked blocks in index.html (<!-- NAME:START --> ... <!-- NAME:END -->):
+      PHOTO     assets/profile-photo.jpg if it exists, otherwise assets/profile.jpg
+      WORK      client case cards, from data/work.json
+      PROJECTS  project cards, from data/projects.json
+      QUOTES    recommendations from data/work.json (nothing at all when there are none)
+  * writes /work/<slug>/, /projects/<slug>/, 404.html, sitemap.xml, robots.txt, .nojekyll
+  * adds the cost model (data/cost.json) to any project with "cost_model": true
 
-Screenshots: drop files named  <name>-<W>x<H>.webp  into assets/projects/<slug>/
-(scripts/capture_screenshots.py does this for you). In projects.json a screenshot's
-"src" is the path WITHOUT extension or size suffix, e.g.
-"assets/projects/snatch/home-desktop". Every matching size becomes a srcset entry.
+Never edit the marked blocks or the generated pages by hand: edit data/ and run this again.
+
+Screenshots: files named <name>-<W>x<H>.webp in assets/projects/<slug>/
+(scripts/capture_screenshots.py makes them). In projects.json a screenshot's "src" is the
+path without extension or size, and every matching size becomes a srcset entry.
+Diagrams: one inline SVG per case in assets/work/<slug>.svg.
 """
 from __future__ import annotations
 
@@ -26,452 +29,453 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA = ROOT / "data" / "projects.json"
-INDEX = ROOT / "index.html"
 SITE = "https://jaiwant.com"
 AUTHOR = "Jaiwant Bhushan"
+LINKEDIN = "https://www.linkedin.com/in/jaiwant/"
+GITHUB = "https://github.com/jaiwant1996/"
+SOUNDCLOUD = "https://soundcloud.com/jaiwant96"
 
 FRAME_DIMS = {"browser": (1440, 900), "phone": (390, 844)}
-STATUS = {
-    "live": ("Live", "pj-pill--live"),
-    "building": ("Building", "pj-pill--building"),
-    "private": ("Private tool", "pj-pill--private"),
-}
-STATUS_GLYPH = {"building": "◐", "private": "◆"}  # ◐ ◆ (live uses a pulsing dot)
+STATUS = {"live": "Live", "early": "Live, early version", "building": "Still being built", "private": "Private tool"}
+NEW_TAB = '<span class="sr-only"> (opens in a new tab)</span>'
 
 
 def esc(s) -> str:
     return html.escape(str(s), quote=True)
 
 
-# --------------------------------------------------------------------------- data
-TOOLS: list[dict] = []
+def read_json(name: str, default):
+    f = ROOT / "data" / name
+    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else default
 
 
-def load() -> list[dict]:
-    raw = json.loads(DATA.read_text(encoding="utf-8"))
-    projects = sorted(raw["projects"], key=lambda p: p.get("order", 999))
-    TECH_MAP.update(raw.get("tech_icons", {}))
-    TOOLS[:] = raw.get("tools", [])
-    for p in projects:
-        p.setdefault("category", [])
-        p.setdefault("links", {})
-        p.setdefault("stack", [])
-        p.setdefault("facts", [])
-        p.setdefault("screenshots", [])
-        p.setdefault("tile", "small")
-        p.setdefault("frame", "browser")
-        p.setdefault("hue", 168)
-        p["tags"] = sorted({p["status"], *p["category"], *(["tools"] if p["status"] == "private" else [])})
-    return projects
+def write(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8", newline="\n")
 
 
-def page_url(p: dict) -> str:
-    if p.get("kind") == "anchor":
-        return p.get("anchor", "#built")
-    return f"/projects/{p['slug']}/"
+def ext(url: str, label: str, cls: str = "") -> str:
+    c = f' class="{cls}"' if cls else ""
+    return f'<a{c} href="{esc(url)}" target="_blank" rel="noopener">{esc(label)}{NEW_TAB}</a>'
 
 
-def has_page(p: dict) -> bool:
-    return bool(p.get("casestudy")) and p.get("kind") != "anchor"
+def ul(items: list, cls: str = "list") -> str:
+    return f'<ul class="{cls}">' + "".join(f"<li>{esc(i)}</li>" for i in items) + "</ul>"
 
 
 # --------------------------------------------------------------------------- images
-def placeholder_svg(p: dict, frame: str) -> str:
-    w, h = FRAME_DIMS[frame]
-    hue = p["hue"]
-    initial = esc(p["name"][0].upper())
-    big = int(min(w, h) * 0.5)
-    small = 26 if frame == "browser" else 20
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">
-<defs>
-<radialGradient id="g" cx="30%" cy="20%" r="95%">
-<stop offset="0" stop-color="hsl({hue} 70% 34%)"/><stop offset="0.55" stop-color="hsl({hue} 55% 14%)"/><stop offset="1" stop-color="#0a0f16"/>
-</radialGradient>
-</defs>
-<rect width="{w}" height="{h}" fill="url(#g)"/>
-<text x="50%" y="46%" text-anchor="middle" dominant-baseline="middle" font-family="'Space Grotesk','Segoe UI',Arial,sans-serif" font-weight="700" font-size="{big}" fill="hsl({hue} 80% 78%)" fill-opacity="0.9">{initial}</text>
-<text x="50%" y="{int(h * 0.82)}" text-anchor="middle" font-family="'JetBrains Mono',Consolas,monospace" font-size="{small}" letter-spacing="2" fill="#a6b0ba">SCREENSHOT COMING SOON</text>
-</svg>
-"""
-
-
-def resolve_image(p: dict, shot: dict) -> dict:
-    """Find <src>-WxH.webp variants; fall back to a generated SVG placeholder."""
-    frame = shot.get("frame", p["frame"])
-    base = shot["src"]
-    folder = ROOT / Path(base).parent
-    stem = Path(base).name
-    variants = []
+def shot_images(shot: dict, frame: str) -> dict | None:
+    """Find <src>-WxH.webp variants of a screenshot."""
+    base = Path(shot["src"])
+    rx = re.compile(rf"^{re.escape(base.name)}-(\d+)x(\d+)\.webp$")
+    folder = ROOT / base.parent
+    found = []
     if folder.is_dir():
-        rx = re.compile(rf"^{re.escape(stem)}-(\d+)x(\d+)\.webp$")
         for f in folder.iterdir():
             m = rx.match(f.name)
             if m:
-                variants.append((int(m.group(1)), int(m.group(2)), f"/{Path(base).parent.as_posix()}/{f.name}"))
-    variants.sort()
-    if variants:
-        stale = ROOT / f"{base}.svg"
-        if stale.exists():
-            stale.unlink()  # a real screenshot now exists; drop the old placeholder
-        mid = variants[len(variants) // 2]
-        return {
-            "src": mid[2], "width": mid[0], "height": mid[1], "frame": frame, "placeholder": False,
-            "srcset": ", ".join(f"{u} {w}w" for w, _, u in variants),
-            "max": variants[-1][2], "alt": shot["alt"], "caption": shot.get("caption", ""),
-        }
-    w, h = FRAME_DIMS[frame]
-    svg_path = ROOT / f"{base}.svg"
-    svg_path.parent.mkdir(parents=True, exist_ok=True)
-    svg_path.write_text(placeholder_svg(p, frame), encoding="utf-8")
-    return {
-        "src": f"/{base}.svg", "width": w, "height": h, "frame": frame, "placeholder": True,
-        "srcset": "", "max": f"/{base}.svg", "alt": shot["alt"], "caption": shot.get("caption", ""),
-    }
+                found.append((int(m.group(1)), int(m.group(2)), f"/{base.parent.as_posix()}/{f.name}"))
+    if not found:
+        print(f"  missing screenshot: {shot['src']}")
+        return None
+    found.sort()
+    mid = found[len(found) // 2]
+    return {"src": mid[2], "width": mid[0], "height": mid[1], "frame": frame, "max": found[-1][2],
+            "srcset": ", ".join(f"{u} {w}w" for w, _, u in found),
+            "alt": shot["alt"], "caption": shot.get("caption", "")}
 
 
-def img_tag(im: dict, sizes: str, *, eager=False, active=True, cls="") -> str:
-    attrs = [f'src="{esc(im["src"])}"']
-    if im["srcset"]:
-        attrs += [f'srcset="{esc(im["srcset"])}"', f'sizes="{esc(sizes)}"']
-    attrs += [f'width="{im["width"]}"', f'height="{im["height"]}"', f'alt="{esc(im["alt"])}"', 'decoding="async"']
-    attrs += ['fetchpriority="high"'] if eager else ['loading="lazy"']
-    c = (cls + (" is-active" if active else "")).strip()
-    if c:
-        attrs.append(f'class="{c}"')
-    return "<img " + " ".join(attrs) + ">"
+def images_of(p: dict) -> list[dict]:
+    out = (shot_images(s, s.get("frame", p.get("frame", "browser"))) for s in p.get("screenshots", []))
+    return [i for i in out if i]
 
 
-def display_host(p: dict) -> str:
-    if p["links"].get("display_url"):
-        return p["links"]["display_url"]
-    live = p["links"].get("live", "")
-    if live:
-        return re.sub(r"^https?://", "", live).rstrip("/")
-    return "localhost"
+def img_tag(im: dict, sizes: str, *, eager: bool = False) -> str:
+    load = 'fetchpriority="high"' if eager else 'loading="lazy"'
+    return (f'<img src="{esc(im["src"])}" srcset="{esc(im["srcset"])}" sizes="{esc(sizes)}" '
+            f'width="{im["width"]}" height="{im["height"]}" alt="{esc(im["alt"])}" decoding="async" {load}>')
 
 
-def browser_frame(p: dict, images: list[dict], sizes: str, *, eager=False, cls="") -> str:
-    ar = f'{images[0]["width"]}/{images[0]["height"]}'
-    imgs = "".join(img_tag(im, sizes, eager=eager and i == 0, active=i == 0) for i, im in enumerate(images))
-    cycle = ' data-cycle="1"' if len(images) > 1 else ""
-    return (
-        f'<div class="pj-device pj-device--browser {cls}"><div class="pj-chrome" aria-hidden="true">'
-        f'<span class="pj-lights"><i></i><i></i><i></i></span><span class="pj-url">{esc(display_host(p))}</span></div>'
-        f'<div class="pj-screen" style="aspect-ratio:{ar}"{cycle}>{imgs}</div></div>'
-    )
+def device(im: dict, host: str, sizes: str, *, eager: bool = False) -> str:
+    """A screenshot inside a plain CSS frame."""
+    ratio = f'style="aspect-ratio:{im["width"]}/{im["height"]}"'
+    if im["frame"] == "phone":
+        return f'<div class="device device--phone"><div class="screen" {ratio}>{img_tag(im, sizes, eager=eager)}</div></div>'
+    return (f'<div class="device device--browser"><div class="chrome" aria-hidden="true"><i></i><i></i><i></i>'
+            f'<span>{esc(host)}</span></div><div class="screen" {ratio}>{img_tag(im, sizes, eager=eager)}</div></div>')
 
 
-def phone_frame(p: dict, images: list[dict], sizes: str, *, eager=False, cls="") -> str:
-    ar = f'{images[0]["width"]}/{images[0]["height"]}'
-    imgs = "".join(img_tag(im, sizes, eager=eager and i == 0, active=i == 0) for i, im in enumerate(images))
-    cycle = ' data-cycle="1"' if len(images) > 1 else ""
-    return (
-        f'<div class="pj-device pj-device--phone {cls}"><div class="pj-bezel"><span class="pj-notch" aria-hidden="true"></span>'
-        f'<div class="pj-screen" style="aspect-ratio:{ar}"{cycle}>{imgs}</div></div></div>'
-    )
-
-
-def media_block(p: dict, *, size: str, eager=False) -> str:
-    """The framed screenshot(s) for a tile (size: 'tile' or 'hero')."""
-    resolved = [resolve_image(p, s) for s in p["screenshots"]]
-    browsers = [r for r in resolved if r["frame"] == "browser"]
-    phones = [r for r in resolved if r["frame"] == "phone"]
-    duo = (p["tile"] == "feature" or size == "hero") and browsers and phones
-    hue = p["hue"]
-    if size == "hero":
-        bs, ps = "(max-width: 900px) 92vw, 640px", "(max-width: 900px) 40vw, 220px"
-    elif p["tile"] == "feature":
-        bs, ps = "(max-width: 720px) 90vw, (max-width: 1100px) 60vw, 520px", "(max-width: 720px) 38vw, 190px"
-    else:
-        bs, ps = "(max-width: 720px) 90vw, (max-width: 1100px) 45vw, 400px", "(max-width: 720px) 44vw, 180px"
-    if duo:
-        inner = browser_frame(p, browsers[:1], bs, eager=eager, cls="pj-device--main") + phone_frame(
-            p, phones[:1], ps, eager=eager, cls="pj-device--overlap"
-        )
-        kind = "duo"
-    elif p["frame"] == "phone" and phones:
-        inner = phone_frame(p, phones, ps, eager=eager)
-        kind = "phone"
-    elif browsers:
-        inner = browser_frame(p, browsers, bs, eager=eager)
-        kind = "browser"
-    elif phones:
-        inner = phone_frame(p, phones, ps, eager=eager)
-        kind = "phone"
-    else:
-        return ""
-    return f'<div class="pj-media pj-media--{kind}" style="--project-hue:{hue}">{inner}</div>'
-
-
-# --------------------------------------------------------------------------- tiles
-def pill(p: dict) -> str:
-    label, cls = STATUS[p["status"]]
-    glyph = '<i class="pj-dot" aria-hidden="true"></i>' if p["status"] == "live" else f'<span class="pj-glyph" aria-hidden="true">{STATUS_GLYPH[p["status"]]}</span>'
-    return f'<span class="pj-pill {cls}">{glyph}{label}</span>'
-
-
-def family_link(p: dict, by_slug: dict) -> str:
-    fam = p.get("family")
-    if not fam or fam.get("with") not in by_slug or not has_page(by_slug[fam["with"]]):
-        return ""
-    return f'<a class="pj-family" href="{page_url(by_slug[fam["with"]])}">{esc(fam["label"])} <span aria-hidden="true">→</span></a>'
-
-
-def facts_html(p: dict) -> str:
-    if not p["facts"]:
-        return ""
-    items = "".join(f'<div><dt>{esc(f["k"])}</dt><dd>{esc(f["v"])}</dd></div>' for f in p["facts"])
-    return f'<dl class="pj-facts">{items}</dl>'
-
-
-ICON_DIR = ROOT / "assets" / "icons" / "tech"
-_ICON_CACHE: dict[str, str] = {}
-TECH_MAP: dict[str, str] = {}
-
-
-def icon_svg(slug: str, cls: str = "pj-tech") -> str:
-    """Inline a Simple Icons logo (CC0) from assets/icons/tech/<slug>.svg; "" if the file is missing."""
-    if slug not in _ICON_CACHE:
-        f = ICON_DIR / f"{slug}.svg"
-        m = re.search(r'<path[^>]*\sd="([^"]+)"', f.read_text(encoding="utf-8")) if f.exists() else None
-        _ICON_CACHE[slug] = m.group(1) if m else ""
-    d = _ICON_CACHE[slug]
-    return f'<svg class="{cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="{d}"/></svg>' if d else ""
-
-
-def chips_html(p: dict, limit=5) -> str:
-    return '<ul class="pj-chips" aria-label="Stack">' + "".join(
-        f"<li>{icon_svg(TECH_MAP[s]) if s in TECH_MAP else ''}{esc(s)}</li>" for s in p["stack"][:limit]) + "</ul>"
-
-
-def tools_html(tools: list[dict]) -> str:
-    items = "".join(f'<li>{icon_svg(t["icon"], "tool-logo")}<span>{esc(t["name"])}</span></li>' for t in tools)
-    return f'<ul class="tools-strip" aria-label="Tools I work with">{items}</ul>'
-
-
-def actions_html(p: dict, *, tile=True) -> str:
-    L = p["links"]
-    out = []
-    cta = p.get("cta")
-    if p.get("kind") == "anchor":
-        out.append(f'<a class="pj-btn pj-btn--primary" href="{esc(p["anchor"])}">{esc(cta or "Try it live")} <span aria-hidden="true">↑</span></a>')
-    elif L.get("live"):
-        label = cta or "Visit"
-        extra = "" if cta else ' <span aria-hidden="true">↗</span>'
-        arrow = ' <span aria-hidden="true">→</span>' if cta else extra
-        primary = " pj-btn--primary" if (cta or p["slug"] == "steering-club") else ""
-        out.append(f'<a class="pj-btn{primary}" href="{esc(L["live"])}" target="_blank" rel="noopener">{esc(label)}{arrow}<span class="sr-only"> (opens in a new tab)</span></a>')
-    if L.get("store"):
-        out.append(f'<a class="pj-btn" href="{esc(L["store"])}" target="_blank" rel="noopener">Google Play <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>')
-    if L.get("code"):
-        out.append(f'<a class="pj-btn" href="{esc(L["code"])}" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>')
-    if has_page(p):
-        out.append(f'<a class="pj-btn pj-btn--text" href="{page_url(p)}" aria-label="{esc(p["name"])} case study">Case study <span aria-hidden="true">→</span></a>')
-    if not L.get("live") and not L.get("store") and L.get("note") and p.get("kind") != "anchor":
-        out.append(f'<span class="pj-note">{esc(L["note"])}</span>')
-    return f'<div class="pj-actions">{"".join(out)}</div>' if out else ""
-
-
-def tile_html(p: dict, by_slug: dict, idx: int) -> str:
-    media = media_block(p, size="tile")
-    linked = has_page(p) or p.get("kind") == "anchor"
-    title = f'<a class="pj-stretch" href="{page_url(p)}">{esc(p["name"])}</a>' if linked else esc(p["name"])
-    fam = family_link(p, by_slug)
-    meta = f'<div class="pj-meta">{pill(p)}{fam}</div>'
-    hook = f'<p class="pj-hook">{esc(p["hook"])}</p>'
-    cls = f'pj-tile pj-tile--{p["tile"]}' + (" pj-tile--cta" if p.get("cta") and p["slug"] == "snatch" else "") + (" pj-tile--linked" if linked else "")
-    return (
-        f'<article class="{cls}" data-tags="{" ".join(p["tags"])}" data-slug="{p["slug"]}" '
-        f'style="--project-hue:{p["hue"]};--i:{idx}">'
-        f'<div class="pj-inner">{media}'
-        f'<div class="pj-body">{meta}<h3 class="pj-title">{title}</h3>{hook}'
-        f"{facts_html(p)}{chips_html(p)}{actions_html(p)}</div></div></article>"
-    )
-
-
-def section_html(projects: list[dict]) -> str:
-    by_slug = {p["slug"]: p for p in projects}
-    tiles = "\n".join(tile_html(p, by_slug, i) for i, p in enumerate(projects))
-    return f"""<section class="projects-section container" id="built" aria-labelledby="builtHeading">
-    <div class="section-head pj-fade">
-      <p class="section-tag">Side projects</p>
-      <h2 id="builtHeading">Things I've built.</h2>
-      <p class="pj-lede">Apps and tools I design, build and launch on my own time. Open any tile for a short write-up: the problem, what I built, and the trade-offs I chose.</p>
-    </div>
-    <div class="pj-grid" id="pjGrid">
-{tiles}
-    </div>
-  </section>"""
-
-
-def hero_badge(projects: list[dict]) -> str:
-    cur = next((p for p in projects if p.get("currently_building")), None)
-    if not cur:
-        return ""
-    return (
-        f'<a class="status" href="{page_url(cur)}">'
-        f'<span class="status-dot" aria-hidden="true"></span>Currently building: {esc(cur["name"])}</a>'
-    )
-
-
-# --------------------------------------------------------------------------- case pages
-def og_image(p: dict) -> str:
-    f = ROOT / "assets" / "projects" / p["slug"] / "og.jpg"
-    return f"{SITE}/assets/projects/{p['slug']}/og.jpg" if f.exists() else f"{SITE}/assets/logo.png"
-
-
-def arch_html(p: dict) -> str:
-    lanes = p.get("architecture") or []
-    if not lanes:
-        return ""
-    if lanes and isinstance(lanes[0], dict) and "label" in lanes[0]:
-        lanes = [{"title": "", "nodes": lanes}]
-    out = []
-    for lane in lanes:
-        nodes = []
-        for i, n in enumerate(lane["nodes"]):
-            if i:
-                nodes.append('<li class="pj-arrow" aria-hidden="true"></li>')
-            note = f'<span class="pj-node-note">{esc(n["note"])}</span>' if n.get("note") else ""
-            nodes.append(f'<li class="pj-node"><span class="pj-node-label">{esc(n["label"])}</span>{note}</li>')
-        title = f'<p class="pj-lane-title">{esc(lane["title"])}</p>' if lane.get("title") else ""
-        out.append(f'<div class="pj-lane">{title}<ol class="pj-flow">{"".join(nodes)}</ol></div>')
-    return "".join(out)
-
-
-def page_html(p: dict, projects: list[dict]) -> str:
-    by_slug = {q["slug"]: q for q in projects}
-    pages = [q for q in projects if has_page(q)]
-    i = pages.index(p)
-    prev_p, next_p = pages[i - 1], pages[(i + 1) % len(pages)]
-    url = f"{SITE}/projects/{p['slug']}/"
-    title = f'{p["name"]} — case study | {AUTHOR}'
-    desc = p["hook"] if len(p["hook"]) <= 155 else p["hook"][:152].rstrip() + "…"
-    og = og_image(p)
-    resolved = [resolve_image(p, s) for s in p["screenshots"]]
-    L = p["links"]
-
-    def sec(tag, heading, body):
-        return f'<section class="pj-sec container" style="--project-hue:{p["hue"]}"><div class="pj-sec-inner pj-fade"><p class="section-tag">{tag}</p><h2>{heading}</h2>{body}</div></section>'
-
+def media(p: dict, *, eager: bool = False, name: str = "") -> str:
+    """Browser screenshot, with a phone overlapping it when the project has both."""
+    ims = images_of(p)
+    browser = next((i for i in ims if i["frame"] == "browser"), None)
+    phone = next((i for i in ims if i["frame"] == "phone"), None)
+    host = re.sub(r"^https?://", "", p["links"].get("live", "")).rstrip("/") or p["links"].get("display_url", "")
     parts = []
-    if p.get("problem"):
-        parts.append(sec("The problem", "Why it exists", f'<p class="pj-prose">{esc(p["problem"])}</p>'))
-    if p.get("built"):
-        parts.append(sec("What I built", "What it does", '<ul class="pj-list">' + "".join(f"<li>{esc(b)}</li>" for b in p["built"]) + "</ul>"))
-    if p.get("architecture"):
-        parts.append(sec("How it works", "The moving parts", f'<div class="pj-arch">{arch_html(p)}</div>'))
-    if p.get("decisions"):
-        parts.append(sec("Decisions and trade-offs", "What I chose, and what it cost",
-                         '<ol class="pj-decisions">' + "".join(f"<li>{esc(d)}</li>" for d in p["decisions"]) + "</ol>"))
-    if resolved:
-        btns = []
-        for n, im in enumerate(resolved):
-            thumb = img_tag(im, "(max-width: 720px) 90vw, 360px", active=False)
-            cap = f'<span class="pj-cap">{esc(im["caption"])}</span>' if im["caption"] else ""
-            btns.append(
-                f'<li><button type="button" class="pj-shot pj-shot--{im["frame"]}" data-index="{n}" data-full="{esc(im["max"])}" '
-                f'data-alt="{esc(im["alt"])}" data-caption="{esc(im["caption"])}" data-w="{im["width"]}" data-h="{im["height"]}" aria-label="Open screenshot {n + 1} of {len(resolved)}: {esc(im["caption"] or im["alt"])}">{thumb}{cap}</button></li>'
-            )
-        parts.append(sec("Gallery", "Screenshots", f'<ul class="pj-gallery">{"".join(btns)}</ul>'))
-    if p.get("next"):
-        parts.append(sec("What's next", "Where it goes from here", '<ul class="pj-list">' + "".join(f"<li>{esc(b)}</li>" for b in p["next"]) + "</ul>"))
+    if browser:
+        parts.append(device(browser, host, "(max-width: 760px) 90vw, 560px", eager=eager))
+    if phone and (p.get("tile") == "lead" or not browser):
+        parts.append(device(phone, host, "(max-width: 760px) 30vw, 180px", eager=eager))
+    if not parts:
+        return ""
+    kind = "duo" if len(parts) == 2 else "single"
+    style = f' style="view-transition-name:{name}"' if name else ""
+    return f'<div class="media media--{kind}"{style}>{"".join(parts)}</div>'
 
-    btn = []
+
+def diagram(slug: str) -> str:
+    f = ROOT / "assets" / "work" / f"{slug}.svg"
+    return f.read_text(encoding="utf-8").strip() if f.exists() else ""
+
+
+def photo_html() -> str:
+    real = ROOT / "assets" / "profile-photo.jpg"
+    src = "assets/profile-photo.jpg" if real.exists() else "assets/profile.jpg"
+    alt = f"{AUTHOR}" if real.exists() else f"Pencil sketch of {AUTHOR}"
+    return f'<img class="portrait" src="{src}" alt="{alt}" width="720" height="720" fetchpriority="high" decoding="async">'
+
+
+# --------------------------------------------------------------------------- home blocks
+def work_cards(work: dict) -> str:
+    cards = []
+    for c in work.get("cases", []):
+        url = f"/work/{c['slug']}/"
+        cards.append(
+            f'<article class="case">\n'
+            f'<div class="case-text"><p class="case-client">{esc(c["client"])}</p>'
+            f'<h3><a class="stretch" href="{url}">{esc(c["title"])}</a></h3>'
+            f'<p><strong>The problem.</strong> {esc(c["problem"])}</p>'
+            f'<p><strong>What I did.</strong> {esc(c["summary"])}</p>'
+            f'<p class="more" aria-hidden="true">Read the case study</p></div>\n'
+            f'<figure class="case-figure" style="view-transition-name:wk-{c["slug"]}">{diagram(c["slug"])}</figure>\n'
+            f"</article>"
+        )
+    if work.get("also"):
+        cards.append(f'<p class="work-also">{esc(work["also"])}</p>')
+    return "\n".join(cards)
+
+
+def status_html(p: dict) -> str:
+    return f'<span class="status status--{p["status"]}">{STATUS[p["status"]]}</span>'
+
+
+def card_links(p: dict) -> str:
+    L, out = p["links"], []
+    out.append(f'<a href="/projects/{p["slug"]}/" aria-label="How {esc(p["name"])} works">How it works</a>')
     if L.get("live"):
-        label = p.get("cta") or "Visit"
-        btn.append(f'<a class="pj-btn pj-btn--primary" href="{esc(L["live"])}" target="_blank" rel="noopener">{esc(label)} <span aria-hidden="true">→</span><span class="sr-only"> (opens in a new tab)</span></a>')
-    if L.get("store"):
-        btn.append(f'<a class="pj-btn" href="{esc(L["store"])}" target="_blank" rel="noopener">Google Play <span aria-hidden="true">↗</span></a>')
+        out.append(ext(L["live"], p.get("cta", "Open it")))
     if L.get("code"):
-        btn.append(f'<a class="pj-btn" href="{esc(L["code"])}" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>')
-    if not btn and L.get("note"):
-        btn.append(f'<span class="pj-note">{esc(L["note"])}</span>')
-    note = f'<p class="pj-linknote">{esc(L["note"])}</p>' if L.get("live") and L.get("note") else ""
-    fam = family_link(p, by_slug)
-    hero_media = media_block(p, size="hero", eager=True)
+        out.append(ext(L["code"], "Code"))
+    if p.get("cost_model") and (ROOT / "data" / "cost.json").exists():
+        out.append(f'<a href="/projects/{p["slug"]}/#cost">What does it cost to run?</a>')
+    return f'<p class="links">{"".join(out)}</p>'
 
-    def nav_card(q, label):
-        return (f'<a class="pj-pn" href="{page_url(q)}" style="--project-hue:{q["hue"]}"><span class="pj-pn-label">{label}</span>'
-                f'<span class="pj-pn-name">{esc(q["name"])}</span><span class="pj-pn-hook">{esc(q["hook"])}</span></a>')
 
-    prevnext = ""
-    if len(pages) > 1:
-        prevnext = (f'<nav class="pj-prevnext container" aria-label="More projects">{nav_card(prev_p, "← Previous project")}'
-                    f'{nav_card(next_p, "Next project →")}</nav>')
+def project_cards(projects: list[dict]) -> str:
+    def card(p: dict) -> str:
+        return (f'<article class="project project--{p["tile"]}">\n'
+                f'{media(p, name="pj-" + p["slug"])}\n'
+                f'<div class="project-text"><h3><a class="stretch" href="/projects/{p["slug"]}/">{esc(p["name"])}</a></h3>'
+                f'{status_html(p)}<p>{esc(p["hook"])}</p>{card_links(p)}</div>\n</article>')
 
+    out = [card(p) for p in projects if p["tile"] == "lead"]
+    side = [card(p) for p in projects if p["tile"] == "side"]
+    if side:
+        out.append('<div class="project-pair">\n' + "\n".join(side) + "\n</div>")
+    also = [f'<a href="/projects/{p["slug"]}/">{esc(p["name"])}</a>' for p in projects if p["tile"] == "also"]
+    if also:
+        out.append(f'<p class="also">Also built: {", ".join(also)}, a Vedic astrology chart tool.</p>')
+    return "\n".join(out)
+
+
+def quotes_html(work: dict) -> str:
+    """Up to two recommendations, only with confirmed permission. Empty string means no section."""
+    ok = [q for q in work.get("recommendations", []) if q.get("permission") is True and q.get("quote") and q.get("name")][:2]
+    if not ok:
+        return ""
+    items = "".join(
+        f'<figure class="quote"><blockquote><p>{esc(q["quote"])}</p></blockquote>'
+        f'<figcaption>{esc(q["name"])}{", " + esc(q["role"]) if q.get("role") else ""}</figcaption></figure>'
+        for q in ok)
+    return f'<section class="section wrap quotes" aria-labelledby="quotesHeading"><h2 id="quotesHeading">What people I\'ve worked with say</h2><div class="quote-grid">{items}</div></section>'
+
+
+# --------------------------------------------------------------------------- page shell
+THEME_BOOT = ("<script>document.documentElement.classList.add('js');"
+              "try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>")
+
+SUN_MOON = ('<svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/>'
+            '<path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>'
+            '<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>')
+
+
+def head(title: str, desc: str, path: str, og: str, og_alt: str, *, og_type: str = "article", extra: str = "") -> str:
+    url = SITE + path
+    canonical = f'<link rel="canonical" href="{url}">\n' if path else ""
     return f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#05070b">
+<meta name="theme-color" content="#F5F7FA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1530" media="(prefers-color-scheme: dark)">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
-<link rel="canonical" href="{url}">
-<meta property="og:type" content="article">
+{canonical}<meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="{AUTHOR}">
-<meta property="og:title" content="{esc(p['name'])} — a project by {AUTHOR}">
+<meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{og}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{esc(resolved[0]['alt'] if resolved else p['name'])}">
+<meta property="og:image:alt" content="{esc(og_alt)}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{esc(title)}">
-<meta name="twitter:description" content="{esc(desc)}">
-<meta name="twitter:image" content="{og}">
 <link rel="icon" type="image/png" sizes="256x256" href="/assets/favicon-emblem.png">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+{THEME_BOOT}
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/projects.css">
-</head>
-<body class="pj-page">
-<a class="pj-skip" href="#main">Skip to content</a>
-<header class="pj-nav">
-  <div class="pj-nav-inner">
-    <a href="/" class="logo" aria-label="Jaiwant Bhushan, home"><img src="/assets/logo-emblem.png" alt="" class="logo-mark" width="34" height="34"><span class="logo-word">Jaiwant<span class="logo-dot">.</span></span></a>
-    <nav class="pj-nav-links" aria-label="Site"><a href="/#built">All projects</a><a href="/#contact" class="nav-cta">Get in touch</a></nav>
+{extra}</head>"""
+
+
+def site_header() -> str:
+    return f"""<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="/"><img src="/assets/logo-emblem.png" alt="" width="32" height="32">Jaiwant<span class="sr-only"> Bhushan, home</span></a>
+    <nav class="nav" id="navMenu" aria-label="Main">
+      <ul><li><a href="/#work">Work</a></li><li><a href="/#built">Built</a></li><li><a href="/#background">Background</a></li><li><a href="/#contact">Contact</a></li></ul>
+    </nav>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch between light and dark">{SUN_MOON}</button>
+    <a class="btn btn-small" href="/assets/resume.pdf" download>Résumé</a>
+    <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navMenu"><span></span></button>
   </div>
-</header>
-<main id="main">
-  <section class="pj-hero container" style="--project-hue:{p['hue']}">
-    <a class="pj-back" href="/#built"><span aria-hidden="true">←</span> All projects</a>
-    <div class="pj-hero-grid">
-      <div class="pj-hero-copy pj-fade">
-        <div class="pj-meta">{pill(p)}{fam}</div>
-        <h1>{esc(p['name'])}</h1>
-        <p class="pj-hero-hook">{esc(p['hook'])}</p>
-        {facts_html(p)}
-        {chips_html(p, 6)}
-        <div class="pj-actions">{"".join(btn)}</div>
-        {note}
-      </div>
-      <div class="pj-hero-media pj-fade">{hero_media}</div>
-    </div>
-  </section>
+</header>"""
+
+
+def site_footer(note: str) -> str:
+    return f"""<footer class="site-foot wrap">
+  <p>{esc(note)}</p>
+  <p class="links">{ext(LINKEDIN, "LinkedIn")}{ext(GITHUB, "GitHub")}{ext(SOUNDCLOUD, "SoundCloud")}</p>
+</footer>"""
+
+
+def section(heading: str, body: str, *, anchor: str = "", cls: str = "") -> str:
+    a = f' id="{anchor}"' if anchor else ""
+    return f'<section class="doc-sec {cls}"{a}><h2>{esc(heading)}</h2>{body}</section>'
+
+
+def pager(items: list[tuple[str, str]], label: str) -> str:
+    links = "".join(f'<a href="{url}">{esc(text)}</a>' for url, text in items)
+    return f'<nav class="pager" aria-label="{label}">{links}</nav>'
+
+
+# --------------------------------------------------------------------------- client case pages
+def case_page(c: dict, cases: list[dict]) -> str:
+    facts = [("Client", c.get("client")), ("My role", c.get("role")), ("Team", c.get("team")),
+             ("Dates", c.get("dates")), ("Outcome", c.get("outcome"))]
+    summary = "".join(f"<div><dt>{k}</dt><dd>{esc(v)}</dd></div>" for k, v in facts if v)
+    fig = diagram(c["slug"])
+
+    parts = []
+    if c.get("situation"):
+        parts.append(section(c["situation_heading"], "".join(f"<p>{esc(x)}</p>" for x in c["situation"])))
+    if fig:
+        parts.append(section(c["diagram_heading"],
+                             f'<figure class="doc-figure" style="view-transition-name:wk-{c["slug"]}">{fig}'
+                             f'<figcaption>{esc(c["diagram_caption"])}</figcaption></figure>'))
+    if c.get("did"):
+        parts.append(section(c["did_heading"], ul(c["did"])))
+    if c.get("team_did"):
+        parts.append(section("What the rest of the team did", ul(c["team_did"])))
+    for j in c.get("judgement", []):
+        body = ul(j["options"]) if j.get("options") else ""
+        body += f'<p><strong>What we chose.</strong> {esc(j["chose"])}</p><p><strong>Why.</strong> {esc(j["why"])}</p>'
+        parts.append(section(j["question"], body))
+    if c.get("led_to"):
+        parts.append(section("What the work led to", f'<p>{esc(c["led_to"])}</p>'))
+    if c.get("differently"):
+        parts.append(section("What I would do differently", f'<p>{esc(c["differently"])}</p>'))
+
+    others = [(f"/work/{o['slug']}/", f"Next case: {o['title']}") for o in cases if o is not c][:1]
+    title = f"{c['title']} | {AUTHOR}"
+    og_file = ROOT / "assets" / "work" / f"{c['slug']}.jpg"
+    og = f"{SITE}/assets/work/{c['slug']}.jpg" if og_file.exists() else f"{SITE}/assets/og-home.jpg"
+    path = f"/work/{c['slug']}/"
+    return f"""{head(title, c["description"], path, og, c["title"])}
+<body>
+{site_header()}
+<main id="main" class="wrap doc">
+  <p class="back"><a href="/#work">All client work</a></p>
+  <h1>{esc(c["title"])}</h1>
+  <dl class="summary">{summary}</dl>
   {"".join(parts)}
-  {prevnext}
+  {pager(others + [("/#contact", "Ask me about this work")], "More")}
 </main>
-<footer class="pj-footer container">
-  <p>© 2026 {AUTHOR}. A personal project, unrelated to my day job. Technology logos by <a href="https://simpleicons.org" target="_blank" rel="noopener">Simple Icons</a> (CC0); trademarks belong to their owners.</p>
-  <p><a href="/">jaiwant.com</a> · <a href="/#contact">Get in touch</a></p>
-</footer>
-<dialog class="pj-lightbox" id="pjLightbox" aria-label="Screenshot viewer">
-  <div class="pj-lb-inner">
-    <button type="button" class="pj-lb-btn pj-lb-close" id="pjLbClose" aria-label="Close viewer">✕</button>
-    <button type="button" class="pj-lb-btn pj-lb-prev" id="pjLbPrev" aria-label="Previous screenshot">‹</button>
-    <figure><img id="pjLbImg" alt="" decoding="async"><figcaption id="pjLbCap"></figcaption></figure>
-    <button type="button" class="pj-lb-btn pj-lb-next" id="pjLbNext" aria-label="Next screenshot">›</button>
+{site_footer("Client names and details are left out on purpose.")}
+<script src="/js/main.js" defer></script>
+</body>
+</html>
+"""
+
+
+# --------------------------------------------------------------------------- cost model
+def cost_section(cost: dict) -> str:
+    prov, server, a = cost["provider"], cost["server"], cost["assume"]
+    drivers = "".join(
+        f'<label><input type="radio" name="drivers" value="{n}"{" checked" if n == a["default_drivers"] else ""}><span>{n:,}</span></label>'
+        for n in a["driver_options"])
+    plans = "".join(
+        f"<tr><th scope=\"row\">{esc(pl['name'])}</th><td>${pl['fee']}</td><td>{pl['minutes']:,}</td>"
+        f"<td>{'$' + format(pl['per_min'], '.4f') if pl['per_min'] else 'No extra allowed'}</td>"
+        f"<td>{pl['gb']:,} GB</td><td>{'$' + format(pl['per_gb'], '.2f') if pl['per_gb'] else 'No extra allowed'}</td>"
+        f"<td>{pl['concurrent']:,}</td></tr>" for pl in prov["plans"])
+    notes = [
+        f"A month is {a['days']} days.",
+        "A provider bills for every minute a driver is connected to a room, whether they are talking or listening.",
+        f"Each connected phone receives about {a['kbps']} kilobits of audio a second.",
+        f"The day's use is packed into {a['busy_hours']} busy hours, which sets how many are connected at once.",
+        f"One server handles {server['capacity']} connected drivers. This is my cautious estimate from LiveKit's published audio test, not a test of my own.",
+        f"The server is a {server['name']} at ${server['fee']} a month, with {server['gb']:,} GiB of outgoing data included, then ${server['per_gb']:.2f} per GiB.",
+        "Not counted: my own time, text messages for sign-in codes, the app's database, taxes, and the extra pieces needed to join several servers together.",
+    ]
+    sources = "".join(f'<li>{ext(s["url"], s["label"])}</li>' for s in cost["sources"])
+    data = json.dumps(cost).replace("</", "<\\/")
+    return f"""<section class="doc-sec cost" id="cost" aria-labelledby="costHeading">
+<h2 id="costHeading">What does a free voice app cost to run?</h2>
+<p>A voice room costs money for every minute people spend in it. Pick the size of the app and compare two ways of paying: a provider that charges by the minute ({esc(prov["name"])}), or my own server running the same open-source software.</p>
+<noscript><p><strong>The calculator needs JavaScript.</strong> The assumptions and prices are listed below.</p></noscript>
+<form class="cost-form" id="costForm">
+  <fieldset><legend>Daily drivers</legend><div class="choices">{drivers}</div></fieldset>
+  <label class="slider" for="costMins">Minutes each driver spends in a voice room per day: <output id="costMinsOut" for="costMins">{a["default_minutes"]}</output></label>
+  <input type="range" id="costMins" name="minutes" min="5" max="240" step="5" value="{a["default_minutes"]}">
+</form>
+<div class="cost-results" aria-live="polite">
+  <div><h3>Paying a provider by the minute</h3><p class="cost-num" id="costProv">–</p><p class="cost-detail" id="costProvDetail"></p></div>
+  <div><h3>Running my own server</h3><p class="cost-num" id="costOwn">–</p><p class="cost-detail" id="costOwnDetail"></p></div>
+</div>
+<p class="cost-cross" id="costCross" aria-live="polite"></p>
+<details class="cost-assume">
+  <summary>Every assumption and price behind these numbers</summary>
+  {ul(notes)}
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Provider plans"><table>
+    <caption>{esc(prov["name"])} plans, in US dollars</caption>
+    <thead><tr><th scope="col">Plan</th><th scope="col">Per month</th><th scope="col">Minutes included</th><th scope="col">Each extra minute</th><th scope="col">Data included</th><th scope="col">Each extra GB</th><th scope="col">Connected at once</th></tr></thead>
+    <tbody>{plans}</tbody>
+  </table></div>
+  <p>Prices checked on {esc(cost["checked"])} on the providers' own pages:</p>
+  <ul class="list">{sources}</ul>
+</details>
+<script type="application/json" id="costData">{data}</script>
+</section>"""
+
+
+# --------------------------------------------------------------------------- project pages
+def arch_html(p: dict) -> str:
+    out = []
+    for lane in p.get("architecture", []):
+        nodes = "".join(f'<li><strong>{esc(n["label"])}</strong><span>{esc(n.get("note", ""))}</span></li>' for n in lane["nodes"])
+        out.append(f'<h3>{esc(lane["title"])}</h3><ol class="flow">{nodes}</ol>')
+    return "".join(out)
+
+
+def project_page(p: dict, projects: list[dict], cost: dict | None) -> str:
+    name, L = p["name"], p["links"]
+    by_slug = {q["slug"]: q for q in projects}
+    path = f"/projects/{p['slug']}/"
+    ims = images_of(p)
+
+    facts = [("Status", STATUS[p["status"]]), ("My role", p.get("role")), ("Time taken", p.get("duration"))]
+    facts += [(f["k"], f["v"]) for f in p.get("facts", [])]
+    facts.append(("Built with", ", ".join(p.get("stack", []))))
+    summary = "".join(f"<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>" for k, v in facts if v)
+
+    actions = []
+    if L.get("live"):
+        actions.append(ext(L["live"], p.get("cta", "Open it"), "btn btn-primary"))
+    if L.get("code"):
+        actions.append(ext(L["code"], "Read the code", "btn"))
+    fam = p.get("family")
+    if fam and fam.get("with") in by_slug:
+        actions.append(f'<a class="btn" href="/projects/{fam["with"]}/">{esc(fam["label"])}</a>')
+    act = f'<p class="actions">{"".join(actions)}</p>' if actions else ""
+    note = f'<p class="note">{esc(L["note"])}</p>' if L.get("note") else ""
+
+    parts = []
+    if p.get("problem"):
+        parts.append(section(f"Why {name} exists", f'<p>{esc(p["problem"])}</p>'))
+    if p.get("built"):
+        parts.append(section(f"What {name} does today", ul(p["built"])))
+    if p.get("architecture"):
+        parts.append(section(f"How {name} fits together", arch_html(p)))
+    if p.get("cost_model") and cost:
+        parts.append(cost_section(cost))
+    if p.get("decisions"):
+        parts.append(section("Choices I made, and why", ul(p["decisions"])))
+    if p.get("learned"):
+        parts.append(section(f"What I learned from {name}", ul(p["learned"])))
+    if ims:
+        shots = []
+        for n, im in enumerate(ims):
+            cap = f"<span>{esc(im['caption'])}</span>" if im["caption"] else ""
+            shots.append(
+                f'<li><button type="button" class="shot shot--{im["frame"]}" data-full="{esc(im["max"])}" data-alt="{esc(im["alt"])}" '
+                f'data-caption="{esc(im["caption"])}" aria-label="Enlarge screenshot {n + 1} of {len(ims)}: {esc(im["caption"] or im["alt"])}">'
+                f'{img_tag(im, "(max-width: 760px) 44vw, 260px")}{cap}</button></li>')
+        parts.append(section(f"{name} on screen", f'<ul class="gallery">{"".join(shots)}</ul>'))
+    if p.get("next"):
+        parts.append(section(f"What I'm adding to {name} next", ul(p["next"])))
+
+    i = projects.index(p)
+    others = [(f"/projects/{q['slug']}/", f"Next project: {q['name']}") for q in [projects[(i + 1) % len(projects)]]]
+    og_file = ROOT / "assets" / "projects" / p["slug"] / "og.jpg"
+    og = f"{SITE}/assets/projects/{p['slug']}/og.jpg" if og_file.exists() else f"{SITE}/assets/og-home.jpg"
+    desc = p["hook"] if len(p["hook"]) <= 155 else p["hook"][:152].rstrip() + "…"
+    scripts = '<script src="/js/main.js" defer></script>\n<script src="/js/projects.js" defer></script>'
+    if p.get("cost_model") and cost:
+        scripts += '\n<script src="/js/cost.js" defer></script>'
+    return f"""{head(f"{name} | {AUTHOR}", desc, path, og, ims[0]["alt"] if ims else name)}
+<body>
+{site_header()}
+<main id="main" class="wrap doc">
+  <p class="back"><a href="/#built">All projects</a></p>
+  <h1>{esc(name)}</h1>
+  <p class="standfirst">{esc(p["hook"])}</p>
+  {act}{note}
+  <div class="doc-media">{media(p, eager=True, name="pj-" + p["slug"])}</div>
+  <dl class="summary">{summary}</dl>
+  {"".join(parts)}
+  {pager(others + [("/#contact", "Ask me about it")], "More projects")}
+</main>
+{site_footer("A personal project, separate from my job.")}
+<dialog class="lightbox" id="lightbox" aria-label="Screenshot viewer">
+  <div class="lb-inner">
+    <button type="button" class="lb-btn lb-close" id="lbClose" aria-label="Close viewer">✕</button>
+    <button type="button" class="lb-btn lb-prev" id="lbPrev" aria-label="Previous screenshot">‹</button>
+    <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+    <button type="button" class="lb-btn lb-next" id="lbNext" aria-label="Next screenshot">›</button>
   </div>
 </dialog>
-<script src="/js/projects.js" defer></script>
+{scripts}
+</body>
+</html>
+"""
+
+
+def not_found_page() -> str:
+    return f"""{head(f"Page not found | {AUTHOR}", "This page does not exist on jaiwant.com.", "", f"{SITE}/assets/og-home.jpg", AUTHOR, og_type="website", extra='<meta name="robots" content="noindex">' + chr(10))}
+<body>
+{site_header()}
+<main id="main" class="wrap doc">
+  <h1>That page isn't here</h1>
+  <p class="standfirst">The address may have changed, or it was typed wrong.</p>
+  <p class="actions"><a class="btn btn-primary" href="/">Go to the home page</a><a class="btn" href="/#work">See my client work</a></p>
+</main>
+{site_footer(f"© {dt.date.today().year} {AUTHOR}")}
+<script src="/js/main.js" defer></script>
 </body>
 </html>
 """
@@ -486,35 +490,38 @@ def inject(text: str, name: str, payload: str) -> str:
 
 
 def main() -> None:
-    projects = load()
-    text = INDEX.read_text(encoding="utf-8")
-    text = inject(text, "PROJECTS", section_html(projects))
-    text = inject(text, "BUILD-BADGE", hero_badge(projects))
-    text = inject(text, "TOOLS", tools_html(TOOLS))
-    INDEX.write_text(text, encoding="utf-8", newline="\n")
-
-    made = []
+    projects = sorted(read_json("projects.json", {})["projects"], key=lambda p: p.get("order", 999))
     for p in projects:
-        if not has_page(p):
-            continue
-        out = ROOT / "projects" / p["slug"] / "index.html"
-        out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(page_html(p, projects), encoding="utf-8", newline="\n")
-        made.append(p["slug"])
+        p.setdefault("links", {})
+        p.setdefault("tile", "side")
+    work = read_json("work.json", {"cases": []})
+    cost = read_json("cost.json", None)
+
+    index = ROOT / "index.html"
+    text = index.read_text(encoding="utf-8")
+    text = inject(text, "PHOTO", photo_html())
+    text = inject(text, "WORK", work_cards(work))
+    text = inject(text, "PROJECTS", project_cards(projects))
+    text = inject(text, "QUOTES", quotes_html(work))
+    write(index, text)
+
+    paths = ["/"]
+    cases = work.get("cases", [])
+    for c in cases:
+        write(ROOT / "work" / c["slug"] / "index.html", case_page(c, cases))
+        paths.append(f"/work/{c['slug']}/")
+    for p in projects:
+        write(ROOT / "projects" / p["slug"] / "index.html", project_page(p, projects, cost))
+        paths.append(f"/projects/{p['slug']}/")
+    write(ROOT / "404.html", not_found_page())
 
     today = dt.date.today().isoformat()
-    urls = [f"{SITE}/"] + [f"{SITE}/projects/{s}/" for s in made]
-    sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    for u in urls:
-        sm.append(f"  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>")
-    sm.append("</urlset>")
-    (ROOT / "sitemap.xml").write_text("\n".join(sm) + "\n", encoding="utf-8", newline="\n")
-    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8", newline="\n")
-    nj = ROOT / ".nojekyll"
-    if not nj.exists():
-        nj.write_text("", encoding="utf-8")
-
-    print(f"Built {len(projects)} tiles, {len(made)} case-study pages: {', '.join(made)}")
+    urls = "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{today}</lastmod></url>\n" for u in paths)
+    write(ROOT / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n'
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n")
+    write(ROOT / "robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+    (ROOT / ".nojekyll").touch()
+    print(f"Built {len(cases)} case pages, {len(projects)} project pages, 404.html and sitemap ({len(paths)} addresses)")
 
 
 if __name__ == "__main__":

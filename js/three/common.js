@@ -64,16 +64,3 @@ export function createStage(host, { fov = 30, onFrame, onResize, onTheme } = {})
 
   return { renderer, scene, camera, size, draw, place };
 }
-
-/* Sideways dragging turns a scene. Up and down still scrolls the page. */
-export function dragTurn(host, turn) {
-  let x = null;
-  host.style.touchAction = 'pan-y';
-  host.addEventListener('pointerdown', (e) => { x = e.clientX; });
-  window.addEventListener('pointermove', (e) => {
-    if (x === null) return;
-    turn(e.clientX - x);
-    x = e.clientX;
-  });
-  ['pointerup', 'pointercancel'].forEach((type) => window.addEventListener(type, () => { x = null; }));
-}

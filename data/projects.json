@@ -1,5 +1,5 @@
 {
-  "_readme": "Single source of truth for 'Things I've built' and the /projects/<slug>/ pages. Edit this file, then run: python scripts/build_projects.py. Fields: slug, name, hook, status (live|early|building|private), tile (lead = large card | side = smaller card | also = one-line 'Also built' link), frame (phone|browser), order, links{live,code,store,note}, cta, stack[], facts[{k,v}], family{label,with}, screenshots[{src (path WITHOUT extension; the build resolves -WxH.webp variants), alt, frame, caption}], capture[{name,url,viewports[desktop|mobile],steps[]}], problem, role, duration, built[], architecture (lanes {title,nodes[{label,note}]}), decisions[], learned[], next[], cost_model (true = show data/cost.json). Leave role, duration and learned out until they are true; nothing is shown for an empty field.",
+  "_readme": "Single source of truth for 'Things I've built' and the /projects/<slug>/ pages. Edit this file, then run: python scripts/build_projects.py. Keep these pages short: what the product is for and what someone can do with it, not pricing, hosting or architecture. Fields: slug, name, hook, status (live|early|building|private), tile (lead = large card | side = smaller card | also = one-line 'Also built' link), frame (phone|browser), order, links{live,code,store,note}, cta, facts[{k,v}], family{label,with}, screenshots[{src (path WITHOUT extension; the build resolves -WxH.webp variants), alt, frame, caption}], capture[{name,url,viewports[desktop|mobile],steps[]}], problem, role, duration, built[], learned[], next[]. Leave role, duration and learned out until they are true; nothing is shown for an empty field.",
   "projects": [
     {
       "slug": "steering-club",
@@ -18,15 +18,8 @@
         "live": "https://app.steeringclub.com",
         "code": "",
         "store": "",
-        "note": "steeringclub.com is a coming-soon page. The working web app is at app.steeringclub.com."
+        "note": ""
       },
-      "stack": [
-        "Firebase",
-        "LiveKit",
-        "WebRTC",
-        "Android",
-        "DigitalOcean"
-      ],
       "facts": [
         {
           "k": "Room size",
@@ -215,56 +208,12 @@
         "Sign-in with a phone number and a one-time code, then a list of voice rooms by location, each showing how many drivers are in it",
         "Rooms of 12 to 15 people with an open microphone and a simple mute button, not push-to-talk",
         "Community moderation: when enough people mute someone, the whole room stops hearing them",
-        "A native Android app, plus a web version so iPhone users can join",
-        "Voice runs on my own server in Bangalore, using LiveKit (open-source software for live audio)"
-      ],
-      "architecture": [
-        {
-          "title": "Signing in and finding a room",
-          "nodes": [
-            {
-              "label": "Driver's phone",
-              "note": "Android app or web"
-            },
-            {
-              "label": "Firebase sign-in",
-              "note": "one-time code by text"
-            },
-            {
-              "label": "Firebase database",
-              "note": "rooms and driver counts"
-            }
-          ]
-        },
-        {
-          "title": "Talking",
-          "nodes": [
-            {
-              "label": "Driver's phone",
-              "note": "microphone"
-            },
-            {
-              "label": "My LiveKit server",
-              "note": "Bangalore"
-            },
-            {
-              "label": "Everyone in the room",
-              "note": "12 to 15 people"
-            }
-          ]
-        }
-      ],
-      "decisions": [
-        "I run the voice server myself instead of paying a provider for every minute. A voice app's bill grows with every minute people spend talking, so I took on running a server to keep that bill predictable.",
-        "Spending caps and off switches from the first day, so a free app run by one person cannot produce a surprise cloud bill.",
-        "Designed with running costs in mind, from 10 daily drivers to 10,000.",
-        "Words and steps a driver already knows: plain terms, phone-number sign-in, and a microphone you can switch off with one tap."
+        "A native Android app, plus a web version so iPhone users can join"
       ],
       "next": [
-        "A proper front page on steeringclub.com, which is a coming-soon page today",
+        "A proper front page on steeringclub.com",
         "Adjusting room sizes and the number of mutes needed to silence someone, with real drivers"
-      ],
-      "cost_model": true
+      ]
     },
     {
       "slug": "on-duty-club",
@@ -284,13 +233,6 @@
         "store": "",
         "note": ""
       },
-      "stack": [
-        "Next.js",
-        "TypeScript",
-        "Tailwind",
-        "Firestore",
-        "Firebase App Hosting"
-      ],
       "facts": [],
       "screenshots": [
         {
@@ -323,32 +265,8 @@
         "A crew directory, and a choice of who sees each part of your profile",
         "Downloading or deleting your data at any time",
         "A port lookup from a public US government list",
-        "A safety page: warning signs of fake recruitment agencies, how to check a licence, and free help lines"
-      ],
-      "architecture": [
-        {
-          "title": "How a page is served",
-          "nodes": [
-            {
-              "label": "Member's browser",
-              "note": "light pages"
-            },
-            {
-              "label": "Next.js server",
-              "note": "Firebase App Hosting"
-            },
-            {
-              "label": "Cloud Firestore",
-              "note": "database, Singapore"
-            }
-          ]
-        }
-      ],
-      "decisions": [
-        "Your current ship is private by default, and you choose who sees the rest.",
-        "No passport or seafarer document numbers are ever asked for.",
-        "Light pages with no heavy images or video, so the site works on weak ship internet.",
-        "Free for seafarers, with no way for anyone to pay to reach recruiters ahead of others."
+        "A safety page: warning signs of fake recruitment agencies, how to check a licence, and free help lines",
+        "Your current ship stays private unless you choose to share it, and passport numbers are never asked for"
       ],
       "next": [
         "Checking a recruitment agency's licence number against the official list",
@@ -360,7 +278,7 @@
     {
       "slug": "snatch",
       "name": "SNATCH!",
-      "hook": "A two-player arcade game in your browser. No install, no sign-up and no game server.",
+      "hook": "A two-player arcade game in your browser. No install and no sign-up.",
       "status": "live",
       "tile": "side",
       "frame": "browser",
@@ -372,12 +290,6 @@
         "store": "",
         "note": ""
       },
-      "stack": [
-        "TypeScript",
-        "Phaser 3",
-        "WebRTC",
-        "Vite"
-      ],
       "facts": [
         {
           "k": "Players",
@@ -412,57 +324,15 @@
           ]
         }
       ],
-      "problem": "The aim was a game two friends can start in seconds: no sign-up, no install, and no game server to run or pay for.",
+      "problem": "The aim was a game two friends can start in seconds, with no sign-up and no install.",
       "built": [
         "A one-against-one duel: grab the token, carry it to your own gate, and knock it loose from the other player",
         "Private rooms by six-character code or invite link, and a list of open rooms",
         "Keyboard controls on a computer, a thumb stick and dash button on a phone",
-        "Voice chat over the same direct connection as the game"
-      ],
-      "architecture": [
-        {
-          "title": "During a match",
-          "nodes": [
-            {
-              "label": "Host's browser",
-              "note": "runs the official game"
-            },
-            {
-              "label": "Direct link (WebRTC)",
-              "note": "browser to browser"
-            },
-            {
-              "label": "Guest's browser",
-              "note": "sends only moves"
-            }
-          ]
-        },
-        {
-          "title": "Getting connected",
-          "nodes": [
-            {
-              "label": "Static website",
-              "note": "GitHub Pages"
-            },
-            {
-              "label": "Public relays",
-              "note": "help the two find each other"
-            },
-            {
-              "label": "Direct link",
-              "note": "game and voice"
-            }
-          ]
-        }
-      ],
-      "decisions": [
-        "The two browsers connect to each other, and one of them keeps the official score. There is nothing to run or pay for, but that player gets a slightly faster response.",
-        "No accounts and no database. Scores stay on the device, which suits a game between friends.",
-        "Moves are checked, but there is no real anti-cheat. That is acceptable between friends and would not be for ranked play.",
-        "Some pairs of networks cannot connect directly. The game says so instead of failing silently."
+        "Voice chat with the other player"
       ],
       "next": [
-        "A relay server option for networks where a direct connection fails"
+        "Making matches connect on the networks where they currently fail"
       ]
     },
     {
@@ -480,11 +350,6 @@
         "note": "Screenshots only",
         "display_url": "localhost:8764"
       },
-      "stack": [
-        "Python",
-        "Swiss Ephemeris",
-        "JavaScript"
-      ],
       "facts": [
         {
           "k": "Chart types",
@@ -548,31 +413,6 @@
         "The calendar details at birth and planetary combinations, each saying why it is present, partial or absent",
         "Planetary periods you can open level by level, with the scoring tables explained as you use them",
         "Runs entirely on one computer, so birth data never leaves it"
-      ],
-      "architecture": [
-        {
-          "title": "Everything stays local",
-          "nodes": [
-            {
-              "label": "Browser UI",
-              "note": "charts and explanations"
-            },
-            {
-              "label": "Local Python server",
-              "note": "listens on this computer only"
-            },
-            {
-              "label": "Swiss Ephemeris",
-              "note": "planetary positions"
-            }
-          ]
-        }
-      ],
-      "decisions": [
-        "One source instead of a blend. Fewer features, but every number can be traced.",
-        "Every card shows its reasoning, so a result can be checked by hand.",
-        "Local only: no account and no server holding anyone's birth details.",
-        "Hand-worked examples are kept as tests, so a change that breaks a known answer is caught."
       ],
       "next": [
         "An Android tablet version that works fully offline, in progress"

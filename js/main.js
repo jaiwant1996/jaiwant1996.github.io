@@ -40,8 +40,6 @@
     head.appendChild(bar);
 
     var navLinks = document.querySelectorAll('#navMenu a');
-    var toc = document.querySelector('.toc ul');
-    var tocLinks = document.querySelectorAll('.toc a');
     var path = window.location.pathname;
     var area = path.indexOf('/work/') === 0 ? 'work' : path.indexOf('/projects/') === 0 ? 'built' : '';
 
@@ -51,7 +49,6 @@
         var was = a.hasAttribute('aria-current');
         if (on && !was) {
           a.setAttribute('aria-current', 'true');
-          if (toc && toc.contains(a)) toc.scrollTo({ left: a.parentElement.offsetLeft - toc.offsetLeft - 8 });
         } else if (!on && was) {
           a.removeAttribute('aria-current');
         }
@@ -74,7 +71,6 @@
       head.classList.toggle('scrolled', window.scrollY > 8);
       var here = area || (path === '/' ? sectionAt('main section[id]') : '');
       mark(navLinks, here === 'skills' || here === 'outside' ? 'about' : here);
-      if (tocLinks.length) mark(tocLinks, sectionAt('main .doc-sec[id]'));
     };
     var queue = function () { if (!queued) { queued = true; window.requestAnimationFrame(update); } };
     window.addEventListener('scroll', queue, { passive: true });

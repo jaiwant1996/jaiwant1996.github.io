@@ -11,7 +11,6 @@ Standard library only. It:
       QUOTES    recommendations from data/work.json (nothing at all when there are none)
       METHOD, ABOUT, CAPS, BEYOND   the sections about you, from data/profile.json
   * writes /work/<slug>/, /projects/<slug>/, 404.html, sitemap.xml, robots.txt, .nojekyll
-  * adds the cost model (data/cost.json) to any project with "cost_model": true
 
 Never edit the marked blocks or the generated pages by hand: edit data/ and run this again.
 
@@ -162,13 +161,11 @@ def status_html(p: dict) -> str:
 
 def card_links(p: dict) -> str:
     L, out = p["links"], []
-    out.append(f'<a href="/projects/{p["slug"]}/" aria-label="How {esc(p["name"])} works">How it works</a>')
+    out.append(f'<a href="/projects/{p["slug"]}/" aria-label="About {esc(p["name"])}">About it</a>')
     if L.get("live"):
         out.append(ext(L["live"], p.get("cta", "Open it")))
     if L.get("code"):
         out.append(ext(L["code"], "Code"))
-    if p.get("cost_model") and (ROOT / "data" / "cost.json").exists():
-        out.append(f'<a href="/projects/{p["slug"]}/#cost">What does it cost to run?</a>')
     return f'<p class="links">{"".join(out)}</p>'
 
 
@@ -424,73 +421,8 @@ def case_page(c: dict, cases: list[dict]) -> str:
 """
 
 
-# --------------------------------------------------------------------------- cost model
-def cost_section(cost: dict) -> str:
-    prov, server, a = cost["provider"], cost["server"], cost["assume"]
-    drivers = "".join(
-        f'<label><input type="radio" name="drivers" value="{n}"{" checked" if n == a["default_drivers"] else ""}><span>{n:,}</span></label>'
-        for n in a["driver_options"])
-    plans = "".join(
-        f"<tr><th scope=\"row\">{esc(pl['name'])}</th><td>${pl['fee']}</td><td>{pl['minutes']:,}</td>"
-        f"<td>{'$' + format(pl['per_min'], '.4f') if pl['per_min'] else 'No extra allowed'}</td>"
-        f"<td>{pl['gb']:,} GB</td><td>{'$' + format(pl['per_gb'], '.2f') if pl['per_gb'] else 'No extra allowed'}</td>"
-        f"<td>{pl['concurrent']:,}</td></tr>" for pl in prov["plans"])
-    notes = [
-        f"A month is {a['days']} days.",
-        "A provider bills for every minute a driver is connected to a room, whether they are talking or listening.",
-        f"Each connected phone receives about {a['kbps']} kilobits of audio a second.",
-        f"The day's use is packed into {a['busy_hours']} busy hours, which sets how many are connected at once.",
-        f"One server handles {server['capacity']} connected drivers. This is an estimate, not a measured figure: LiveKit's published test has a 16-processor server sending audio to 3,000 listeners.",
-        f"The server is a {server['name']} at ${server['fee']} a month, with {server['gb']:,} GiB of outgoing data included, then ${server['per_gb']:.2f} per GiB.",
-        "Not counted: my own time, text messages for sign-in codes, the app's database, taxes, and the extra pieces needed to join several servers together.",
-    ]
-    sources = "".join(f'<li>{ext(s["url"], s["label"])}</li>' for s in cost["sources"])
-    data = json.dumps(cost).replace("</", "<\\/")
-    return f"""<section class="doc-sec cost" id="cost" aria-labelledby="costHeading" data-scene="cost">
-<h2 id="costHeading">What does a free voice app cost to run?</h2>
-<p>A voice room costs money for every minute people spend in it. Pick the size of the app and compare two ways of paying: a provider that charges by the minute ({esc(prov["name"])}), or my own server running the same open-source software.</p>
-<noscript><p><strong>The calculator needs JavaScript.</strong> The assumptions and prices are listed below.</p></noscript>
-<form class="cost-form" id="costForm">
-  <fieldset><legend>Daily drivers</legend><div class="choices">{drivers}</div></fieldset>
-  <label class="slider" for="costMins">Minutes each driver spends in a voice room per day: <output id="costMinsOut" for="costMins">{a["default_minutes"]}</output></label>
-  <input type="range" id="costMins" name="minutes" min="5" max="240" step="5" value="{a["default_minutes"]}">
-</form>
-<div class="cost-results" aria-live="polite">
-  <div><h3>Paying a provider by the minute</h3><p class="cost-num" id="costProv">–</p><p class="cost-detail" id="costProvDetail"></p></div>
-  <div><h3>Running my own server</h3><p class="cost-num" id="costOwn">–</p><p class="cost-detail" id="costOwnDetail"></p></div>
-</div>
-<p class="cost-cross" id="costCross" aria-live="polite"></p>
-<figure class="scene-cost" hidden>
-  <h3>The same comparison at every size</h3>
-  <div class="scene-3d"><div class="scene-host"></div><div class="scene-labels" aria-hidden="true"></div></div>
-  <p class="sr-only"></p>
-  <figcaption><span class="key key--prov"></span> Provider <span class="key key--own"></span> My own server. The numbers underneath are daily drivers. Tap a column to pick that size, or drag sideways to turn.</figcaption>
-</figure>
-<details class="cost-assume">
-  <summary>Every assumption and price behind these numbers</summary>
-  {ul(notes)}
-  <div class="table-scroll" tabindex="0" role="region" aria-label="Provider plans"><table>
-    <caption>{esc(prov["name"])} plans, in US dollars</caption>
-    <thead><tr><th scope="col">Plan</th><th scope="col">Per month</th><th scope="col">Minutes included</th><th scope="col">Each extra minute</th><th scope="col">Data included</th><th scope="col">Each extra GB</th><th scope="col">Connected at once</th></tr></thead>
-    <tbody>{plans}</tbody>
-  </table></div>
-  <p>Prices checked on {esc(cost["checked"])} on the providers' own pages:</p>
-  <ul class="list">{sources}</ul>
-</details>
-<script type="application/json" id="costData">{data}</script>
-</section>"""
-
-
 # --------------------------------------------------------------------------- project pages
-def arch_html(p: dict) -> str:
-    out = []
-    for lane in p.get("architecture", []):
-        nodes = "".join(f'<li><strong>{esc(n["label"])}</strong><span>{esc(n.get("note", ""))}</span></li>' for n in lane["nodes"])
-        out.append(f'<h3>{esc(lane["title"])}</h3><ol class="flow">{nodes}</ol>')
-    return "".join(out)
-
-
-def project_page(p: dict, projects: list[dict], cost: dict | None) -> str:
+def project_page(p: dict, projects: list[dict]) -> str:
     name, L = p["name"], p["links"]
     by_slug = {q["slug"]: q for q in projects}
     path = f"/projects/{p['slug']}/"
@@ -498,7 +430,6 @@ def project_page(p: dict, projects: list[dict], cost: dict | None) -> str:
 
     facts = [("Status", STATUS[p["status"]]), ("My role", p.get("role")), ("Time taken", p.get("duration"))]
     facts += [(f["k"], f["v"]) for f in p.get("facts", [])]
-    facts.append(("Built with", ", ".join(p.get("stack", []))))
     summary = "".join(f"<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>" for k, v in facts if v)
 
     actions = []
@@ -512,24 +443,13 @@ def project_page(p: dict, projects: list[dict], cost: dict | None) -> str:
     act = f'<p class="actions">{"".join(actions)}</p>' if actions else ""
     note = f'<p class="note">{esc(L["note"])}</p>' if L.get("note") else ""
 
-    parts, jumps = [], []
-
-    def add(anchor: str, label: str, html_block: str) -> None:
-        jumps.append(f'<li><a href="#{anchor}">{label}</a></li>')
-        parts.append(html_block)
-
+    parts = []
     if p.get("problem"):
-        add("why", "Why", section(f"Why {name} exists", f'<p>{esc(p["problem"])}</p>', anchor="why"))
+        parts.append(section(f"Why {name} exists", f'<p>{esc(p["problem"])}</p>'))
     if p.get("built"):
-        add("today", "What it does", section(f"What {name} does today", ul(p["built"]), anchor="today"))
-    if p.get("architecture"):
-        add("how", "How it works", section(f"How {name} fits together", arch_html(p), anchor="how"))
-    if p.get("cost_model") and cost:
-        add("cost", "Running cost", cost_section(cost))
-    if p.get("decisions"):
-        add("choices", "Choices", section("Choices I made, and why", ul(p["decisions"]), anchor="choices"))
+        parts.append(section(f"What you can do with {name}", ul(p["built"])))
     if p.get("learned"):
-        add("learned", "Lessons", section(f"What I learned from {name}", ul(p["learned"]), anchor="learned"))
+        parts.append(section(f"What I learned from {name}", ul(p["learned"])))
     if ims:
         shots = []
         for n, im in enumerate(ims):
@@ -538,10 +458,9 @@ def project_page(p: dict, projects: list[dict], cost: dict | None) -> str:
                 f'<li><button type="button" class="shot shot--{im["frame"]}" data-full="{esc(im["max"])}" data-alt="{esc(im["alt"])}" '
                 f'data-caption="{esc(im["caption"])}" aria-label="Enlarge screenshot {n + 1} of {len(ims)}: {esc(im["caption"] or im["alt"])}">'
                 f'{img_tag(im, "(max-width: 760px) 44vw, 260px")}{cap}</button></li>')
-        add("screens", "Screenshots", section(f"{name} on screen", f'<ul class="gallery">{"".join(shots)}</ul>', anchor="screens"))
+        parts.append(section(f"{name} on screen", f'<ul class="gallery">{"".join(shots)}</ul>'))
     if p.get("next"):
-        add("next", "What's next", section(f"What I'm adding to {name} next", ul(p["next"]), anchor="next"))
-    bar = f'<nav class="toc" aria-label="On this page"><ul>{"".join(jumps)}</ul></nav>' if len(jumps) > 3 else ""
+        parts.append(section(f"What I'm adding to {name} next", ul(p["next"])))
 
     i = projects.index(p)
     others = [(f"/projects/{q['slug']}/", f"Next project: {q['name']}") for q in [projects[(i + 1) % len(projects)]]]
@@ -549,8 +468,6 @@ def project_page(p: dict, projects: list[dict], cost: dict | None) -> str:
     og = f"{SITE}/assets/projects/{p['slug']}/og.jpg" if og_file.exists() else f"{SITE}/assets/og-home.jpg"
     desc = p["hook"] if len(p["hook"]) <= 155 else p["hook"][:152].rstrip() + "…"
     scripts = '<script src="/js/main.js" defer></script>\n<script src="/js/projects.js" defer></script>'
-    if p.get("cost_model") and cost:
-        scripts += '\n<script src="/js/cost.js" defer></script>\n<script src="/js/scenes.js" defer></script>'
     return f"""{head(f"{name} | {AUTHOR}", desc, path, og, ims[0]["alt"] if ims else name)}
 <body>
 {site_header()}
@@ -563,7 +480,6 @@ def project_page(p: dict, projects: list[dict], cost: dict | None) -> str:
   </div>
   <div class="doc-media">{media(p, eager=True, name="pj-" + p["slug"])}</div>
   <dl class="summary">{summary}</dl>
-  {bar}
   {"".join(parts)}
   {pager(others + [("/#contact", "Ask me about it")], "More projects")}
 </main>
@@ -614,7 +530,6 @@ def main() -> None:
         p.setdefault("links", {})
         p.setdefault("tile", "side")
     work = read_json("work.json", {"cases": []})
-    cost = read_json("cost.json", None)
 
     index = ROOT / "index.html"
     text = index.read_text(encoding="utf-8")
@@ -634,7 +549,7 @@ def main() -> None:
         write(ROOT / "work" / c["slug"] / "index.html", case_page(c, cases))
         paths.append(f"/work/{c['slug']}/")
     for p in projects:
-        write(ROOT / "projects" / p["slug"] / "index.html", project_page(p, projects, cost))
+        write(ROOT / "projects" / p["slug"] / "index.html", project_page(p, projects))
         paths.append(f"/projects/{p['slug']}/")
     write(ROOT / "404.html", not_found_page())
 

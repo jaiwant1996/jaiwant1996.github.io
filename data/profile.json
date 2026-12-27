@@ -32,10 +32,6 @@
     ],
     "also": [
       {
-        "title": "I test technical choices with numbers",
-        "html": "Why run my own voice server? The <a href=\"/projects/steering-club/#cost\">cost calculator</a> lets you change the figures and see when it is cheaper."
-      },
-      {
         "title": "I use AI tools, and check what they produce",
         "html": "I used AI coding tools to build all my products. One wrote most of the code for this site. I decided what goes on it, set the rules on what it may claim, and review it before it goes live."
       }
@@ -194,7 +190,7 @@
             ]
           },
           {
-            "name": "Live voice (LiveKit, WebRTC)",
+            "name": "Live voice chat",
             "in": [
               "products"
             ]
@@ -243,12 +239,6 @@
         "items": [
           {
             "name": "Taking an idea to a live app",
-            "in": [
-              "products"
-            ]
-          },
-          {
-            "name": "Weighing running costs",
             "in": [
               "products"
             ]

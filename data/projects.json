@@ -3,6 +3,7 @@
   "projects": [
     {
       "slug": "steering-club",
+      "role": "I run it on my own",
       "name": "Steering Club",
       "hook": "Voice rooms where India's auto, cab, bike-taxi and truck drivers can talk to each other while on duty.",
       "status": "early",

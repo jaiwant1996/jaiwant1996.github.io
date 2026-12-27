@@ -76,6 +76,24 @@
     el('costCross').textContent = text + ' The price of the saving is that I have to keep the server running myself.';
   }
 
+  /* The 3D chart (js/three/cost.js) listens for these numbers. */
+  function publish() {
+    var mins = Number(slider.value);
+    window.costState = {
+      mins: mins,
+      drivers: Number(form.querySelector('input[name="drivers"]:checked').value),
+      series: a.driver_options.map(function (n) {
+        var r = calculate(n, mins);
+        return { drivers: n, provider: r.provider ? r.provider.cost : null, own: r.own };
+      })
+    };
+    document.dispatchEvent(new CustomEvent('cost:update', { detail: window.costState }));
+  }
+
+  form.addEventListener('input', publish);
+  form.addEventListener('change', publish);
+  publish();
+
   form.addEventListener('input', update);
   form.addEventListener('change', update);
   form.addEventListener('submit', function (e) { e.preventDefault(); });

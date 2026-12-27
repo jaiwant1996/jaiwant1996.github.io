@@ -3,6 +3,7 @@
   "cases": [
     {
       "slug": "payments-review",
+      "flow": {"kind": "routes", "legend": "Gold: where I looked for gaps", "rows": [{"label": "Merchant payouts", "nodes": ["The bank", "The bank's systems", "Shops and businesses"], "mark": 1, "both": false}, {"label": "Revolving credit line", "nodes": ["Customer", "The bank's systems", "Credit limit"], "mark": 1, "both": true}, {"label": "Transfers in and out", "nodes": ["Other banks", "The bank's systems", "Customer accounts"], "mark": 1, "both": true}]},
       "title": "Finding the gaps in a bank's payment systems",
       "client": "A bank in Southeast Asia",
       "role": "",
@@ -34,6 +35,7 @@
     },
     {
       "slug": "lending-system-launch",
+      "flow": {"kind": "stages", "legend": "Gold: the stages I worked on", "stages": [{"title": "Requirements", "sub": "what the system must do", "mine": "I wrote parts"}, {"title": "Build", "sub": "the system is made"}, {"title": "User testing", "sub": "users try it before launch", "mine": "I supported it"}, {"title": "Pilot in branches", "sub": "a first, limited launch", "mine": "I was on site"}]},
       "title": "Taking a new lending system live in the branches",
       "client": "A microfinance lender in India",
       "role": "",

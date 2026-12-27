@@ -285,8 +285,13 @@ def case_page(c: dict, cases: list[dict]) -> str:
     if c.get("situation"):
         parts.append(section(c["situation_heading"], "".join(f"<p>{esc(x)}</p>" for x in c["situation"])))
     if fig:
+        scene = ""
+        if c.get("flow"):                              # 3D version, built by js/three/flow.js
+            flow_json = json.dumps(c["flow"], ensure_ascii=False).replace("</", "<\\/")
+            scene = f'<script type="application/json">{flow_json}</script>'
+        attr = ' data-scene="flow"' if scene else ""
         parts.append(section(c["diagram_heading"],
-                             f'<figure class="doc-figure" style="view-transition-name:wk-{c["slug"]}">{fig}'
+                             f'<figure class="doc-figure"{attr} style="view-transition-name:wk-{c["slug"]}">{fig}{scene}'
                              f'<figcaption>{esc(c["diagram_caption"])}</figcaption></figure>'))
     if c.get("did"):
         parts.append(section(c["did_heading"], ul(c["did"])))
@@ -320,6 +325,7 @@ def case_page(c: dict, cases: list[dict]) -> str:
 </main>
 {site_footer("Client names and details are left out on purpose.")}
 <script src="/js/main.js" defer></script>
+<script src="/js/scenes.js" defer></script>
 </body>
 </html>
 """
@@ -347,7 +353,7 @@ def cost_section(cost: dict) -> str:
     ]
     sources = "".join(f'<li>{ext(s["url"], s["label"])}</li>' for s in cost["sources"])
     data = json.dumps(cost).replace("</", "<\\/")
-    return f"""<section class="doc-sec cost" id="cost" aria-labelledby="costHeading">
+    return f"""<section class="doc-sec cost" id="cost" aria-labelledby="costHeading" data-scene="cost">
 <h2 id="costHeading">What does a free voice app cost to run?</h2>
 <p>A voice room costs money for every minute people spend in it. Pick the size of the app and compare two ways of paying: a provider that charges by the minute ({esc(prov["name"])}), or my own server running the same open-source software.</p>
 <noscript><p><strong>The calculator needs JavaScript.</strong> The assumptions and prices are listed below.</p></noscript>
@@ -361,6 +367,12 @@ def cost_section(cost: dict) -> str:
   <div><h3>Running my own server</h3><p class="cost-num" id="costOwn">–</p><p class="cost-detail" id="costOwnDetail"></p></div>
 </div>
 <p class="cost-cross" id="costCross" aria-live="polite"></p>
+<figure class="scene-cost" hidden>
+  <h3>The same comparison at every size</h3>
+  <div class="scene-3d"><div class="scene-host"></div><div class="scene-labels" aria-hidden="true"></div></div>
+  <p class="sr-only"></p>
+  <figcaption><span class="key key--prov"></span> Provider <span class="key key--own"></span> My own server. The numbers underneath are daily drivers. Tap a column to pick that size, or drag sideways to turn.</figcaption>
+</figure>
 <details class="cost-assume">
   <summary>Every assumption and price behind these numbers</summary>
   {ul(notes)}
@@ -445,7 +457,7 @@ def project_page(p: dict, projects: list[dict], cost: dict | None) -> str:
     desc = p["hook"] if len(p["hook"]) <= 155 else p["hook"][:152].rstrip() + "…"
     scripts = '<script src="/js/main.js" defer></script>\n<script src="/js/projects.js" defer></script>'
     if p.get("cost_model") and cost:
-        scripts += '\n<script src="/js/cost.js" defer></script>'
+        scripts += '\n<script src="/js/cost.js" defer></script>\n<script src="/js/scenes.js" defer></script>'
     return f"""{head(f"{name} | {AUTHOR}", desc, path, og, ims[0]["alt"] if ims else name)}
 <body>
 {site_header()}

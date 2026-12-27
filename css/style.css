@@ -46,6 +46,7 @@
   --dg-box: #EBF0FC;
   --dg-edge: #7C93C8;
   --dg-mark: #F8EBC9;
+  --dg-mark-solid: #F8EBC9;
   --sun: none;
   --moon: block;
 }
@@ -74,6 +75,7 @@
     --dg-box: #1A2B5B;
     --dg-edge: #5871AB;
     --dg-mark: rgba(227, 190, 114, 0.2);
+    --dg-mark-solid: #4A4250;
     --sun: block;
     --moon: none;
   }
@@ -102,6 +104,7 @@
   --dg-box: #1A2B5B;
   --dg-edge: #5871AB;
   --dg-mark: rgba(227, 190, 114, 0.2);
+  --dg-mark-solid: #4A4250;
   --sun: block;
   --moon: none;
 }
@@ -381,6 +384,53 @@ section.wrap.section::before { content: ''; position: absolute; top: 0; left: cl
     .case:hover { transform: translateY(-3px); }
     .project:hover .media { transform: translateY(-5px); }
   }
+}
+
+/* ---------- 3D extras (three.js). Everything here also exists flat. ---------- */
+.intro { position: relative; isolation: isolate; }
+.hero-3d { position: absolute; z-index: -1; top: 0; right: 0; bottom: 4px; width: 62%; opacity: 0; pointer-events: none; -webkit-mask-image: linear-gradient(to right, transparent 12%, #000 62%, #000 82%, transparent); mask-image: linear-gradient(to right, transparent 12%, #000 62%, #000 82%, transparent); }
+.hero-3d canvas { display: block; width: 100%; height: 100%; }
+.hero-3d.on { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) { .hero-3d { transition: opacity 0.9s ease; } }
+@media (max-width: 899px) {
+  .hero-3d { width: 100%; bottom: auto; height: 140px; -webkit-mask-image: linear-gradient(to right, transparent 28%, #000 62%); mask-image: linear-gradient(to right, transparent 28%, #000 62%); }
+}
+
+.chip { min-height: 44px; padding: 0 15px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface); color: var(--text); font: 600 0.95rem/1 'Source Sans 3', system-ui, sans-serif; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--btn); border-color: var(--btn); color: var(--btn-text); }
+.scene-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.scene-3d { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); cursor: grab; }
+.scene-3d:active { cursor: grabbing; }
+.scene-host, .scene-labels { position: absolute; inset: 0; }
+.scene-host canvas { display: block; width: 100%; height: 100%; }
+.scene-labels { pointer-events: none; overflow: hidden; }
+.scene-tag { position: absolute; top: 0; left: 0; width: max-content; max-width: 9.5em; color: var(--text); font-size: 0.9rem; font-weight: 600; line-height: 1.2; text-align: center; }
+.scene-tag b, .scene-tag small { display: block; }
+.scene-tag small { color: var(--text-2); font-size: 0.8rem; font-weight: 400; }
+.scene-tag--stage { max-width: 14em; }
+.scene-tag em { display: block; color: var(--gold-text); font-size: 0.85rem; font-style: normal; font-weight: 700; }
+.scene-tag--title, .scene-tag--value, .scene-tag--axis { max-width: none; white-space: nowrap; }
+.scene-tag--title { font-weight: 700; }
+.scene-tag--value { font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+.scene-tag--axis { color: var(--text-2); }
+.scene-tag--axis.on { color: var(--gold-text); font-weight: 700; }
+.scene-tag.dim { opacity: 0.4; }
+.diagram.is-behind { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.scene-key { margin-top: 10px; color: var(--text-2); font-size: 1rem; }
+.scene-cost { margin-top: 28px; }
+.scene-cost h3 { margin-bottom: 12px; }
+.scene-cost figcaption { margin-top: 10px; color: var(--text-2); font-size: 1rem; }
+.key { display: inline-block; width: 12px; height: 12px; margin: 0 2px 0 8px; border-radius: 3px; vertical-align: -1px; }
+.key:first-child { margin-left: 0; }
+.key--prov { background: var(--dg-edge); }
+.key--own { background: var(--gold); }
+@media (max-width: 560px) {
+  .scene-3d { aspect-ratio: 4 / 5; }
+  .scene-cost .scene-3d { aspect-ratio: 1 / 1.05; }
+  .scene-tag { max-width: 7.6em; font-size: 0.78rem; }
+  .scene-tag--stage { max-width: 17em; }
+  .scene-tag small { font-size: 0.72rem; }
+  .scene-tag em { font-size: 0.74rem; }
 }
 
 /* ---------- Footer ---------- */

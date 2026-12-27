@@ -5,7 +5,7 @@
       "slug": "steering-club",
       "name": "Steering Club",
       "hook": "Voice rooms where India's auto, cab, bike-taxi and truck drivers can talk to each other while on duty.",
-      "status": "building",
+      "status": "early",
       "tile": "lead",
       "frame": "browser",
       "order": 1,
@@ -260,7 +260,7 @@
         "Words and steps a driver already knows: plain terms, phone-number sign-in, and a microphone you can switch off with one tap."
       ],
       "next": [
-        "A public launch on steeringclub.com, which is a coming-soon page today",
+        "A proper front page on steeringclub.com, which is a coming-soon page today",
         "Adjusting room sizes and the number of mutes needed to silence someone, with real drivers"
       ],
       "cost_model": true

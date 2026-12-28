@@ -75,3 +75,24 @@
 .terms dt { font-weight: 700; color: var(--heading); }
 .terms dd { color: var(--text-2); }
 .doc-sec .note + .list, .doc-sec .note + .terms { margin-top: 10px; }
+
+/* ---------- Case pages: steps, problem points and fold-out notes ---------- */
+.progress-steps { counter-reset: s; margin-bottom: 20px; }
+.progress-steps li { position: relative; padding: 2px 0 14px 46px; counter-increment: s; }
+.progress-steps li::before { content: counter(s); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 30px; height: 30px; border: 1.5px solid var(--gold); border-radius: 50%; color: var(--gold-text); font-weight: 700; font-size: 0.95rem; }
+.progress-steps li:not(:last-child)::after { content: ''; position: absolute; left: 14px; top: 32px; bottom: 2px; width: 2px; background: var(--line-strong); }
+.scene-marks { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.scene-mark { position: absolute; top: 0; left: 0; width: 26px; height: 26px; border: 2px solid var(--surface); border-radius: 50%; background: var(--bad); color: var(--surface); font: 700 0.95rem/1 'Source Sans 3', system-ui, sans-serif; cursor: pointer; pointer-events: auto; }
+.scene-mark::after { content: ''; position: absolute; inset: -9px; }
+.scene-mark.dim { opacity: 0.3; }
+.explain { margin-top: 28px; }
+.doc-sec .explain h3 { margin: 0; }
+.explain details { border-bottom: 1px solid var(--line); }
+.explain summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 48px; font-weight: 700; cursor: pointer; }
+.explain summary::-webkit-details-marker { display: none; }
+.explain summary::after { content: '+'; flex: none; display: grid; place-items: center; width: 24px; height: 24px; border: 1.5px solid var(--gold); border-radius: 50%; line-height: 1; }
+.explain details[open] summary::after { content: '−'; }
+.explain details p { padding: 0 0 14px; }
+
+.scene-3d--routes { aspect-ratio: 8 / 5; }
+.scene-3d--routes.scene-3d--narrow { aspect-ratio: 9 / 10; }

@@ -1,9 +1,9 @@
 {
-  "_readme": "Single source of truth for 'Things I've built' and the /projects/<slug>/ pages. Edit this file, then run: python scripts/build_projects.py. Keep these pages short: what the product is for and what someone can do with it, not pricing, hosting or architecture. Fields: slug, name, hook, status (live|early|building|private), tile (lead = large card | side = smaller card | also = one-line 'Also built' link), frame (phone|browser), order, links{live,code,store,note}, cta, facts[{k,v}], family{label,with}, screenshots[{src (path WITHOUT extension; the build resolves -WxH.webp variants), alt, frame, caption}], capture[{name,url,viewports[desktop|mobile],steps[]}], problem, role, duration, built[], learned[], next[]. Leave role, duration and learned out until they are true; nothing is shown for an empty field.",
+  "_readme": "Single source of truth for 'Things I've built' and the /projects/<slug>/ pages. Edit this file, then run: python scripts/build_projects.py. Keep these pages short: what the product is for and what someone can do with it, not pricing, hosting or architecture. Fields: slug, name, hook, status (live|early|building|private), tile (lead = large card | side = smaller card | also = one-line 'Also built' link), frame (phone|browser), order, links{live,code,store,note}, cta, facts[{k,v}], family{label,with}, screenshots[{src (path WITHOUT extension; the build resolves -WxH.webp variants), alt, frame, caption}], capture[{name,url,viewports[desktop|mobile],steps[]}], problem, role, platform, need (one line for the home card), duration, built[], learned[], next[]. Leave role, duration and learned out until they are true; nothing is shown for an empty field.",
   "projects": [
     {
       "slug": "steering-club",
-      "role": "I run it on my own",
+      "role": "I built it, and I run it on my own",
       "name": "Steering Club",
       "hook": "Voice rooms where India's auto, cab, bike-taxi and truck drivers can talk to each other while on duty.",
       "status": "early",
@@ -213,7 +213,9 @@
       "next": [
         "A proper front page on steeringclub.com",
         "Adjusting room sizes and the number of mutes needed to silence someone, with real drivers"
-      ]
+      ],
+      "platform": "Web and Android app",
+      "need": "Long shifts on the road, mostly alone."
     },
     {
       "slug": "on-duty-club",
@@ -273,7 +275,10 @@
         "Reminders before certificates expire",
         "Ask the fleet: questions about ranks, rules and contracts, answered by seafarers",
         "Port guides: SIM cards, seafarer centres and the way out of the terminal"
-      ]
+      ],
+      "role": "I built it",
+      "platform": "Web app",
+      "need": "Shipmates lose touch, and it is hard to know whom to trust."
     },
     {
       "slug": "snatch",
@@ -333,14 +338,17 @@
       ],
       "next": [
         "Making matches connect on the networks where they currently fail"
-      ]
+      ],
+      "role": "I built it",
+      "platform": "Browser game",
+      "need": "A game with a friend should start without sign-ups or installs."
     },
     {
       "slug": "kundli-studio",
       "name": "Kundli Studio",
       "hook": "A Vedic astrology chart tool that follows one classical text and shows its working.",
       "status": "private",
-      "tile": "also",
+      "tile": "side",
       "frame": "browser",
       "order": 4,
       "links": {
@@ -416,7 +424,10 @@
       ],
       "next": [
         "An Android tablet version that works fully offline, in progress"
-      ]
+      ],
+      "role": "I built it",
+      "platform": "Runs on my computer",
+      "need": "Chart tools mix traditions that disagree with each other."
     }
   ]
 }

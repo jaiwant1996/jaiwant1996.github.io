@@ -1,9 +1,8 @@
 {
-  "_readme": "Home page sections about you. Edit, then run: python scripts/build_projects.py. Only facts you can defend in an interview: no client names, no numbers or results you cannot back up. In capabilities, 'in' says where you used it: payments, lending, kpmg (elsewhere at KPMG), products.",
+  "_readme": "Home page sections about you. Edit, then run: python scripts/build_projects.py. Only facts you can defend in an interview: no client names, no numbers or results you cannot back up. In capabilities, 'in' lists the keys of 'where' that used a skill; an empty list means you are still developing it.",
   "method": {
-    "heading": "From a tangle to a working system",
-    "lede": "Four steps, each with an example from my own work.",
-    "note": "The drawing is an illustration, not a real system.",
+    "heading": "How I approach a problem",
+    "lede": "Four stages. The map changes with each one.",
     "steps": [
       {
         "mode": "follow",
@@ -40,16 +39,31 @@
   "about": {
     "heading": "Between the business and the system",
     "paragraphs": [
-      "I studied computer science at Michigan State University, then took an MBA in IT business management at Symbiosis. Since April 2023 I have worked in technology consulting at KPMG India.",
-      "The work sits between people who know what the business needs and people who know what the systems can do. I work with both, and with the partners who build the systems.",
-      "Outside work I build my own products. I am adding to my Python, SQL, data analysis and AI skills. What interests me most is consulting, product strategy, solution architecture and pre-sales: the places where a business problem meets a system."
+      "My path runs from computer science, through an MBA, into technology consulting for banks and lenders, and on to building products of my own.",
+      "At work I sit between people who know what the business needs and people who know what the systems can do. I work with both, and with the partners who build the systems."
     ],
-    "timeline": [
+    "certifications": "Certifications: AWS Cloud Practitioner (2022), Azure Fundamentals (2025).",
+    "journey": [
+      {
+        "when": "2020",
+        "step": "Computer science",
+        "title": "BS, Computer Science",
+        "place": "Michigan State University",
+        "text": "How software is put together."
+      },
+      {
+        "when": "2023",
+        "step": "Management",
+        "title": "MBA, IT Business Management",
+        "place": "Symbiosis International University",
+        "text": "How a business decides what to build, and why."
+      },
       {
         "when": "2023 to now",
+        "step": "Banking technology consulting",
         "title": "Assistant Manager, technology consulting",
         "place": "KPMG India, Gurgaon",
-        "text": "Technology consulting for banks and lenders.",
+        "text": "Payments and lending work, between business and technology teams.",
         "more_label": "What I have worked on",
         "more": [
           {
@@ -75,39 +89,42 @@
         ]
       },
       {
-        "when": "2023",
-        "title": "MBA, IT Business Management",
-        "place": "Symbiosis International University"
-      },
-      {
-        "when": "2020",
-        "title": "BS, Computer Science",
-        "place": "Michigan State University"
+        "when": "Alongside",
+        "step": "Building products",
+        "title": "Independent products",
+        "place": "My own time",
+        "text": "Taking ideas of my own to working applications."
       }
     ],
-    "certifications": "Certifications: AWS Cloud Practitioner (2022), Azure Fundamentals (2025)."
+    "interests": {
+      "heading": "Where I want to go deeper",
+      "items": [
+        "Consulting",
+        "Product strategy",
+        "Solution architecture",
+        "Pre-sales",
+        "Business and technology transformation"
+      ]
+    }
   },
   "capabilities": {
     "heading": "What I can do, and where I've done it",
-    "lede": "Pick a piece of work to see which skills it used.",
+    "lede": "Pick a piece of work to see the skills it used, or pick a skill to see where it came from.",
     "where": {
       "payments": "Payments review",
       "lending": "Lending launch",
-      "kpmg": "Elsewhere at KPMG",
-      "products": "My products"
+      "kpmg": "Other KPMG work",
+      "steering": "Steering Club",
+      "onduty": "On Duty Club",
+      "snatch": "SNATCH!",
+      "kundli": "Kundli Studio"
     },
     "groups": [
       {
         "title": "Business and strategy",
         "items": [
           {
-            "name": "Finding gaps",
-            "in": [
-              "payments"
-            ]
-          },
-          {
-            "name": "Recommending fixes",
+            "name": "Problem identification",
             "in": [
               "payments"
             ]
@@ -149,7 +166,7 @@
             ]
           },
           {
-            "name": "On-site launch support",
+            "name": "Implementation support",
             "in": [
               "lending"
             ]
@@ -172,33 +189,34 @@
         "title": "Technology and systems",
         "items": [
           {
-            "name": "How payments move",
+            "name": "Banking and lending systems",
             "in": [
-              "payments"
-            ]
-          },
-          {
-            "name": "Loan application systems",
-            "in": [
+              "payments",
               "lending"
             ]
           },
           {
-            "name": "Web and Android apps",
+            "name": "Digital products",
             "in": [
-              "products"
+              "steering",
+              "onduty",
+              "snatch",
+              "kundli"
             ]
           },
           {
-            "name": "Live voice chat",
+            "name": "Web and Android applications",
             "in": [
-              "products"
+              "steering",
+              "onduty",
+              "snatch",
+              "kundli"
             ]
           },
           {
             "name": "Cloud services",
             "in": [
-              "products"
+              "steering"
             ]
           }
         ]
@@ -207,30 +225,30 @@
         "title": "Data and analytics",
         "items": [
           {
-            "name": "Python for reporting",
+            "name": "Python",
             "in": [
               "kpmg"
             ]
           },
           {
-            "name": "Excel and pandas",
+            "name": "Excel",
             "in": [
               "kpmg"
             ]
           },
           {
-            "name": "SQL (building up)",
-            "in": []
-          },
-          {
-            "name": "Data analysis (building up)",
-            "in": []
-          },
-          {
-            "name": "AI coding tools",
+            "name": "Pandas",
             "in": [
-              "products"
+              "kpmg"
             ]
+          },
+          {
+            "name": "SQL",
+            "in": []
+          },
+          {
+            "name": "Data analysis",
+            "in": []
           }
         ]
       },
@@ -238,30 +256,52 @@
         "title": "Product thinking",
         "items": [
           {
-            "name": "Taking an idea to a live app",
+            "name": "Product development",
             "in": [
-              "products"
+              "steering",
+              "onduty",
+              "snatch",
+              "kundli"
             ]
           },
           {
-            "name": "Designing for a specific group of users",
+            "name": "User-oriented problem solving",
             "in": [
-              "products"
+              "steering",
+              "onduty"
+            ]
+          },
+          {
+            "name": "Taking ideas to working applications",
+            "in": [
+              "steering",
+              "onduty",
+              "snatch",
+              "kundli"
+            ]
+          },
+          {
+            "name": "Building with AI coding tools",
+            "in": [
+              "steering",
+              "onduty",
+              "snatch",
+              "kundli"
             ]
           }
         ]
       },
       {
-        "title": "Communication and people",
+        "title": "Communication",
         "items": [
           {
-            "name": "Business and technology teams",
+            "name": "Stakeholder management",
             "in": [
               "kpmg"
             ]
           },
           {
-            "name": "Implementation partners",
+            "name": "Business and technology coordination",
             "in": [
               "kpmg"
             ]

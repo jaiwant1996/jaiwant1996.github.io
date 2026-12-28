@@ -6,6 +6,7 @@
 Standard library only. It:
   * fills the marked blocks in index.html (<!-- NAME:START --> ... <!-- NAME:END -->):
       PHOTO     assets/profile-photo.jpg if it exists, otherwise assets/profile.jpg
+      MAP       the Living Systems Map, from data/map.json (drawn by scripts/living_map.py)
       WORK      client case cards, from data/work.json
       PROJECTS  project cards, from data/projects.json
       QUOTES    recommendations from data/work.json (nothing at all when there are none)
@@ -27,6 +28,8 @@ import json
 import re
 import sys
 from pathlib import Path
+
+import living_map
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://jaiwant.com"
@@ -105,7 +108,7 @@ def device(im: dict, host: str, sizes: str, *, eager: bool = False) -> str:
             f'<span>{esc(host)}</span></div><div class="screen" {ratio}>{img_tag(im, sizes, eager=eager)}</div></div>')
 
 
-def media(p: dict, *, eager: bool = False, name: str = "") -> str:
+def media(p: dict, *, eager: bool = False, name: str = "", pair: bool = False) -> str:
     """Browser screenshot, with a phone overlapping it when the project has both."""
     ims = images_of(p)
     browser = next((i for i in ims if i["frame"] == "browser"), None)
@@ -114,7 +117,7 @@ def media(p: dict, *, eager: bool = False, name: str = "") -> str:
     parts = []
     if browser:
         parts.append(device(browser, host, "(max-width: 760px) 90vw, 560px", eager=eager))
-    if phone and (p.get("tile") == "lead" or not browser):
+    if phone and (pair or p.get("tile") == "lead" or not browser):
         parts.append(device(phone, host, "(max-width: 760px) 30vw, 180px", eager=eager))
     if not parts:
         return ""
@@ -159,31 +162,24 @@ def status_html(p: dict) -> str:
     return f'<span class="status status--{p["status"]}">{STATUS[p["status"]]}</span>'
 
 
-def card_links(p: dict) -> str:
-    L, out = p["links"], []
-    out.append(f'<a href="/projects/{p["slug"]}/" aria-label="About {esc(p["name"])}">About it</a>')
-    if L.get("live"):
-        out.append(ext(L["live"], p.get("cta", "Open it")))
-    if L.get("code"):
-        out.append(ext(L["code"], "Code"))
-    return f'<p class="links">{"".join(out)}</p>'
-
-
 def project_cards(projects: list[dict]) -> str:
+    """The showcase: each product in a tilted laptop (and phone), with what it is for."""
     def card(p: dict) -> str:
+        L, links = p["links"], []
+        if L.get("live"):
+            links.append(ext(L["live"], p.get("cta", "Open it")))
+        links.append(f'<a href="/projects/{p["slug"]}/" aria-label="Project details: {esc(p["name"])}">Project details</a>')
+        facts = [("The problem", p.get("need")), ("My role", p.get("role")), ("Built as", p.get("platform"))]
+        rows = "".join(f"<div><dt>{k}</dt><dd>{esc(v)}</dd></div>" for k, v in facts if v)
         return (f'<article class="project project--{p["tile"]}">\n'
-                f'{media(p, name="pj-" + p["slug"])}\n'
+                f'<div class="product-stage">{media(p, name="pj-" + p["slug"], pair=True)}</div>\n'
                 f'<div class="project-text"><h3><a class="stretch" href="/projects/{p["slug"]}/">{esc(p["name"])}</a></h3>'
-                f'{status_html(p)}<p>{esc(p["hook"])}</p>{card_links(p)}</div>\n</article>')
+                f'{status_html(p)}<p class="hook">{esc(p["hook"])}</p><dl class="product-facts">{rows}</dl>'
+                f'<p class="links">{"".join(links)}</p></div>\n</article>')
 
-    out = [card(p) for p in projects if p["tile"] == "lead"]
-    side = [card(p) for p in projects if p["tile"] == "side"]
-    if side:
-        out.append('<div class="project-pair">\n' + "\n".join(side) + "\n</div>")
-    also = [f'<a href="/projects/{p["slug"]}/">{esc(p["name"])}</a>' for p in projects if p["tile"] == "also"]
-    if also:
-        out.append(f'<p class="also">Also built: {", ".join(also)}, a Vedic astrology chart tool.</p>')
-    return "\n".join(out)
+    lead = [card(p) for p in projects if p["tile"] == "lead"]
+    rest = [card(p) for p in projects if p["tile"] != "lead"]
+    return "\n".join(lead + ['<div class="project-pair">\n' + "\n".join(rest) + "\n</div>"])
 
 
 def quotes_html(work: dict) -> str:
@@ -198,8 +194,8 @@ def quotes_html(work: dict) -> str:
     return f'<section class="section wrap quotes" aria-labelledby="quotesHeading"><h2 id="quotesHeading">What people I\'ve worked with say</h2><div class="quote-grid">{items}</div></section>'
 
 
-def method_html(m: dict) -> str:
-    """The four-step method. js/home.js and js/system.js bring the drawing to life."""
+def method_html(m: dict, maps: dict) -> str:
+    """The four stages, beside the Living Systems Map. js/home.js moves the map through them."""
     if not m:
         return ""
     steps = "".join(
@@ -214,7 +210,7 @@ def method_html(m: dict) -> str:
   <h2 id="methodHeading">{esc(m["heading"])}</h2>
   <p class="lede">{esc(m["lede"])}</p>
   <div class="method-grid">
-    <figure class="method-visual"><canvas data-system="method" aria-hidden="true"></canvas><figcaption>{esc(m["note"])}</figcaption></figure>
+    <div class="method-visual">{living_map.block(maps, "method")}</div>
     <div class="method-tabs" role="group" aria-label="Steps" hidden>{tabs}</div>
     <ol class="method-steps">{steps}</ol>
   </div>
@@ -227,49 +223,57 @@ def about_html(a: dict) -> str:
     if not a:
         return ""
     text = "".join(f"<p>{esc(x)}</p>" for x in a["paragraphs"])
-    items = []
-    for t in a["timeline"]:
+    stops = []
+    for t in a["journey"]:
         more = ""
         if t.get("more"):
             li = "".join(f'<li><a href="{esc(x["url"])}">{esc(x["text"])}</a></li>' if x.get("url") else f'<li>{esc(x["text"])}</li>'
                          for x in t["more"])
             more = f'<details><summary>{esc(t["more_label"])}</summary><ul class="list">{li}</ul></details>'
-        body = f'<p>{esc(t["text"])}</p>' if t.get("text") else ""
-        items.append(f'<li><p class="t-when">{esc(t["when"])}</p><div><h3>{esc(t["title"])}</h3>'
-                     f'<p class="t-place">{esc(t["place"])}</p>{body}{more}</div></li>')
+        stops.append(f'<li><p class="j-when">{esc(t["when"])}</p><h3>{esc(t["step"])}</h3>'
+                     f'<p class="j-title">{esc(t["title"])}</p><p class="j-place">{esc(t["place"])}</p><p>{esc(t["text"])}</p>{more}</li>')
+    n = a.get("interests", {})
+    wants = (f'<div class="interests"><h3>{esc(n["heading"])}</h3><ul>' + "".join(f"<li>{esc(x)}</li>" for x in n["items"]) + "</ul></div>") if n else ""
     return f"""<section class="section wrap about" id="about" aria-labelledby="aboutHeading">
   <h2 id="aboutHeading">{esc(a["heading"])}</h2>
   <div class="about-grid">
     <div class="about-text">{text}</div>
     {photo_html()}
   </div>
-  <ol class="timeline">{"".join(items)}</ol>
+  <ol class="journey">{"".join(stops)}</ol>
+  {wants}
   <p class="small certs">{esc(a["certifications"])}</p>
 </section>"""
 
 
 def caps_html(c: dict) -> str:
-    """Capabilities, each tagged with where it was used, so a visitor can filter."""
+    """Skills joined to the work that used them. js/home.js draws the joining lines."""
     if not c:
         return ""
     where = c["where"]
-    buttons = '<button type="button" class="chip" data-where="" aria-pressed="true">All</button>' + "".join(
-        f'<button type="button" class="chip" data-where="{k}" aria-pressed="false">{esc(v)}</button>' for k, v in where.items())
+    proofs = "".join(f'<button type="button" class="chip" data-where="{k}" aria-pressed="false">{esc(v)}</button>' for k, v in where.items())
+    client = {"payments", "lending", "kpmg"}
     groups = []
     for g in c["groups"]:
         items = []
         for i in g["items"]:
-            said = ", ".join(where[w] for w in i["in"])
-            sr = f'<span class="sr-only"> (used in: {esc(said)})</span>' if said else ""
-            items.append(f'<li data-in="{" ".join(i["in"])}">{esc(i["name"])}{sr}</li>')
+            level = "work" if client & set(i["in"]) else "own" if i["in"] else "learning"
+            said = ("used in: " + ", ".join(where[w] for w in i["in"])) if i["in"] else "still developing"
+            items.append(f'<li class="skill skill--{level}" data-in="{" ".join(i["in"])}"><span>{esc(i["name"])}</span><span class="sr-only"> ({esc(said)})</span></li>')
         groups.append(f'<div class="cap-group"><h3>{esc(g["title"])}</h3><ul>{"".join(items)}</ul></div>')
+    key = ('<ul class="skill-key"><li class="skill skill--work">Used in client work</li>'
+           '<li class="skill skill--own">Used in my own products</li><li class="skill skill--learning">Still developing</li></ul>')
     return f"""<section class="section section--tint caps" id="skills" aria-labelledby="capsHeading">
 <div class="wrap">
   <h2 id="capsHeading">{esc(c["heading"])}</h2>
   <p class="lede caps-lede" hidden>{esc(c["lede"])}</p>
-  <div class="caps-filter" role="group" aria-label="Show skills used in" hidden>{buttons}</div>
+  <div class="net">
+    <svg class="net-lines" aria-hidden="true"></svg>
+    <div class="caps-filter" role="group" aria-label="Pieces of work" hidden>{proofs}</div>
+    <div class="cap-grid">{"".join(groups)}</div>
+  </div>
+  {key}
   <p class="sr-only" id="capsStatus" role="status"></p>
-  <div class="cap-grid">{"".join(groups)}</div>
 </div>
 </section>"""
 
@@ -359,8 +363,23 @@ def pager(items: list[tuple[str, str]], label: str) -> str:
 
 
 # --------------------------------------------------------------------------- client case pages
+def explain(c: dict) -> str:
+    """Fold-out notes under the diagram, one per route or stage. They work without 3D."""
+    if not c.get("explain"):
+        return ""
+    flow = c.get("flow", {})
+    if flow.get("kind") == "routes":
+        items = [(n, r["label"], f'<strong>{esc(r["snag"]["title"])}.</strong> {esc(r["snag"]["text"])}')
+                 for n, r in enumerate(flow["rows"], 1) if r.get("snag")]
+    else:
+        items = [(n, s["title"], esc(s["detail"])) for n, s in enumerate(flow.get("stages", []), 1) if s.get("detail")]
+    folds = "".join(f'<details data-pick="{n}"><summary>{esc(t)}</summary><p>{body}</p></details>' for n, t, body in items)
+    return (f'<div class="explain"><h3>{esc(c["explain"]["heading"])}</h3>'
+            f'<p class="note">{esc(c["explain"]["note"])}</p>{folds}</div>')
+
+
 def case_page(c: dict, cases: list[dict]) -> str:
-    facts = [("Client", c.get("client")), ("My role", c.get("role")), ("Team", c.get("team")),
+    facts = [("Client", c.get("client")), ("My part", c.get("part")), ("My role", c.get("role")), ("Team", c.get("team")),
              ("Dates", c.get("dates")), ("Outcome", c.get("outcome"))]
     summary = "".join(f"<div><dt>{k}</dt><dd>{esc(v)}</dd></div>" for k, v in facts if v)
     fig = diagram(c["slug"])
@@ -368,17 +387,22 @@ def case_page(c: dict, cases: list[dict]) -> str:
     parts = []
     if c.get("situation"):
         parts.append(section(c["situation_heading"], "".join(f"<p>{esc(x)}</p>" for x in c["situation"])))
+    if c.get("change"):
+        parts.append(section("What needed to change", f'<p>{esc(c["change"])}</p>'))
+    if c.get("did"):
+        parts.append(section(c["did_heading"], ul(c["did"])))
     if fig:
         scene = ""
         if c.get("flow"):                              # 3D version, built by js/three/flow.js
             flow_json = json.dumps(c["flow"], ensure_ascii=False).replace("</", "<\\/")
             scene = f'<script type="application/json">{flow_json}</script>'
         attr = ' data-scene="flow"' if scene else ""
+        steps = ('<ol class="progress-steps">' + "".join(f"<li>{esc(x)}</li>" for x in c["progress"]) + "</ol>") if c.get("progress") else ""
         parts.append(section(c["diagram_heading"],
-                             f'<figure class="doc-figure"{attr} style="view-transition-name:wk-{c["slug"]}">{fig}{scene}'
-                             f'<figcaption>{esc(c["diagram_caption"])}</figcaption></figure>'))
-    if c.get("did"):
-        parts.append(section(c["did_heading"], ul(c["did"])))
+                             f'{steps}<figure class="doc-figure"{attr} style="view-transition-name:wk-{c["slug"]}">{fig}{scene}'
+                             f'<figcaption>{esc(c["diagram_caption"])}</figcaption></figure>{explain(c)}'))
+    if c.get("deliverables"):
+        parts.append(section("Key deliverables", ul(c["deliverables"])))
     general = "General background, not findings or details from this client."
     if c.get("background"):
         terms = "".join(f'<div><dt>{esc(i["term"])}</dt><dd>{esc(i["text"])}</dd></div>' for i in c["background"]["items"])
@@ -428,7 +452,7 @@ def project_page(p: dict, projects: list[dict]) -> str:
     path = f"/projects/{p['slug']}/"
     ims = images_of(p)
 
-    facts = [("Status", STATUS[p["status"]]), ("My role", p.get("role")), ("Time taken", p.get("duration"))]
+    facts = [("Status", STATUS[p["status"]]), ("My role", p.get("role")), ("Built as", p.get("platform")), ("Time taken", p.get("duration"))]
     facts += [(f["k"], f["v"]) for f in p.get("facts", [])]
     summary = "".join(f"<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>" for k, v in facts if v)
 
@@ -534,7 +558,9 @@ def main() -> None:
     index = ROOT / "index.html"
     text = index.read_text(encoding="utf-8")
     profile = read_json("profile.json", {})
-    text = inject(text, "METHOD", method_html(profile.get("method")))
+    maps = read_json("map.json", {})
+    text = inject(text, "MAP", living_map.block(maps, "hero"))
+    text = inject(text, "METHOD", method_html(profile.get("method"), maps))
     text = inject(text, "ABOUT", about_html(profile.get("about")))
     text = inject(text, "CAPS", caps_html(profile.get("capabilities")))
     text = inject(text, "BEYOND", beyond_html(profile.get("beyond")))

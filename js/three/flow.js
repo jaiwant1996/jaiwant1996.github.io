@@ -17,7 +17,10 @@ export default function flow(figure) {
   const labels = document.createElement('div');
   labels.className = 'scene-labels';
   labels.setAttribute('aria-hidden', 'true');
-  view.append(host, labels);
+  const marks = document.createElement('div');     // the "where it can go wrong" buttons
+  marks.className = 'scene-marks';
+  view.append(host, labels, marks);
+  const folds = Array.from((figure.parentElement || figure).querySelectorAll('.explain details'));
 
   const names = data.kind === 'routes' ? data.rows.map((r) => r.label) : data.stages.map((s) => s.title);
   const button = (text, pressed) => {
@@ -98,6 +101,7 @@ export default function flow(figure) {
     view.classList.toggle('scene-3d--narrow', builtNarrow);   // the frame's shape follows the layout
     world.clear();
     labels.textContent = '';
+    marks.textContent = '';
     boxes.length = movers.length = tags.length = paintList.length = 0;
 
     if (data.kind === 'routes') {
@@ -113,6 +117,21 @@ export default function flow(figure) {
           tag('', esc(name), x, 0.3, z, r + 1, { inside: on });
           if (n === 0) tag('scene-tag--title', esc(row.label), x, 0.3, z, r + 1, { above: on });
         });
+        if (row.snag) {
+          const mark = document.createElement('button');
+          mark.type = 'button';
+          mark.className = 'scene-mark';
+          mark.textContent = '!';
+          mark.title = row.snag.title;
+          mark.setAttribute('aria-label', `${row.label}: ${row.snag.title}`);
+          mark.addEventListener('click', () => {
+            select(r + 1);
+            folds.forEach((d) => { d.open = Number(d.dataset.pick) === r + 1; });
+            stage.draw();
+          });
+          marks.append(mark);
+          tags.push({ el: mark, x: gap / 2, y: 0.3, z, pick: r + 1 });
+        }
         [0, 1].forEach((n) => path(new THREE.Vector3((n - 1) * gap + w / 2, 0.1, z), new THREE.Vector3(n * gap - w / 2, 0.1, z), r + 1, row.both));
       });
       bounds = [gap + w / 2 + (builtNarrow ? 0.35 : 0.9), lane * data.rows.length / 2 + 0.6];
@@ -192,7 +211,7 @@ export default function flow(figure) {
     const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
     const tilt = builtNarrow ? 0.4 : 0.66;        // radians from straight above
     // Depth looks shorter when seen at an angle, so allow for that.
-    const distance = Math.max(bounds[0] / (tan * camera.aspect), (bounds[1] * Math.cos(tilt) + 0.9) / tan) * 1.12;
+    const distance = Math.max(bounds[0] / (tan * camera.aspect), (bounds[1] * Math.cos(tilt) + 0.9) / tan) * (builtNarrow ? 1.12 : 1.04);
     camera.position.set(0, Math.cos(tilt) * distance, Math.sin(tilt) * distance);
     camera.lookAt(0, 0, 0);
   }
@@ -239,6 +258,7 @@ export default function flow(figure) {
   if (document.fonts) document.fonts.ready.then(() => { fit(); stage.draw(); });
 
   picks.forEach((b, i) => b.addEventListener('click', () => { select(i); stage.draw(); }));
+  folds.forEach((d) => d.addEventListener('toggle', () => { if (d.open) { select(Number(d.dataset.pick)); stage.draw(); } }));
   flatBtn.addEventListener('click', () => {
     const showFlat = flatBtn.getAttribute('aria-pressed') !== 'true';
     flatBtn.setAttribute('aria-pressed', String(showFlat));

@@ -81,7 +81,7 @@
   /* ---------- Gentle reveal: only for what starts below the screen ---------- */
   if (window.IntersectionObserver && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     var later = Array.prototype.filter.call(
-      document.querySelectorAll('main h2, .case, .project, .timeline > li, .cap-group, .beyond-item, .doc-sec'),
+      document.querySelectorAll('main h2:not(.map-title), .case, .project, .journey > li, .beyond-item, .doc-sec'),
       function (el) { return el.getBoundingClientRect().top > window.innerHeight; });
     var show = function (el) {
       el.classList.add('in');

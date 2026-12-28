@@ -1,9 +1,56 @@
 {
-  "_readme": "Client work. Edit, then run: python scripts/build_projects.py. Never use client names. Fields per case: slug, title, client, role, team, dates, outcome (the last four are shown only when filled), problem and summary (home card), description (search and link previews), situation_heading, situation[], diagram_heading, diagram_caption (diagram is assets/work/<slug>.svg), did_heading, did[], team_did[], judgement[{question, options[], chose, why}], led_to, differently. background{heading, items[{term,text}]} and questions{heading, items[]} are general knowledge, labelled on the page as not about the client. recommendations: up to two {quote, name, role, permission: true}; nothing is shown without permission.",
+  "_readme": "Client work. Edit, then run: python scripts/build_projects.py. Never use client names. Fields per case: slug, title, client, role, team, dates, outcome (the last four are shown only when filled), problem and summary (home card), description (search and link previews), part (one line, 'My part'), situation_heading, situation[], change (what needed to change), progress[] (how it went), deliverables[], diagram_heading, diagram_caption (diagram is assets/work/<slug>.svg), did_heading, did[], team_did[], judgement[{question, options[], chose, why}], led_to, differently. explain{heading, note} introduces the fold-out notes taken from flow rows[].snag or stages[].detail (general examples unless they are facts you gave). background{heading, items[{term,text}]} and questions{heading, items[]} are general knowledge, labelled on the page as not about the client. recommendations: up to two {quote, name, role, permission: true}; nothing is shown without permission.",
   "cases": [
     {
       "slug": "payments-review",
-      "flow": {"kind": "routes", "legend": "Gold: where I looked for gaps", "rows": [{"label": "Merchant payouts", "nodes": ["The bank", "The bank's systems", "Shops and businesses"], "mark": 1, "both": false}, {"label": "Revolving credit line", "nodes": ["Customer", "The bank's systems", "Credit limit"], "mark": 1, "both": true}, {"label": "Transfers in and out", "nodes": ["Other banks", "The bank's systems", "Customer accounts"], "mark": 1, "both": true}]},
+      "flow": {
+        "kind": "routes",
+        "legend": "Gold: where I looked for gaps",
+        "rows": [
+          {
+            "label": "Merchant payouts",
+            "nodes": [
+              "The bank",
+              "The bank's systems",
+              "Shops and businesses"
+            ],
+            "mark": 1,
+            "both": false,
+            "snag": {
+              "title": "A sale is recorded but left out of the payout",
+              "text": "The shop is owed money that no payment instruction includes, until someone compares the two."
+            }
+          },
+          {
+            "label": "Revolving credit line",
+            "nodes": [
+              "Customer",
+              "The bank's systems",
+              "Credit limit"
+            ],
+            "mark": 1,
+            "both": true,
+            "snag": {
+              "title": "A repayment does not restore the limit",
+              "text": "The customer has paid back, but the amount they can borrow has not gone up, because two records disagree."
+            }
+          },
+          {
+            "label": "Transfers in and out",
+            "nodes": [
+              "Other banks",
+              "The bank's systems",
+              "Customer accounts"
+            ],
+            "mark": 1,
+            "both": true,
+            "snag": {
+              "title": "Money leaves one side and does not arrive",
+              "text": "It is taken from one account and not added to the other, and waits to be matched or returned."
+            }
+          }
+        ]
+      },
       "title": "Finding the gaps in a bank's payment systems",
       "client": "A bank in Southeast Asia",
       "role": "",
@@ -13,16 +60,40 @@
       "problem": "Money moves through the bank's systems by several routes. The review looked for the weak points.",
       "summary": "I looked at how merchant payouts (money paid to shops for sales), a revolving credit line (borrow, repay, borrow again) and transfers move through them. I pointed out gaps and suggested fixes.",
       "description": "A payments review for a bank in Southeast Asia: merchant payouts, a revolving credit line and transfers, the gaps in them and suggested fixes.",
-      "background": {"heading": "How these three kinds of payment work", "items": [{"term": "Merchant payout", "text": "A customer pays a shop, the money is collected, and the shop is later paid its share, usually after fees."}, {"term": "Revolving credit line", "text": "There is a limit. Drawing money lowers what is left, repaying restores it, and interest is normally charged on what is drawn."}, {"term": "Transfers in and out", "text": "Money arrives from other banks or leaves for them over shared payment networks, and must end up recorded against the right account."}]},
-      "questions": {"heading": "Questions a review like this should answer", "items": ["Can a payment be recorded in one system and missing from another?", "When a step fails, who notices, and how soon?", "Which steps still need a person to copy or check something by hand?", "Can a failed payment be tried again without paying twice?"]},
-      "situation_heading": "What the review covered",
+      "background": {
+        "heading": "How these three kinds of payment work",
+        "items": [
+          {
+            "term": "Merchant payout",
+            "text": "A customer pays a shop, the money is collected, and the shop is later paid its share, usually after fees."
+          },
+          {
+            "term": "Revolving credit line",
+            "text": "There is a limit. Drawing money lowers what is left, repaying restores it, and interest is normally charged on what is drawn."
+          },
+          {
+            "term": "Transfers in and out",
+            "text": "Money arrives from other banks or leaves for them over shared payment networks, and must end up recorded against the right account."
+          }
+        ]
+      },
+      "questions": {
+        "heading": "Questions a review like this should answer",
+        "items": [
+          "Can a payment be recorded in one system and missing from another?",
+          "When a step fails, who notices, and how soon?",
+          "Which steps still need a person to copy or check something by hand?",
+          "Can a failed payment be tried again without paying twice?"
+        ]
+      },
+      "situation_heading": "The context and problem",
       "situation": [
         "I reviewed three ways money moves through a bank in Southeast Asia: payouts to merchants, a revolving credit line, and transfers coming in and going out.",
         "Merchants are the shops and businesses a bank pays for their sales. A revolving credit line is a borrowing limit that a customer can draw on, pay back and use again."
       ],
-      "diagram_heading": "The three routes money takes",
+      "diagram_heading": "How the work progressed",
       "diagram_caption": "A simplified picture, not the bank's actual systems.",
-      "did_heading": "What I did in the review",
+      "did_heading": "My role and responsibilities",
       "did": [
         "Looked at how merchant payouts move through the bank's systems",
         "Looked at how the revolving credit line moves through them",
@@ -33,11 +104,54 @@
       "team_did": [],
       "judgement": [],
       "led_to": "",
-      "differently": ""
+      "differently": "",
+      "part": "Reviewed three payment routes, pointed out gaps and suggested fixes",
+      "change": "The review had to show where these three routes had gaps, and what could fix them.",
+      "progress": [
+        "Followed each route to see how money moves through the bank's systems",
+        "Pointed out where the routes had gaps",
+        "Suggested what to do about them, based on industry practice"
+      ],
+      "deliverables": [
+        "The gaps I pointed out",
+        "Suggested fixes, based on how the industry usually handles them"
+      ],
+      "explain": {
+        "heading": "Where each route can go wrong",
+        "note": "General examples of what can happen with each kind of payment, not findings from this client."
+      }
     },
     {
       "slug": "lending-system-launch",
-      "flow": {"kind": "stages", "legend": "Gold: the stages I worked on", "stages": [{"title": "Requirements", "sub": "what the system must do", "mine": "I wrote parts"}, {"title": "Build", "sub": "the system is made"}, {"title": "User testing", "sub": "users try it before launch", "mine": "I supported it"}, {"title": "Pilot in branches", "sub": "a first, limited launch", "mine": "I was on site"}]},
+      "flow": {
+        "kind": "stages",
+        "legend": "Gold: the stages I worked on",
+        "stages": [
+          {
+            "title": "Requirements",
+            "sub": "Planning",
+            "mine": "I wrote parts",
+            "detail": "Planning: what the system must do is written down before it is built. I wrote parts of the requirements."
+          },
+          {
+            "title": "Build",
+            "sub": "Building",
+            "detail": "Building: the system is made to match what was written."
+          },
+          {
+            "title": "User testing",
+            "sub": "Testing",
+            "mine": "I supported it",
+            "detail": "Testing: the people who will use it try real tasks and report what does not work. I supported user testing."
+          },
+          {
+            "title": "Pilot in branches",
+            "sub": "Implementation",
+            "mine": "I was on site",
+            "detail": "Implementation: the system is used for real, in a limited number of places first. I gave on-site support in branches."
+          }
+        ]
+      },
       "title": "Taking a new lending system live in the branches",
       "client": "A microfinance lender in India",
       "role": "",
@@ -47,16 +161,40 @@
       "problem": "A new system for microfinance (small) loan applications had to be specified, tested and used in branches.",
       "summary": "I wrote parts of the requirements, supported user testing and gave on-site support in branches during the pilot, a limited first launch.",
       "description": "A lending programme at an Indian microfinance lender: requirements, user testing and on-site branch support during the pilot launch.",
-      "background": {"heading": "Why a lending launch goes in stages", "items": [{"term": "Loan origination", "text": "Everything from a first application to the money being paid out: details, identity and repayment checks, a decision, documents and payment."}, {"term": "User testing", "text": "The people who will use the system try real tasks on it. They find gaps that a written requirement misses."}, {"term": "Pilot", "text": "A few places get the system first, so problems surface while they are small and can still be fixed."}]},
-      "questions": {"heading": "Questions a launch like this should answer", "items": ["Can a field officer finish an application where the connection is poor?", "What happens to an application that is left half done?", "When the system stops a loan, can the officer see why?", "Who does a branch call on the first day, and how fast do they answer?"]},
-      "situation_heading": "What the lender was changing",
+      "background": {
+        "heading": "Why a lending launch goes in stages",
+        "items": [
+          {
+            "term": "Loan origination",
+            "text": "Everything from a first application to the money being paid out: details, identity and repayment checks, a decision, documents and payment."
+          },
+          {
+            "term": "User testing",
+            "text": "The people who will use the system try real tasks on it. They find gaps that a written requirement misses."
+          },
+          {
+            "term": "Pilot",
+            "text": "A few places get the system first, so problems surface while they are small and can still be fixed."
+          }
+        ]
+      },
+      "questions": {
+        "heading": "Questions a launch like this should answer",
+        "items": [
+          "Can a field officer finish an application where the connection is poor?",
+          "What happens to an application that is left half done?",
+          "When the system stops a loan, can the officer see why?",
+          "Who does a branch call on the first day, and how fast do they answer?"
+        ]
+      },
+      "situation_heading": "The context and problem",
       "situation": [
         "An Indian microfinance lender was bringing in a new system for loan applications. Microfinance means small loans, often to people that banks do not usually serve.",
         "The system was first launched as a pilot, which means a limited first release."
       ],
-      "diagram_heading": "From written requirements to the branches",
+      "diagram_heading": "How the work progressed",
       "diagram_caption": "A simplified picture of the stages. Gold marks the ones I worked on.",
-      "did_heading": "What I did, stage by stage",
+      "did_heading": "My role and responsibilities",
       "did": [
         "Wrote parts of the requirements for the new system: the written description of what it must do",
         "Supported user testing, where the people who will use a system try it before launch",
@@ -65,7 +203,18 @@
       "team_did": [],
       "judgement": [],
       "led_to": "",
-      "differently": ""
+      "differently": "",
+      "part": "Wrote parts of the requirements, supported user testing, and was on site for the pilot",
+      "change": "Loan applications were moving to a new system. It had to be described, tried by the people who would use it, and then used in branches.",
+      "deliverables": [
+        "Parts of the written requirements for the new loan application system",
+        "Support during user testing",
+        "On-site support in branches during the pilot"
+      ],
+      "explain": {
+        "heading": "Planning, testing and going live",
+        "note": "What each stage is for, and where I came in."
+      }
     }
   ],
   "also": "",

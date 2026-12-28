@@ -1,0 +1,229 @@
+{
+  "_readme": "The Living Systems Map (home page). A conceptual illustration only: never describe a client's systems here. Edit, then run: python scripts/build_projects.py. Each view has four layers (top to bottom), nodes (layer 0-3, x -3..3, z -2..2, 'fix': true = only appears once fixed), a path, side links, the link that snags, and what each stage says.",
+  "note": "A conceptual illustration, not any client's system.",
+  "views": [
+    {
+      "id": "payments",
+      "name": "Payments",
+      "layers": [
+        "Where it starts",
+        "Checks",
+        "The bank's records",
+        "Where it ends"
+      ],
+      "nodes": [
+        {
+          "id": "checkout",
+          "layer": 0,
+          "x": -2.2,
+          "z": 0.7,
+          "label": "Shop checkout",
+          "text": "A customer pays a shop. The payment begins its journey here."
+        },
+        {
+          "id": "app",
+          "layer": 0,
+          "x": 2.2,
+          "z": -0.7,
+          "label": "Banking app",
+          "text": "Another way in. Different front doors often meet the same systems behind them."
+        },
+        {
+          "id": "checks",
+          "layer": 1,
+          "x": -2.55,
+          "z": 0.5,
+          "label": "Payment checks",
+          "text": "Is the account real, is there enough money, are the details complete?"
+        },
+        {
+          "id": "fraud",
+          "layer": 1,
+          "x": 0.55,
+          "z": -0.8,
+          "label": "Fraud screen",
+          "text": "Unusual payments are held for a closer look."
+        },
+        {
+          "id": "ledger",
+          "layer": 2,
+          "x": -2.1,
+          "z": 0.3,
+          "label": "Account ledger",
+          "text": "The record of who owes what. If it is wrong, everything after it is wrong."
+        },
+        {
+          "id": "match",
+          "layer": 2,
+          "x": 1.2,
+          "z": -0.8,
+          "label": "Matching check",
+          "fix": true,
+          "text": "Compares what was recorded with what was sent, and picks up anything missing."
+        },
+        {
+          "id": "network",
+          "layer": 3,
+          "x": -2.9,
+          "z": 0.7,
+          "label": "Payment network",
+          "text": "The shared rails that carry money between banks."
+        },
+        {
+          "id": "shop",
+          "layer": 3,
+          "x": 0.8,
+          "z": 0.4,
+          "label": "Shop is paid",
+          "text": "The end of the journey: the right amount, in the right account."
+        }
+      ],
+      "path": [
+        "checkout",
+        "checks",
+        "ledger",
+        "network",
+        "shop"
+      ],
+      "side": [
+        [
+          "app",
+          "checks"
+        ],
+        [
+          "checks",
+          "fraud"
+        ],
+        [
+          "fraud",
+          "ledger"
+        ]
+      ],
+      "snag": [
+        "ledger",
+        "network"
+      ],
+      "via": "match",
+      "say": {
+        "follow": "Follow it: a payment travels from the shop checkout, through the bank's systems, to the shop's account.",
+        "snag": "Find the snag: the payment is recorded but never sent on. It waits, and nobody notices.",
+        "fix": "Choose the fix: add a matching check that picks up anything recorded but not sent.",
+        "work": "See it work: the payment gets through, and the same gap is now caught."
+      }
+    },
+    {
+      "id": "lending",
+      "name": "Lending",
+      "layers": [
+        "Application",
+        "Checks",
+        "Decision",
+        "Payout"
+      ],
+      "nodes": [
+        {
+          "id": "officer",
+          "layer": 0,
+          "x": -1.5,
+          "z": 0.6,
+          "label": "Field officer",
+          "text": "Takes the application with the customer, often away from a desk."
+        },
+        {
+          "id": "customer",
+          "layer": 0,
+          "x": 2.3,
+          "z": -0.6,
+          "label": "Customer",
+          "text": "Gives details and documents once, ideally."
+        },
+        {
+          "id": "draft",
+          "layer": 1,
+          "x": -3.1,
+          "z": -0.4,
+          "label": "Saved draft",
+          "fix": true,
+          "text": "Keeps a half-finished application so it can be picked up later."
+        },
+        {
+          "id": "identity",
+          "layer": 1,
+          "x": -0.5,
+          "z": 1.5,
+          "label": "Identity check",
+          "text": "Confirms the person is who they say they are."
+        },
+        {
+          "id": "credit",
+          "layer": 1,
+          "x": 2.7,
+          "z": 0.3,
+          "label": "Credit check",
+          "text": "Looks at what the person already owes and how they repaid."
+        },
+        {
+          "id": "loan",
+          "layer": 2,
+          "x": -1.9,
+          "z": 0.4,
+          "label": "Loan system",
+          "text": "Holds the application and records the decision."
+        },
+        {
+          "id": "docs",
+          "layer": 2,
+          "x": 2.0,
+          "z": 0.6,
+          "label": "Documents",
+          "text": "The agreement the customer signs."
+        },
+        {
+          "id": "payout",
+          "layer": 3,
+          "x": -1.6,
+          "z": 0.5,
+          "label": "Payout",
+          "text": "The money is sent."
+        },
+        {
+          "id": "account",
+          "layer": 3,
+          "x": 0.9,
+          "z": -0.4,
+          "label": "Loan account",
+          "text": "Where repayments are tracked from then on."
+        }
+      ],
+      "path": [
+        "officer",
+        "identity",
+        "credit",
+        "loan",
+        "payout",
+        "account"
+      ],
+      "side": [
+        [
+          "customer",
+          "officer"
+        ],
+        [
+          "loan",
+          "docs"
+        ]
+      ],
+      "snag": [
+        "officer",
+        "identity"
+      ],
+      "via": "draft",
+      "say": {
+        "follow": "Follow it: an application travels from the field officer, through checks and a decision, to the payout.",
+        "snag": "Find the snag: the connection drops and the half-finished application is lost.",
+        "fix": "Choose the fix: save a draft, so the application can carry on later.",
+        "work": "See it work: the application gets through from start to payout."
+      }
+    }
+  ]
+}

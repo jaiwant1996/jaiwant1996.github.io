@@ -44,8 +44,9 @@
 .list li + li { margin-top: 10px; }
 .list li::before { content: ''; position: absolute; left: 2px; top: 0.62em; width: 8px; height: 8px; background: var(--gold); }
 
-.doc-figure { max-width: 520px; }
-.doc-figure:has(.scene-3d:not([hidden])) { max-width: none; }
+.doc-figure { max-width: 680px; }
+.doc-figure .blocks { font-size: 1.05rem; }
+.doc-figure .route-row .b3 { min-height: 66px; }
 .doc-figure figcaption { margin-top: 14px; color: var(--text-2); font-size: 1rem; }
 
 .pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 64px; padding-top: 16px; border-top: 2px solid var(--line-strong); }

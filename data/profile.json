@@ -1,9 +1,9 @@
 {
   "_readme": "Home page sections about you. Edit, then run: python scripts/build_projects.py. Only facts you can defend in an interview: no client names, no numbers or results you cannot back up. In capabilities, 'in' says where you used it: payments, lending, kpmg (elsewhere at KPMG), products.",
   "method": {
-    "heading": "From a tangle to a working system",
+    "heading": "How I work, shown with one payment",
     "lede": "Four steps, each with an example from my own work.",
-    "note": "The drawing is an illustration, not a real system.",
+    "note": "An illustration using a simple payment. It is not a client's system.",
     "steps": [
       {
         "mode": "follow",

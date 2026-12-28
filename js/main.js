@@ -81,7 +81,7 @@
   /* ---------- Gentle reveal: only for what starts below the screen ---------- */
   if (window.IntersectionObserver && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     var later = Array.prototype.filter.call(
-      document.querySelectorAll('main h2, .case, .project, .timeline > li, .cap-group, .beyond-item, .doc-sec'),
+      document.querySelectorAll('main h2:not(#bringHeading), .case, .project, .stair > li, .cap-group, .beyond-item, .doc-sec'),
       function (el) { return el.getBoundingClientRect().top > window.innerHeight; });
     var show = function (el) {
       el.classList.add('in');
@@ -97,6 +97,28 @@
     later.forEach(function (el) { el.classList.add('reveal'); seen.observe(el); });
     window.addEventListener('beforeprint', function () { later.forEach(function (el) { el.classList.remove('reveal'); }); });
   }
+
+  /* ---------- Case pages: light up one route or stage at a time ---------- */
+  document.querySelectorAll('.blocks[data-pick]').forEach(function (box) {
+    var parts = Array.prototype.slice.call(box.querySelectorAll('[data-part]'));
+    var bar = document.createElement('div');
+    bar.className = 'picks';
+    bar.setAttribute('role', 'group');
+    bar.setAttribute('aria-label', 'Highlight one part');
+    ['All'].concat(parts.map(function (p) { return p.getAttribute('data-part'); })).forEach(function (name, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip';
+      b.textContent = name;
+      b.setAttribute('aria-pressed', String(i === 0));
+      b.addEventListener('click', function () {
+        Array.prototype.forEach.call(bar.children, function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        parts.forEach(function (p, n) { p.classList.toggle('dim', i > 0 && n !== i - 1); });
+      });
+      bar.appendChild(b);
+    });
+    box.insertBefore(bar, box.firstChild);
+  });
 
   /* ---------- Copy email ---------- */
   var copyBtn = document.getElementById('copyEmailBtn');

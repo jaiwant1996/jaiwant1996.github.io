@@ -123,9 +123,30 @@ def media(p: dict, *, eager: bool = False, name: str = "") -> str:
     return f'<div class="media media--{kind}"{style}>{"".join(parts)}</div>'
 
 
-def diagram(slug: str) -> str:
-    f = ROOT / "assets" / "work" / f"{slug}.svg"
-    return f.read_text(encoding="utf-8").strip() if f.exists() else ""
+def blocks(flow: dict, *, pick: bool = False) -> str:
+    """A process drawn as 3D blocks (CSS only). The words are ordinary text, so they
+    stay sharp, wrap inside their block and are read by screen readers."""
+    if not flow:
+        return ""
+    wire = '<i class="wire wire--h{}" aria-hidden="true"></i>'
+    parts = []
+    if flow["kind"] == "routes":
+        for row in flow["rows"]:
+            cells = [f'<span class="b3{" b3--gold" if n == row.get("mark") else ""}">{esc(name)}</span>'
+                     for n, name in enumerate(row["nodes"])]
+            joined = wire.format(" wire--both" if row.get("both") else "").join(cells)
+            parts.append(f'<li class="route" data-part="{esc(row["label"])}"><p class="route-name">{esc(row["label"])}</p>'
+                         f'<div class="route-row">{joined}</div></li>')
+    else:
+        for n, s in enumerate(flow["stages"]):
+            mine = f'<em>{esc(s["mine"])}</em>' if s.get("mine") else ""
+            down = '<i class="wire" aria-hidden="true"></i>' if n < len(flow["stages"]) - 1 else ""
+            parts.append(f'<li class="stage" style="--i:{n}" data-part="{esc(s["title"])}">'
+                         f'<span class="b3{" b3--gold" if s.get("mine") else ""}"><b>{esc(s["title"])}</b>'
+                         f'<small>{esc(s["sub"])}</small>{mine}</span>{down}</li>')
+    attr = " data-pick" if pick else ""
+    return (f'<div class="blocks blocks--{flow["kind"]}"{attr}><ol>{"".join(parts)}</ol>'
+            f'<p class="blocks-key">{esc(flow.get("legend", ""))}</p></div>')
 
 
 def photo_html() -> str:
@@ -147,7 +168,7 @@ def work_cards(work: dict) -> str:
             f'<p><strong>The problem.</strong> {esc(c["problem"])}</p>'
             f'<p><strong>What I did.</strong> {esc(c["summary"])}</p>'
             f'<p class="more" aria-hidden="true">Read the case study</p></div>\n'
-            f'<figure class="case-figure" style="view-transition-name:wk-{c["slug"]}">{diagram(c["slug"])}</figure>\n'
+            f'<div class="case-figure" style="view-transition-name:wk-{c["slug"]}">{blocks(c.get("flow"))}</div>\n'
             f"</article>"
         )
     if work.get("also"):
@@ -198,8 +219,21 @@ def quotes_html(work: dict) -> str:
     return f'<section class="section wrap quotes" aria-labelledby="quotesHeading"><h2 id="quotesHeading">What people I\'ve worked with say</h2><div class="quote-grid">{items}</div></section>'
 
 
+def payment_scene() -> str:
+    """One payment in four states. js/home.js sets data-mode; CSS does the rest."""
+    wire = '<i class="wire wire--{}" aria-hidden="true"></i>'
+    return f"""<div class="pay" data-mode="follow" aria-hidden="true">
+      <p class="pay-state"><span class="m-follow">Following one payment</span><span class="m-snag">Where it sticks</span><span class="m-fix">The change</span><span class="m-work">Working, and checked</span></p>
+      <span class="b3 pay-node"><b>A customer pays</b><small>at a shop</small></span>
+      {wire.format("a")}
+      <span class="b3 pay-node pay-bank"><b>The bank's systems</b><small class="m-ok">record it and move it</small><small class="m-snag">the payment can get lost here</small></span>
+      <div class="pay-slot">{wire.format("b")}<span class="b3 b3--gold pay-fix"><b>The fix</b><small>a check that catches lost payments</small></span></div>
+      <span class="b3 pay-node pay-shop"><b>The shop is paid</b><small class="m-ok">the right amount</small><small class="m-snag">still waiting</small></span>
+    </div>"""
+
+
 def method_html(m: dict) -> str:
-    """The four-step method. js/home.js and js/system.js bring the drawing to life."""
+    """The four-step method beside one worked picture."""
     if not m:
         return ""
     steps = "".join(
@@ -214,7 +248,7 @@ def method_html(m: dict) -> str:
   <h2 id="methodHeading">{esc(m["heading"])}</h2>
   <p class="lede">{esc(m["lede"])}</p>
   <div class="method-grid">
-    <figure class="method-visual"><canvas data-system="method" aria-hidden="true"></canvas><figcaption>{esc(m["note"])}</figcaption></figure>
+    <figure class="method-visual">{payment_scene()}<figcaption>{esc(m["note"])}</figcaption></figure>
     <div class="method-tabs" role="group" aria-label="Steps" hidden>{tabs}</div>
     <ol class="method-steps">{steps}</ol>
   </div>
@@ -227,23 +261,23 @@ def about_html(a: dict) -> str:
     if not a:
         return ""
     text = "".join(f"<p>{esc(x)}</p>" for x in a["paragraphs"])
-    items = []
-    for t in a["timeline"]:
-        more = ""
+    steps, worked = [], ""
+    for n, t in enumerate(reversed(a["timeline"])):           # oldest first: the stairs go up
+        now = " b3--gold" if n == len(a["timeline"]) - 1 else ""
+        steps.append(f'<li style="--i:{n}"><div class="b3{now}"><span class="t-when">{esc(t["when"])}</span>'
+                     f'<h3>{esc(t["title"])}</h3><p class="t-place">{esc(t["place"])}</p></div></li>')
         if t.get("more"):
             li = "".join(f'<li><a href="{esc(x["url"])}">{esc(x["text"])}</a></li>' if x.get("url") else f'<li>{esc(x["text"])}</li>'
                          for x in t["more"])
-            more = f'<details><summary>{esc(t["more_label"])}</summary><ul class="list">{li}</ul></details>'
-        body = f'<p>{esc(t["text"])}</p>' if t.get("text") else ""
-        items.append(f'<li><p class="t-when">{esc(t["when"])}</p><div><h3>{esc(t["title"])}</h3>'
-                     f'<p class="t-place">{esc(t["place"])}</p>{body}{more}</div></li>')
+            worked = f'<details class="worked"><summary>{esc(t["more_label"])}</summary><ul class="list">{li}</ul></details>'
     return f"""<section class="section wrap about" id="about" aria-labelledby="aboutHeading">
   <h2 id="aboutHeading">{esc(a["heading"])}</h2>
   <div class="about-grid">
     <div class="about-text">{text}</div>
     {photo_html()}
   </div>
-  <ol class="timeline">{"".join(items)}</ol>
+  <ol class="stair">{"".join(steps)}</ol>
+  {worked}
   <p class="small certs">{esc(a["certifications"])}</p>
 </section>"""
 
@@ -332,7 +366,7 @@ def site_header() -> str:
   <div class="wrap head-row">
     <a class="brand" href="/"><img src="/assets/logo-emblem.png" alt="" width="32" height="32">Jaiwant<span class="sr-only"> Bhushan, home</span></a>
     <nav class="nav" id="navMenu" aria-label="Main">
-      <ul><li><a href="/#work">Work</a></li><li><a href="/#approach">Approach</a></li><li><a href="/#built">Built</a></li><li><a href="/#about">About</a></li><li><a href="/#contact">Contact</a></li></ul>
+      <ul><li><a href="/#work">Work</a></li><li><a href="/#built">Built</a></li><li><a href="/#approach">Approach</a></li><li><a href="/#about">About</a></li><li><a href="/#contact">Contact</a></li></ul>
     </nav>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch between light and dark">{SUN_MOON}</button>
     <a class="btn btn-small" href="/assets/resume.pdf" download>Résumé</a>
@@ -360,22 +394,17 @@ def pager(items: list[tuple[str, str]], label: str) -> str:
 
 # --------------------------------------------------------------------------- client case pages
 def case_page(c: dict, cases: list[dict]) -> str:
-    facts = [("Client", c.get("client")), ("My role", c.get("role")), ("Team", c.get("team")),
+    facts = [("Client", c.get("client")), ("My part", c.get("part")), ("My role", c.get("role")), ("Team", c.get("team")),
              ("Dates", c.get("dates")), ("Outcome", c.get("outcome"))]
     summary = "".join(f"<div><dt>{k}</dt><dd>{esc(v)}</dd></div>" for k, v in facts if v)
-    fig = diagram(c["slug"])
+    fig = blocks(c.get("flow"), pick=True)
 
     parts = []
     if c.get("situation"):
         parts.append(section(c["situation_heading"], "".join(f"<p>{esc(x)}</p>" for x in c["situation"])))
     if fig:
-        scene = ""
-        if c.get("flow"):                              # 3D version, built by js/three/flow.js
-            flow_json = json.dumps(c["flow"], ensure_ascii=False).replace("</", "<\\/")
-            scene = f'<script type="application/json">{flow_json}</script>'
-        attr = ' data-scene="flow"' if scene else ""
         parts.append(section(c["diagram_heading"],
-                             f'<figure class="doc-figure"{attr} style="view-transition-name:wk-{c["slug"]}">{fig}{scene}'
+                             f'<figure class="doc-figure" style="view-transition-name:wk-{c["slug"]}">{fig}'
                              f'<figcaption>{esc(c["diagram_caption"])}</figcaption></figure>'))
     if c.get("did"):
         parts.append(section(c["did_heading"], ul(c["did"])))
@@ -415,7 +444,6 @@ def case_page(c: dict, cases: list[dict]) -> str:
 </main>
 {site_footer("Client names and details are left out on purpose.")}
 <script src="/js/main.js" defer></script>
-<script src="/js/scenes.js" defer></script>
 </body>
 </html>
 """

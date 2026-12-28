@@ -55,8 +55,8 @@
     <nav class="nav" id="navMenu" aria-label="Main">
       <ul>
         <li><a href="#work">Work</a></li>
-        <li><a href="#built">Built</a></li>
         <li><a href="#approach">Approach</a></li>
+        <li><a href="#built">Built</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -72,21 +72,18 @@
   <section class="intro wrap" id="top">
     <div class="intro-text">
       <h1><span class="intro-name">Jaiwant Bhushan</span> I trace how money moves through a bank's systems, and help fix where it snags.</h1>
-      <p class="intro-line">Assistant Manager in technology consulting at KPMG India, based in Gurgaon.</p>
+      <p class="intro-line">Assistant Manager in technology consulting at KPMG India. A computer science degree, an MBA in IT business management, and products I build myself.</p>
       <p class="actions">
         <a class="btn btn-primary" href="#work">See my work</a>
         <a class="btn" href="assets/resume.pdf" download>Résumé</a>
         <a class="btn" href="https://www.linkedin.com/in/jaiwant/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
       </p>
     </div>
-    <nav class="bring" aria-labelledby="bringHeading">
-      <h2 id="bringHeading">What I bring, and where to check it</h2>
-      <ul>
-        <li style="--i:0"><a class="b3" href="#work"><b>Consulting</b><span>Payments and lending work at KPMG India</span><em>See the client work</em></a></li>
-        <li style="--i:1"><a class="b3 b3--gold" href="#built"><b>Building</b><span>Apps of my own that are live today</span><em>See what I built</em></a></li>
-        <li style="--i:2"><a class="b3" href="#about"><b>Tech and business study</b><span>Computer science degree, MBA in IT business management</span><em>See my background</em></a></li>
-      </ul>
-    </nav>
+    <figure class="scene-hero">
+      <canvas data-system="hero" aria-hidden="true"></canvas>
+      <button class="sys-btn" type="button" hidden>Tangle it again</button>
+      <figcaption class="sr-only">A drawing of tangled, connected systems sorting themselves into clear layers.</figcaption>
+    </figure>
   </section>
 
   <section class="section wrap" id="work" aria-labelledby="workHeading">
@@ -94,15 +91,70 @@
     <!-- WORK:START -->
 <article class="case">
 <div class="case-text"><p class="case-client">A bank in Southeast Asia</p><h3><a class="stretch" href="/work/payments-review/">Finding the gaps in a bank&#x27;s payment systems</a></h3><p><strong>The problem.</strong> Money moves through the bank&#x27;s systems by several routes. The review looked for the weak points.</p><p><strong>What I did.</strong> I looked at how merchant payouts (money paid to shops for sales), a revolving credit line (borrow, repay, borrow again) and transfers move through them. I pointed out gaps and suggested fixes.</p><p class="more" aria-hidden="true">Read the case study</p></div>
-<div class="case-figure" style="view-transition-name:wk-payments-review"><div class="blocks blocks--routes"><ol><li class="route" data-part="Merchant payouts"><p class="route-name">Merchant payouts</p><div class="route-row"><span class="b3">The bank</span><i class="wire wire--h" aria-hidden="true"></i><span class="b3 b3--gold">The bank&#x27;s systems</span><i class="wire wire--h" aria-hidden="true"></i><span class="b3">Shops and businesses</span></div></li><li class="route" data-part="Revolving credit line"><p class="route-name">Revolving credit line</p><div class="route-row"><span class="b3">Customer</span><i class="wire wire--h wire--both" aria-hidden="true"></i><span class="b3 b3--gold">The bank&#x27;s systems</span><i class="wire wire--h wire--both" aria-hidden="true"></i><span class="b3">Credit limit</span></div></li><li class="route" data-part="Transfers in and out"><p class="route-name">Transfers in and out</p><div class="route-row"><span class="b3">Other banks</span><i class="wire wire--h wire--both" aria-hidden="true"></i><span class="b3 b3--gold">The bank&#x27;s systems</span><i class="wire wire--h wire--both" aria-hidden="true"></i><span class="b3">Customer accounts</span></div></li></ol><p class="blocks-key">Gold: where I looked for gaps</p></div></div>
+<figure class="case-figure" style="view-transition-name:wk-payments-review"><svg class="diagram" viewBox="0 0 360 312" role="img" aria-labelledby="pay-title pay-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="pay-title">Three routes money takes through a bank</title>
+<desc id="pay-desc">Merchant payouts go from the bank through its systems to shops and businesses. A revolving credit line runs both ways between a customer and a credit limit. Transfers run both ways between other banks and customer accounts. The review looked for gaps in the bank's systems on all three routes.</desc>
+<defs><marker id="pay-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head" d="M0 0 10 5 0 10z"/></marker></defs>
+<text class="dg-title" x="1" y="16">Merchant payouts</text>
+<rect class="dg-box" x="1" y="27" width="96" height="50" rx="6"/><text class="dg-text" x="49" y="57" text-anchor="middle">The bank</text>
+<rect class="dg-mark" x="132" y="27" width="96" height="50" rx="6"/><text class="dg-text" x="180" y="48.5" text-anchor="middle">The bank's</text><text class="dg-text" x="180" y="65.5" text-anchor="middle">systems</text>
+<rect class="dg-box" x="263" y="27" width="96" height="50" rx="6"/><text class="dg-text" x="311" y="48.5" text-anchor="middle">Shops and</text><text class="dg-text" x="311" y="65.5" text-anchor="middle">businesses</text>
+<line class="dg-line" x1="99" y1="52" x2="130" y2="52" marker-end="url(#pay-head)"/>
+<line class="dg-line" x1="230" y1="52" x2="261" y2="52" marker-end="url(#pay-head)"/>
+<text class="dg-title" x="1" y="110">Revolving credit line</text>
+<rect class="dg-box" x="1" y="121" width="96" height="50" rx="6"/><text class="dg-text" x="49" y="151" text-anchor="middle">Customer</text>
+<rect class="dg-mark" x="132" y="121" width="96" height="50" rx="6"/><text class="dg-text" x="180" y="142.5" text-anchor="middle">The bank's</text><text class="dg-text" x="180" y="159.5" text-anchor="middle">systems</text>
+<rect class="dg-box" x="263" y="121" width="96" height="50" rx="6"/><text class="dg-text" x="311" y="151" text-anchor="middle">Credit limit</text>
+<line class="dg-line" x1="99" y1="146" x2="130" y2="146" marker-end="url(#pay-head)" marker-start="url(#pay-head)"/>
+<line class="dg-line" x1="230" y1="146" x2="261" y2="146" marker-end="url(#pay-head)" marker-start="url(#pay-head)"/>
+<text class="dg-title" x="1" y="204">Transfers in and out</text>
+<rect class="dg-box" x="1" y="215" width="96" height="50" rx="6"/><text class="dg-text" x="49" y="245" text-anchor="middle">Other banks</text>
+<rect class="dg-mark" x="132" y="215" width="96" height="50" rx="6"/><text class="dg-text" x="180" y="236.5" text-anchor="middle">The bank's</text><text class="dg-text" x="180" y="253.5" text-anchor="middle">systems</text>
+<rect class="dg-box" x="263" y="215" width="96" height="50" rx="6"/><text class="dg-text" x="311" y="236.5" text-anchor="middle">Customer</text><text class="dg-text" x="311" y="253.5" text-anchor="middle">accounts</text>
+<line class="dg-line" x1="99" y1="240" x2="130" y2="240" marker-end="url(#pay-head)" marker-start="url(#pay-head)"/>
+<line class="dg-line" x1="230" y1="240" x2="261" y2="240" marker-end="url(#pay-head)" marker-start="url(#pay-head)"/>
+<rect class="dg-mark" x="1" y="293" width="15" height="15" rx="3"/><text class="dg-sub" x="24" y="305">Where I looked for gaps</text>
+</svg></figure>
 </article>
 <article class="case">
 <div class="case-text"><p class="case-client">A microfinance lender in India</p><h3><a class="stretch" href="/work/lending-system-launch/">Taking a new lending system live in the branches</a></h3><p><strong>The problem.</strong> A new system for microfinance (small) loan applications had to be specified, tested and used in branches.</p><p><strong>What I did.</strong> I wrote parts of the requirements, supported user testing and gave on-site support in branches during the pilot, a limited first launch.</p><p class="more" aria-hidden="true">Read the case study</p></div>
-<div class="case-figure" style="view-transition-name:wk-lending-system-launch"><div class="blocks blocks--stages"><ol><li class="stage" style="--i:0" data-part="Requirements"><span class="b3 b3--gold"><b>Requirements</b><small>what the system must do</small><em>I wrote parts</em></span><i class="wire" aria-hidden="true"></i></li><li class="stage" style="--i:1" data-part="Build"><span class="b3"><b>Build</b><small>the system is made</small></span><i class="wire" aria-hidden="true"></i></li><li class="stage" style="--i:2" data-part="User testing"><span class="b3 b3--gold"><b>User testing</b><small>users try it before launch</small><em>I supported it</em></span><i class="wire" aria-hidden="true"></i></li><li class="stage" style="--i:3" data-part="Pilot in branches"><span class="b3 b3--gold"><b>Pilot in branches</b><small>a first, limited launch</small><em>I was on site</em></span></li></ol><p class="blocks-key">Gold: the stages I worked on</p></div></div>
+<figure class="case-figure" style="view-transition-name:wk-lending-system-launch"><svg class="diagram" viewBox="0 0 360 306" role="img" aria-labelledby="lend-title lend-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="lend-title">Stages from written requirements to a branch pilot</title>
+<desc id="lend-desc">Four stages in order: requirements, build, user testing and a pilot in branches. I wrote parts of the requirements, supported user testing and was on site in branches for the pilot.</desc>
+<defs><marker id="lend-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head" d="M0 0 10 5 0 10z"/></marker></defs>
+<rect class="dg-mark" x="1" y="2" width="222" height="56" rx="6"/>
+<text class="dg-title" x="16" y="26">Requirements</text><text class="dg-sub" x="16" y="46">what the system must do</text>
+<line class="dg-tie" x1="223" y1="30" x2="240" y2="30"/><text class="dg-mine" x="247" y="35">I wrote parts</text>
+<line class="dg-line" x1="112" y1="60" x2="112" y2="82" marker-end="url(#lend-head)"/>
+<rect class="dg-box" x="1" y="84" width="222" height="56" rx="6"/>
+<text class="dg-title" x="16" y="108">Build</text><text class="dg-sub" x="16" y="128">the system is made</text>
+<line class="dg-line" x1="112" y1="142" x2="112" y2="164" marker-end="url(#lend-head)"/>
+<rect class="dg-mark" x="1" y="166" width="222" height="56" rx="6"/>
+<text class="dg-title" x="16" y="190">User testing</text><text class="dg-sub" x="16" y="210">users try it before launch</text>
+<line class="dg-tie" x1="223" y1="194" x2="240" y2="194"/><text class="dg-mine" x="247" y="199">I supported it</text>
+<line class="dg-line" x1="112" y1="224" x2="112" y2="246" marker-end="url(#lend-head)"/>
+<rect class="dg-mark" x="1" y="248" width="222" height="56" rx="6"/>
+<text class="dg-title" x="16" y="272">Pilot in branches</text><text class="dg-sub" x="16" y="292">a first, limited launch</text>
+<line class="dg-tie" x1="223" y1="276" x2="240" y2="276"/><text class="dg-mine" x="247" y="281">I was on site</text>
+</svg></figure>
 </article>
 <!-- WORK:END -->
   </section>
 
+  <!-- METHOD:START -->
+<section class="section method" id="approach" aria-labelledby="methodHeading">
+<div class="wrap">
+  <h2 id="methodHeading">From a tangle to a working system</h2>
+  <p class="lede">Four steps, each with an example from my own work.</p>
+  <div class="method-grid">
+    <figure class="method-visual"><canvas data-system="method" aria-hidden="true"></canvas><figcaption>The drawing is an illustration, not a real system.</figcaption></figure>
+    <div class="method-tabs" role="group" aria-label="Steps" hidden><button type="button" class="chip" aria-pressed="true">Follow it</button><button type="button" class="chip" aria-pressed="false">Find the snag</button><button type="button" class="chip" aria-pressed="false">Choose the fix</button><button type="button" class="chip" aria-pressed="false">See it work</button></div>
+    <ol class="method-steps"><li class="step" data-mode="follow"><span class="step-n" aria-hidden="true">1</span><h3>Follow it</h3><p>I start with one thing, such as a payment or a loan application, and follow it through each system it touches.</p><p class="step-proof">In the payments review: merchant payouts, a revolving credit line and transfers, route by route.</p></li><li class="step" data-mode="snag"><span class="step-n" aria-hidden="true">2</span><h3>Find the snag</h3><p>I mark the places where the route has gaps.</p><p class="step-proof">In the same review, I pointed out the gaps.</p></li><li class="step" data-mode="fix"><span class="step-n" aria-hidden="true">3</span><h3>Choose the fix</h3><p>I suggest a change, starting from how others in the industry handle it.</p><p class="step-proof">For that bank, my suggested fixes were based on industry practice.</p></li><li class="step" data-mode="work"><span class="step-n" aria-hidden="true">4</span><h3>See it work</h3><p>A fix only counts when the people who use it can do their job with it.</p><p class="step-proof">At a microfinance lender, I supported user testing and was on site in branches for the pilot launch.</p></li></ol>
+  </div>
+  <div class="method-also"><div><h3>I use AI tools, and check what they produce</h3><p>I used AI coding tools to build all my products. One wrote most of the code for this site. I decided what goes on it, set the rules on what it may claim, and review it before it goes live.</p></div></div>
+</div>
+</section>
+<!-- METHOD:END -->
 
   <section class="section section--tint" id="built" aria-labelledby="builtHeading">
     <div class="wrap">
@@ -132,28 +184,6 @@
 
 <!-- QUOTES:END -->
 
-  <!-- METHOD:START -->
-<section class="section method" id="approach" aria-labelledby="methodHeading">
-<div class="wrap">
-  <h2 id="methodHeading">How I work, shown with one payment</h2>
-  <p class="lede">Four steps, each with an example from my own work.</p>
-  <div class="method-grid">
-    <figure class="method-visual"><div class="pay" data-mode="follow" aria-hidden="true">
-      <p class="pay-state"><span class="m-follow">Following one payment</span><span class="m-snag">Where it sticks</span><span class="m-fix">The change</span><span class="m-work">Working, and checked</span></p>
-      <span class="b3 pay-node"><b>A customer pays</b><small>at a shop</small></span>
-      <i class="wire wire--a" aria-hidden="true"></i>
-      <span class="b3 pay-node pay-bank"><b>The bank's systems</b><small class="m-ok">record it and move it</small><small class="m-snag">the payment can get lost here</small></span>
-      <div class="pay-slot"><i class="wire wire--b" aria-hidden="true"></i><span class="b3 b3--gold pay-fix"><b>The fix</b><small>a check that catches lost payments</small></span></div>
-      <span class="b3 pay-node pay-shop"><b>The shop is paid</b><small class="m-ok">the right amount</small><small class="m-snag">still waiting</small></span>
-    </div><figcaption>An illustration using a simple payment. It is not a client&#x27;s system.</figcaption></figure>
-    <div class="method-tabs" role="group" aria-label="Steps" hidden><button type="button" class="chip" aria-pressed="true">Follow it</button><button type="button" class="chip" aria-pressed="false">Find the snag</button><button type="button" class="chip" aria-pressed="false">Choose the fix</button><button type="button" class="chip" aria-pressed="false">See it work</button></div>
-    <ol class="method-steps"><li class="step" data-mode="follow"><span class="step-n" aria-hidden="true">1</span><h3>Follow it</h3><p>I start with one thing, such as a payment or a loan application, and follow it through each system it touches.</p><p class="step-proof">In the payments review: merchant payouts, a revolving credit line and transfers, route by route.</p></li><li class="step" data-mode="snag"><span class="step-n" aria-hidden="true">2</span><h3>Find the snag</h3><p>I mark the places where the route has gaps.</p><p class="step-proof">In the same review, I pointed out the gaps.</p></li><li class="step" data-mode="fix"><span class="step-n" aria-hidden="true">3</span><h3>Choose the fix</h3><p>I suggest a change, starting from how others in the industry handle it.</p><p class="step-proof">For that bank, my suggested fixes were based on industry practice.</p></li><li class="step" data-mode="work"><span class="step-n" aria-hidden="true">4</span><h3>See it work</h3><p>A fix only counts when the people who use it can do their job with it.</p><p class="step-proof">At a microfinance lender, I supported user testing and was on site in branches for the pilot launch.</p></li></ol>
-  </div>
-  <div class="method-also"><div><h3>I use AI tools, and check what they produce</h3><p>I used AI coding tools to build all my products. One wrote most of the code for this site. I decided what goes on it, set the rules on what it may claim, and review it before it goes live.</p></div></div>
-</div>
-</section>
-<!-- METHOD:END -->
-
   <!-- ABOUT:START -->
 <section class="section wrap about" id="about" aria-labelledby="aboutHeading">
   <h2 id="aboutHeading">Between the business and the system</h2>
@@ -161,8 +191,7 @@
     <div class="about-text"><p>I studied computer science at Michigan State University, then took an MBA in IT business management at Symbiosis. Since April 2023 I have worked in technology consulting at KPMG India.</p><p>The work sits between people who know what the business needs and people who know what the systems can do. I work with both, and with the partners who build the systems.</p><p>Outside work I build my own products. I am adding to my Python, SQL, data analysis and AI skills. What interests me most is consulting, product strategy, solution architecture and pre-sales: the places where a business problem meets a system.</p></div>
     <img class="portrait" src="assets/profile.jpg" alt="Pencil sketch of Jaiwant Bhushan" width="720" height="720" loading="lazy" decoding="async">
   </div>
-  <ol class="stair"><li style="--i:0"><div class="b3"><span class="t-when">2020</span><h3>BS, Computer Science</h3><p class="t-place">Michigan State University</p></div></li><li style="--i:1"><div class="b3"><span class="t-when">2023</span><h3>MBA, IT Business Management</h3><p class="t-place">Symbiosis International University</p></div></li><li style="--i:2"><div class="b3 b3--gold"><span class="t-when">2023 to now</span><h3>Assistant Manager, technology consulting</h3><p class="t-place">KPMG India, Gurgaon</p></div></li></ol>
-  <details class="worked"><summary>What I have worked on</summary><ul class="list"><li><a href="/work/payments-review/">A payments review for a bank in Southeast Asia</a></li><li><a href="/work/lending-system-launch/">A new lending system at an Indian microfinance lender</a></li><li>Contributing to operational KPI baselines (the starting measures a change is judged against) and to process improvement</li><li>Bids: technical presentations, supporting documents and vendor research</li><li>Python scripts that automate project reporting</li><li>Alongside business and technology teams and implementation partners: requirements, testing, reporting and reconciliation (checking that two sets of records agree)</li></ul></details>
+  <ol class="timeline"><li><p class="t-when">2023 to now</p><div><h3>Assistant Manager, technology consulting</h3><p class="t-place">KPMG India, Gurgaon</p><p>Technology consulting for banks and lenders.</p><details><summary>What I have worked on</summary><ul class="list"><li><a href="/work/payments-review/">A payments review for a bank in Southeast Asia</a></li><li><a href="/work/lending-system-launch/">A new lending system at an Indian microfinance lender</a></li><li>Contributing to operational KPI baselines (the starting measures a change is judged against) and to process improvement</li><li>Bids: technical presentations, supporting documents and vendor research</li><li>Python scripts that automate project reporting</li><li>Alongside business and technology teams and implementation partners: requirements, testing, reporting and reconciliation (checking that two sets of records agree)</li></ul></details></div></li><li><p class="t-when">2023</p><div><h3>MBA, IT Business Management</h3><p class="t-place">Symbiosis International University</p></div></li><li><p class="t-when">2020</p><div><h3>BS, Computer Science</h3><p class="t-place">Michigan State University</p></div></li></ol>
   <p class="small certs">Certifications: AWS Cloud Practitioner (2022), Azure Fundamentals (2025).</p>
 </section>
 <!-- ABOUT:END -->
@@ -224,6 +253,7 @@
 </footer>
 
 <script src="js/main.js" defer></script>
+<script src="js/system.js" defer></script>
 <script src="js/home.js" defer></script>
 </body>
 </html>
